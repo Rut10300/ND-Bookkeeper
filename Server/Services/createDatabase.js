@@ -1,7 +1,7 @@
 import mysql from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config({ path: "../.env" });
-
+import { Connect, prepareResult } from './connectToDB.js';
 
 if (false)
     createDb();
@@ -16,20 +16,12 @@ async function createDb() {
     await connection.promise().query(`CREATE DATABASE ${process.env.MYSQL_DATABASE}`);
 };
 
-var connection = mysql.createConnection({
-    host: process.env.MYSQL_HOST,
-    user: process.env.MYSQL_USER,
-    password: process.env.MYSQL_PASSWORD,
-    database: process.env.MYSQL_DATABASE
-});
+//createTables();
 
-createTables();
-
-function createTables() {
-    connection.connect(function (err) {
-        if (err) throw err;
-        //create users table
-        var createCustomersTableQuery = `CREATE TABLE IF NOT EXISTS customers (
+async function createTables() {
+    var connection = await Connect();
+    var createCustomersTableQuery = `CREATE TABLE IF NOT EXISTS customers (
+        id INT AUTO_INCREMENT PRIMARY KEY,
             nickname VARCHAR(255) NOT NULL,
             first_name VARCHAR(255) NOT NULL,
             last_name VARCHAR(255) NOT NULL,
@@ -40,13 +32,12 @@ function createTables() {
             street VARCHAR(255) NOT NULL,
             building_number INT(10) NOT NULL,
             entity VARCHAR(255) NOT NULL,
-            entity_number VARCHAR(50) NOT NULL PRIMARY KEY
+            entity_number VARCHAR(50) NOT NULL UNIQUE
                   )`;
-        connection.query(createCustomersTableQuery, function (err, result) {
-            if (err) throw err;
-            console.log("Table customers created!");
-        });
-    })
+    connection.query(createCustomersTableQuery, function (err, result) {
+        if (err) throw err;
+        console.log("Table customers created!");
+    });
 }
 
 
