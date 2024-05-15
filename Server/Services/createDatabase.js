@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 dotenv.config({ path: "../.env" });
 
 
-if (true)
+if (false)
     createDb();
 
 async function createDb() {
@@ -13,17 +13,17 @@ async function createDb() {
         user: process.env.MYSQL_USER,
         password: process.env.MYSQL_PASSWORD
     });
-    await connection.promise().query(`CREATE IF NOT EXIST DATABASE ${process.env.MYSQL_DATABASE}`);
+    await connection.promise().query(`CREATE DATABASE ${process.env.MYSQL_DATABASE}`);
 };
 
-// var connection = mysql.createConnection({
-//     host: process.env.MYSQL_HOST,
-//     user: process.env.MYSQL_USER,
-//     password: process.env.MYSQL_PASSWORD,
-//     database: process.env.MYSQL_DATABASE
-// });
+var connection = mysql.createConnection({
+    host: process.env.MYSQL_HOST,
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE
+});
 
-//createTables();
+createTables();
 
 function createTables() {
     connection.connect(function (err) {
