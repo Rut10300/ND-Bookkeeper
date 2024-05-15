@@ -16,7 +16,7 @@ async function createDb() {
     await connection.promise().query(`CREATE DATABASE ${process.env.MYSQL_DATABASE}`);
 };
 
-//createTables();
+createTables();
 
 async function createTables() {
     var connection = await Connect();

@@ -6,14 +6,14 @@ import { Connect, prepareResult } from './connectToDB.js';
 //     nickname: '12313213',
 //     first_name: 'jjj',
 //     last_name: 'Smith',
-//     email: 'jaqqכse5v66ככddh@xe.com',
+//     email: 'jaqddh@xe.com',
 //     phone: '123-456-7890',
 //     cellphone: '987-654-3210',
 //     city: 'New York',
 //     street: '123 Main Street',
 //     building_number: 5,
 //     entity: 'ACME Corp.',
-//     entity_number: '1e23132'
+//     entity_number: '23132'
 //   })
 async function createCustomer(newCustomer) {
     var connection = await Connect();
@@ -34,8 +34,8 @@ async function createCustomer(newCustomer) {
         console.log(err);
     }
 }
-//getAllCustomer();
-async function getAllCustomer() {
+//getAllCustomers();
+async function getAllCustomers() {
     var connection = await Connect();
     const createCustomerQuery = `SELECT * FROM customers`
     try {
@@ -109,8 +109,8 @@ async function getCustomerByEntity_number(entity_number) {
     }
 }
 
-//deleteCustomerById(13)
-async function deleteCustomerById(id) {
+//deleteCustomer(13)
+async function deleteCustomer(id) {
     var connection = await Connect();
     const createCustomerQuery = `DELETE FROM customers where id = ${id}`
     try {
@@ -158,3 +158,12 @@ async function updateCustomer(customer) {
     });
 }
 
+export default  {
+    createCustomer,
+    getAllCustomers,
+    getCustomerById,
+    getCustomerByEntity_number,
+    getCustomerByEmail,
+    deleteCustomer,
+    updateCustomer    
+ };
