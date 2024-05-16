@@ -1,6 +1,5 @@
 import CustomerCrud from '../Services/CustomersCrud.js';
 
-
  const Controller = {
 
     createCustomer: async (Customer) => {
@@ -14,9 +13,11 @@ import CustomerCrud from '../Services/CustomersCrud.js';
     getCustomerById: async (id) => {
         return await CustomerCrud.getCustomerById(id);
     },
+
     getCustomerByEntity_number: async (entity_number) => {
         return await CustomerCrud.getCustomerByEntity_number(entity_number);
     },
+
     getCustomerByEmail: async (email) => {
         return await CustomerCrud.getCustomerByEmail(email);
     },

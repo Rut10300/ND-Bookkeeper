@@ -65,8 +65,6 @@ router.get('/:customerId/:typeInformetion', async (req, res) => {
     }
 });
 
-
-
 router.put('/:customerId', async (req, res) => {
     const customerId = req.params.customerId;
     const updatedUserData = req.body;

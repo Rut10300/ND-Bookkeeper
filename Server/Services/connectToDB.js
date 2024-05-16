@@ -15,14 +15,14 @@ async function Connect() {
     console.error('Error connecting to MongoDB:', error);
   }
 }
-function prepareResult(hasError = true, affectedRows = 0, insertId = -1, data = null) {
+async function prepareResult(hasError = true, affectedRows = 0, insertId = -1, data = null) {
   const resultdata = {
     hasError,
     affectedRows,
     insertId,
     data
   }
-  console.log(resultdata);
+  console.log("5");
   return resultdata;
 }
 

@@ -41,7 +41,7 @@ async function getAllCustomers() {
     try {
         connection.query(createCustomerQuery, function (err, result) {
             if (err) throw err;
-            return prepareResult(true, 0, 0, result);
+            return prepareResult(false, 0, 0, result);
         });
     }
     catch (err) {

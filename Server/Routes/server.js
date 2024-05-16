@@ -7,7 +7,6 @@ import customersRouter from './customers.js'
 const host = process.env.MYSQL_HOST;
 const port = process.env.PORT;
 const server = express();
-
 server.use('/customers', customersRouter);
 
 server.use((cors({ origin:'*'})));
