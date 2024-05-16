@@ -13,67 +13,38 @@ router.get('/', async (req, res) => {
             res.status(404).send('Error');
         }
         else {
-            res.status(200).send(['success get all customers', result.data]);
+            res.status(200).send(result.data);
         }
     } catch (error) {
         res.status(500).send('Internal Server Error');
     }
 });
-
 
 router.get('/:customerId', async (req, res) => {
     const customerId = req.params.customerId;
     try {
-        const result = await customersController.getUserById(customerId);
+        const result = await customersController.getCustomerById(customerId);
         if (result.hasError) {
             res.status(404).send('Error');
         }
         else {
-            res.status(200).send([`success get customer by id: ${customerId}`, result]);
+            res.status(200).send(result.data);
         }
     } catch (error) {
         res.status(500).send('Internal Server Error');
     }
 });
 
-router.get('/:customerId/:typeInformetion', async (req, res) => {
-    const customerId = req.params.customerId;
-    const type = req.params.typeInformetion;
-    try {
-        var result;
-        switch (type) {
-            case 'posts':
-                result = await postsDataBase.getPostById(customerId);
-                break;
-            case 'todos':
-                result = await todosDataBase.getTodoById(customerId);
-                break;
-            case 'comments':
-                result = await commentsDataBase.getCommentById(customerId);
-                break;
-            default:
-                break;
-        }
-        if (result.hasError) {
-            res.status(404).send('Error');
-        }
-        else {
-            res.status(200).send([`success get  ${type} by id: ${customerId}`, result.data]);
-        }
-    } catch (error) {
-        res.status(500).send('Internal Server Error');
-    }
-});
 
 router.put('/:customerId', async (req, res) => {
     const customerId = req.params.customerId;
-    const updatedUserData = req.body;
+    const updatedCustomerData = req.body;
     try {
-        const result = await customersController.updateUser(customerId, updatedUserData);
+        const result = await customersController.updateCustomer(updatedCustomerData);
         if (result.affectedRows > 0) {
-            res.status(200).send(`User with ID ${customerId} updated successfully`);
+            res.status(200).send(`customer with ID ${customerId} updated successfully`);
         } else {
-            res.status(404).send(`User with ID ${customerId} not found`);
+            res.status(404).send(`customer with ID ${customerId} not found`);
         }
     } catch (error) {
         res.status(500).send('Internal Server Error');
@@ -83,11 +54,12 @@ router.put('/:customerId', async (req, res) => {
 router.delete('/:customerId', async (req, res) => {
     const customerId = req.params.customerId;
     try {
-        const result = await customersController.deleteUser(customerId);
+        const result = await customersController.deleteCustomer(customerId);
+        console.log(result);
         if (result.affectedRows > 0) {
-            res.status(200).send(`User with ID ${customerId} deleted successfully`);
+            res.status(200).send(`customer with ID ${customerId} deleted successfully`);
         } else {
-            res.status(404).send(`User with ID ${customerId} not found`);
+            res.status(404).send(`customer with ID ${customerId} not found`);
         }
     } catch (error) {
         console.error('Error deleting customer:', error);
@@ -95,40 +67,34 @@ router.delete('/:customerId', async (req, res) => {
     }
 });
 
-router.post('/register', async (req, res) => {
+router.post('/signup', async (req, res) => {
     debugger;
-    const newUser = req.body;
+    const newCustomer = req.body;
     try {
-        const find = await customersController.getUserByUsername(newUser.customername);
-        if (find.affectedRows != 0) {
-            console.log("ll");
+        const find = await customersController.getCustomerByEmail(newCustomer.email);
+        if (find.data != null) {
+            console.log("badd");
         }
-        const resultRegister = await customersController.addUser(newUser);
+        const resultRegister = await customersController.createCustomer(newCustomer);
         if (resultRegister.insertId > 0) {
-            res.status(201).send(`User added with ID: ${customerId}`);
+            res.status(200).send(`${resultRegister.insertId}`);
         } else {
-            res.status(404).send('User already registered');
+            res.status(404).send('customer already registered');
         }
     } catch (error) {
         res.status(500).send('Internal Server Error');
     }
 });
 
-
 router.post('/login', async (req, res) => {
     const customerName = req.body.customername;
     const password = req.body.password;
     try {
-        console.log("before");
-        const result = await customersController.getUserDetails(customerName, password);
-        console.log(result);
-        console.log("after");
-        console.log("result: " + JSON.stringify(result));
+        const result = await customersController.getCustomerDetails(customerName, password);
         if (result.hasError) {
             res.status(404).send('Error');
         }
         else {
-            console.log("re");
             res.status(200).send(JSON.stringify(result));
         }
     } catch (error) {

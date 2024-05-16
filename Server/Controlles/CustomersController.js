@@ -27,7 +27,7 @@ import CustomerCrud from '../Services/CustomersCrud.js';
     },
 
     deleteCustomer: async (id) => {
-        await CustomerCrud.deleteCustomer(id);
+        return await CustomerCrud.deleteCustomer(id);
     }
 
 };

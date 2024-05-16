@@ -10,7 +10,7 @@ async function Connect() {
       password: process.env.MYSQL_PASSWORD,
       database: process.env.MYSQL_DATABASE
     };
-    return mysql.createConnection(connection);
+    return mysql.createConnection(connection).promise();
   } catch (error) {
     console.error('Error connecting to MongoDB:', error);
   }
@@ -22,7 +22,6 @@ async function prepareResult(hasError = true, affectedRows = 0, insertId = -1, d
     insertId,
     data
   }
-  console.log("5");
   return resultdata;
 }
 
