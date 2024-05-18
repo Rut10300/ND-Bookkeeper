@@ -7,12 +7,14 @@ const router = express.Router();
 router.use(express.json());
 
 router.get('/', async (req, res) => {
+    console.log('i a hear');
     try {
         const result = await customersController.getAllCustomers();
         if (result.hasError) {
             res.status(404).send('Error');
         }
         else {
+            console.log('hoo '+result.data);
             res.status(200).send(result.data);
         }
     } catch (error) {
