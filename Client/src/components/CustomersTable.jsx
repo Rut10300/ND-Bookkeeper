@@ -30,11 +30,13 @@ function CustomersTable() {
   return (
     <>
       <button onClick={() => {
-        seta(true);
-        temp();
+           if (!a)
+            temp();
+        seta(!a);
+     
       }
       }>oo</button>
-      {!a&&allCustomers==[] && <p>no ustomers</p>}
+      {!a && allCustomers == [] && <p>no ustomers</p>}
       {a && <div>{allCustomers.map((customer) => (
         <div key={customer.id}>
           {customer.id} - {customer.nickname} {customer.first_name} {customer.last_name}
