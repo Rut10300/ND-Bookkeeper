@@ -5,10 +5,9 @@ import CustomersTable from './components/CustomersTable.jsx'
 const App = () => {
 
 
-
   return (
     <div>
-
+      <p>hii everyone</p>
       <CustomersTable></CustomersTable>
 
     </div>

@@ -9,11 +9,14 @@ const port = process.env.PORT;
 const server = express();
 server.use('/customers', customersRouter);
 
-server.use((cors({ origin:'*'})));
+server.use((cors({ origin:'http://localhost:5173'})));
+
+
 
 server.use((req, res, next) => {
-    res.header("Access-Control-Allow-Origin", "http://localhost:5173");
-    next();
+    res.setHeader('Access-Control-Allow-Origin', 'http://localhost:5173'); // כתובת המקור של האפליקציה שלך
+    res.setHeader('Access-Control-Allow-Methods', 'GET'); // שיטות HTTP מותרות (GET, POST, PUT, DELETE וכו')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization'); // כותרת HTTP מותרות    next();
   });
 
 server.get('/', (req, res) => {
