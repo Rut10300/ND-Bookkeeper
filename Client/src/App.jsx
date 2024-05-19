@@ -9,7 +9,6 @@ const App = () => {
     <div>
       <p>hii everyone</p>
       <CustomersTable></CustomersTable>
-
     </div>
   );
 };

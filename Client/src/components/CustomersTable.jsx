@@ -1,50 +1,48 @@
 import React, { useState } from 'react';
 
 function CustomersTable() {
-  const [allCustomers, setAllCustomers] = useState([]);
+  const [allCustomers, setAllCustomers] = useState([{ id: "132" }, { id: "dd" }]);
+  const [a, seta] = useState(false);
+
   async function temp() {
     try {
+      debugger;
       const response = await fetch(`http://localhost:8080/customers`, {
         method: "GET",
         headers: {
           'Content-type': 'application/json'
         },
-        mode: 'no-cors' // Set mode to 'no-cors' if CORS configuration is not possible
       });
-[]
+
       if (!response.ok) {
-        console.log('response2 ' + response);
-        console.log('ho no i am hear');
         throw new Error(response.statusText);
       }
-      console.log('response3 ' + response);
+      console.log(response);
       const fetchedCustomers = await response.json();
-      console.log('fetchedCustomers ' + fetchedCustomers);
+      console.log(fetchedCustomers);
       setAllCustomers(fetchedCustomers); // Update state with fetched data
     }
     catch (error) {
       console.log(error);
     }
   }
-  temp();
   // הצגת הנתונים בתוך הרינדור (לדוגמה בתוך לולאה)
   return (
     <>
-      <p>looooooo</p>
-      {allCustomers.map((customer) => (
+      <button onClick={() => {
+        seta(true);
+        temp();
+      }
+      }>oo</button>
+      {!a&&allCustomers==[] && <p>no ustomers</p>}
+      {a && <div>{allCustomers.map((customer) => (
         <div key={customer.id}>
-          {/* הצגת פרטי לקוח מתוך customer */}
-          <p>שם: {customer.name}</p>
-          <p>תעודת זהות: {customer.id}</p>
-          {/* ... הצגת פרטי לקוח נוספים */}
-        </div>))}
-            </>
+          {customer.id} - {customer.nickname} {customer.first_name} {customer.last_name}
+        </div>))}</div>}
+    </>
   );
 
 }
 
 
 export default CustomersTable;
-// {allCustomers.map((customer) => (
-//   <div key={customer.id}> {/* הצגת פרטי לקוח */} </div>
-// ))}
