@@ -5,19 +5,24 @@ import Home from './pages/home/Home.jsx'
 import Domains from './pages/domains/Domains.jsx'
 import Links from './pages/links/Links.jsx'
 import Articles from './pages/articles/Articles.jsx'
-// import ContactUs from './pages/contactUs/contactUs.jsx';
+import HomeLayout from './pages/home/HomeLayout.jsx';
+import ContactUs from './pages/contactUs/Contact.jsx';
 
 
 const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-          <Route path='domains' element={<Domains />} />
-      <Route path='/'>
+        <Route path='/'>
           <Route index element={<Navigate to='/home' replace />} />
-          <Route path='home' element={<Home />} />  {/* ללא index path='home' עודף */}
-          <Route path='articles' element={<Articles />} />
-          {/* ... שאר הנתיבים */}
+          <Route path='home' element={<HomeLayout />}>
+            <Route  index element={<Home />} />
+            <Route path='articles' element={<Articles />} />
+            <Route path='domains' element={<Domains />} />
+            <Route path='links' element={<Links />} />
+            <Route path='contactUs' element={<ContactUs />} />
+
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
