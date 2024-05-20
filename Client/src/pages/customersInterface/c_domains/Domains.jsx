@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
-function Links() {
+function Domains() {
   return (
     <>
-     <h1>links</h1>
-     <NavLink to={`/home`} >Home page</NavLink>
+     <h1>Domains</h1>
     </>
   );
 
 }
 
 
-export default Links;
+export default Domains;

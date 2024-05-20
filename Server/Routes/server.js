@@ -3,14 +3,32 @@ import express from 'express';
 import cors from 'cors';
 dotenv.config({ path: "../.env" });
 import customersRouter from './customers.js'
-
+import customersController from '../Controlles/CustomersController.js'
+import passwordsController from '../Controlles/PasswordsController.js'
 const host = process.env.MYSQL_HOST;
 const port = process.env.PORT;
+import bodyParser from 'body-parser';
 const server = express();
 server.use(cors());
-
+server.use(bodyParser.json())
 server.use('/customers', customersRouter);
-
+server.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        const resultGetCustomerByEmail = await customersController.getCustomerByEmail(email);
+        if (resultGetCustomerByEmail.hasError||resultGetCustomerByEmail.data==null) {
+            res.status(404).send('Error');
+        }
+        console.log(resultGetCustomerByEmail.data);
+        const checkPassword = await passwordsController.checkPassword(resultGetCustomerByEmail.data[0].id, password);
+        if (checkPassword.data[0]==null) {
+            return res.status(404).send("Incorrect username or password");
+        }
+        return res.status(200).json(resultGetCustomerByEmail.data); // OK status with user data
+    } catch (err) {
+        return res.status(500).send("An error occurred. Please try again later"); // Internal Server Error status
+    }
+});
 // server.use((cors({ origin:'http://localhost:5173'})));
 
 

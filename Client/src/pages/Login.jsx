@@ -1,0 +1,55 @@
+import { React, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+function Login() {
+  const navigate = useNavigate();
+  const [input, setInput] = useState({ email: '', password: '' });
+  function handleSubmit(e) {
+    e.preventDefault();
+    getCustomerData();
+
+    async function getCustomerData() {
+      try {
+        debugger;
+        const response = await fetch(`http://localhost:8080/login`, {
+          method: 'POST',
+          headers: {
+            'Content-type': 'application/json'
+          },
+          body: JSON.stringify(input)
+        });
+        if (response.status == 500) {
+          alert("Invalid email or password");
+        }
+        if (response.status == 200) {
+          const customer = await response.json();
+          localStorage.setItem("currentCustomer", JSON.stringify(customer[0]));
+          navigate(`/customers/${customer[0].id}/home`)
+        }
+        else if (response.status == 404) {
+          alert("Incorrect username or password.")
+          setInput({ email: '', password: '' })
+        }
+      }
+      catch {
+        alert("An error occurred!. Please try again ")
+      }
+    };
+
+  }
+  return (
+    <>
+      <h1>Login</h1>
+      <form onSubmit={handleSubmit}>
+        <label >Email</label>
+        <input value={input.email} onChange={(e) => setInput({ ...input, email: e.target.value })} type="text" name='email' placeholder='cha@gmail.com' required />
+        <label>Password</label>
+        <input value={input.password} onChange={(e) => setInput({ ...input, password: e.target.value })} type="Password" placeholder='*********' required />
+        <button type='submit'>Submit</button>
+        <br />
+       
+      </form>
+    </>
+  )
+}
+
+export default Login

@@ -1,11 +1,19 @@
 import mysql from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config({ path: "../.env" });
-import { Connect, prepareResult } from './connectToDB.js';
+import { Connect } from './globalDBFunctions.js';
 
-if (false)
+if (false) {
     createDb();
-
+    createCustomersTable();
+    createPasswordsTable();
+    createLinksTable();
+    createWardsTable();
+    createArticlesTable();
+    createGeneralFormsTable();
+    createSendingFormsTable();
+    createNewCustomers()
+}
 async function createDb() {
     console.log(process.env.MYSQL_DATABASE);
     const connection = mysql.createConnection({
@@ -15,11 +23,7 @@ async function createDb() {
     });
     await connection.promise().query(`CREATE DATABASE ${process.env.MYSQL_DATABASE}`);
 };
-
-createTables();
-
-async function createTables() {
-    var connection = await Connect();
+async function createCustomersTable() {
     var createCustomersTableQuery = `CREATE TABLE IF NOT EXISTS customers (
         id INT AUTO_INCREMENT PRIMARY KEY,
             nickname VARCHAR(255) NOT NULL,
@@ -34,12 +38,83 @@ async function createTables() {
             entity VARCHAR(255) NOT NULL,
             entity_number VARCHAR(50) NOT NULL UNIQUE
                   )`;
-    connection.query(createCustomersTableQuery, function (err, result) {
-        if (err) throw err;
-        console.log("Table customers created!");
-    });
+    await createQuery(createCustomersTableQuery)
 }
 
+function createNewCustomers() {
+    var createNewCustomersTableQuery = `CREATE TABLE IF NOT EXISTS newCustomers (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        email VARCHAR(255) NOT NULL
+      )`;
+    createQuery(createNewCustomersTableQuery);
+}
+function createPasswordsTable() {
+    var createPasswordsTableQuery = `CREATE TABLE IF NOT EXISTS passwords (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        password VARCHAR(255) NOT NULL,
+        FOREIGN KEY (id) REFERENCES customers(id) ON DELETE CASCADE
+      )`;
+    createQuery(createPasswordsTableQuery);
+}
+
+async function createLinksTable() {
+    var createLinksTableQuery = `CREATE TABLE IF NOT EXISTS links (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        name VARCHAR(255) NOT NULL,
+        save_path TEXT NOT NULL
+      )`;
+    await createQuery(createLinksTableQuery);
+}
+
+async function createWardsTable() {
+    var createWardsTableQuery = `CREATE TABLE IF NOT EXISTS wards (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        name VARCHAR(255) NOT NULL
+      );`;
+    await createQuery(createWardsTableQuery);
+}
+async function createArticlesTable() {
+    var createArticlesTableQuery = `CREATE TABLE IF NOT EXISTS articles(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    ward_id  INT NOT NULL, 
+    FOREIGN KEY (ward_id) REFERENCES wards(id) ON DELETE CASCADE
+
+)`;
+    await createQuery(createArticlesTableQuery)
+}
+
+async function createGeneralFormsTable() {
+    var createGeneralFormsTableQuery = `CREATE TABLE IF NOT EXISTS general_forms(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL,
+    save_path TEXT NOT NULL
+)`;
+    await createQuery(createGeneralFormsTableQuery);
+}
+
+async function createSendingFormsTable() {
+    var createSendingFormsTableQuery = `CREATE TABLE IF NOT EXISTS sending_forms(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+        from_id INT NOT NULL,
+        to_id INT NOT NULL,
+        message TEXT,
+        form_name VARCHAR(255) NOT NULL,
+        from_path TEXT NOT NULL,
+        signed BOOLEAN NOT NULL,
+        FOREIGN KEY (from_id) REFERENCES customers(id),
+        FOREIGN KEY (to_id) REFERENCES customers(id)
+    )`;
+    await createQuery(createSendingFormsTableQuery);
+}
+async function createQuery(createTableQuery) {
+    var connection = await Connect();
+    connection.query(createTableQuery, function (err, result) {
+        if (err) throw err;
+        console.log("Table created!");
+    })
+}
 
 
 // INSERT INTO customers (

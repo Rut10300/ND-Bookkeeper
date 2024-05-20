@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 dotenv.config({ path: "../.env" });
 import customersController from '../Controlles/CustomersController.js';
+import passwordsController from '../Controlles/PasswordsController.js';
 const router = express.Router();
 router.use(express.json());
 
@@ -86,21 +87,9 @@ router.post('/signup', async (req, res) => {
     }
 });
 
-router.post('/login', async (req, res) => {
-    const customerName = req.body.customername;
-    const password = req.body.password;
-    try {
-        const result = await customersController.getCustomerDetails(customerName, password);
-        if (result.hasError) {
-            res.status(404).send('Error');
-        }
-        else {
-            res.status(200).send(JSON.stringify(result));
-        }
-    } catch (error) {
-        res.status(500).send('Internal Server Error');
-    }
-});
+
+
+
 
 
 

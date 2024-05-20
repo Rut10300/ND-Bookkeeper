@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 dotenv.config({ path: "../.env" });
-import { Connect, prepareResult } from './connectToDB.js';
+import { Connect, prepareResult } from './globalDBFunctions.js';
 
 // createCustomer( {
 //     nickname: '12313213',
