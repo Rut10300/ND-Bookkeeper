@@ -5,15 +5,16 @@ import { Connect } from './globalDBFunctions.js';
 
 if (false) {
     createDb();
-    createCustomersTable();
     createPasswordsTable();
     createLinksTable();
     createWardsTable();
     createArticlesTable();
     createGeneralFormsTable();
     createSendingFormsTable();
+    createRegisteredCustomersTable();
     createNewCustomers()
 }
+
 async function createDb() {
     console.log(process.env.MYSQL_DATABASE);
     const connection = mysql.createConnection({
@@ -23,8 +24,9 @@ async function createDb() {
     });
     await connection.promise().query(`CREATE DATABASE ${process.env.MYSQL_DATABASE}`);
 };
-async function createCustomersTable() {
-    var createCustomersTableQuery = `CREATE TABLE IF NOT EXISTS customers (
+
+async function createRegisteredCustomersTable() {
+    var createRegisteredCustomersTableQuery = `CREATE TABLE IF NOT EXISTS registeredCustomers (
         id INT AUTO_INCREMENT PRIMARY KEY,
             nickname VARCHAR(255) NOT NULL,
             first_name VARCHAR(255) NOT NULL,
@@ -38,16 +40,19 @@ async function createCustomersTable() {
             entity VARCHAR(255) NOT NULL,
             entity_number VARCHAR(50) NOT NULL UNIQUE
                   )`;
-    await createQuery(createCustomersTableQuery)
+    await createQuery(createRegisteredCustomersTableQuery)
 }
 
 function createNewCustomers() {
-    var createNewCustomersTableQuery = `CREATE TABLE IF NOT EXISTS newCustomers (
+    var createNewCustomersTableQuery = `CREATE TABLE IF NOT EXISTS new_customers (
         id INT PRIMARY KEY AUTO_INCREMENT,
-        email VARCHAR(255) NOT NULL
+        email VARCHAR(255) NOT NULL,s
+        temporary_password VARCHAR(255),
+        paswword_creation_date VARCHAR(255)
       )`;
     createQuery(createNewCustomersTableQuery);
 }
+
 function createPasswordsTable() {
     var createPasswordsTableQuery = `CREATE TABLE IF NOT EXISTS passwords (
         id INT PRIMARY KEY AUTO_INCREMENT,

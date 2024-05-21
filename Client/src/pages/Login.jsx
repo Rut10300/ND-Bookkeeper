@@ -1,5 +1,5 @@
 import { React, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate,NavLink } from 'react-router-dom'
 function Login() {
   const navigate = useNavigate();
   const [input, setInput] = useState({ email: '', password: '' });
@@ -46,7 +46,7 @@ function Login() {
         <input value={input.password} onChange={(e) => setInput({ ...input, password: e.target.value })} type="Password" placeholder='*********' required />
         <button type='submit'>Submit</button>
         <br />
-       
+        <NavLink to={`/signup`} >לקוח חדש?</NavLink>
       </form>
     </>
   )

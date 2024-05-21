@@ -17,7 +17,7 @@ import { Connect, prepareResult } from './globalDBFunctions.js';
 //   })
 async function createCustomer(newCustomer) {
     var connection = await Connect();
-    const createCustomerQuery = `INSERT INTO customers (nickname, first_name, last_name,email,phone,cellphone, city,street,building_number,entity,entity_number) VALUES ('${newCustomer.nickname}', '${newCustomer.first_name}','${newCustomer.last_name}', '${newCustomer.email}','${newCustomer.phone}','${newCustomer.cellphone}','${newCustomer.city}','${newCustomer.street}','${newCustomer.building_number}', '${newCustomer.entity}','${newCustomer.entity_number}')`;
+    const createCustomerQuery = `INSERT INTO registeredcustomers (nickname, first_name, last_name,email,phone,cellphone, city,street,building_number,entity,entity_number) VALUES ('${newCustomer.nickname}', '${newCustomer.first_name}','${newCustomer.last_name}', '${newCustomer.email}','${newCustomer.phone}','${newCustomer.cellphone}','${newCustomer.city}','${newCustomer.street}','${newCustomer.building_number}', '${newCustomer.entity}','${newCustomer.entity_number}')`;
     try {
         const [result]= await connection.query(createCustomerQuery)
             if (result.insertId > 0) {
@@ -35,7 +35,7 @@ async function createCustomer(newCustomer) {
 //getAllCustomers();
 async function getAllCustomers() {
     var connection = await Connect();
-    const createCustomerQuery = `SELECT * FROM customers`
+    const createCustomerQuery = `SELECT * FROM registeredcustomers`
     try {
         const [result] = await connection.query(createCustomerQuery); // פירוק מבנה נתונים לתוצאה תמציתית
         return prepareResult(false, 0, 0, result);
@@ -48,7 +48,7 @@ async function getAllCustomers() {
 //getCustomerById(13);
 async function getCustomerById(id) {
     var connection = await Connect();
-    const createCustomerQuery = `SELECT * FROM customers where id = ${id}`
+    const createCustomerQuery = `SELECT * FROM registeredcustomers where id = ${id}`
     try {
         const [result] = await connection.query(createCustomerQuery)
         if (result.length != 0) {
@@ -67,7 +67,7 @@ async function getCustomerById(id) {
 //getCustomerByEmail('jasj5ככs5v66ככddh@xe.com');
 async function getCustomerByEmail(email) {
     var connection = await Connect();
-    const createCustomerQuery = `SELECT * FROM customers where email = "${email}"`
+    const createCustomerQuery = `SELECT * FROM registeredcustomers where email = "${email}"`
     try {
         const [result]= await connection.query(createCustomerQuery);
             if (result.length != 0) {
@@ -85,7 +85,7 @@ async function getCustomerByEmail(email) {
 //getCustomerByEntity_number(5);
 async function getCustomerByEntity_number(entity_number) {
     var connection = await Connect();
-    const createCustomerQuery = `SELECT * FROM customers where entity_number = ${entity_number}`
+    const createCustomerQuery = `SELECT * FROM registeredcustomers where entity_number = ${entity_number}`
     try {
         connection.query(createCustomerQuery, function (err, result) {
             if (err) throw err;
@@ -120,7 +120,7 @@ async function getCustomerByEntity_number(entity_number) {
 // })
 async function updateCustomer(customer) {
     var connection = await Connect();
-    const createCustomerQuery = `UPDATE customers SET ? WHERE id = ?`;
+    const createCustomerQuery = `UPDATE registeredcustomers SET ? WHERE id = ?`;
     const [result]= await connection.query(createCustomerQuery, [customer, customer.id])
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)
@@ -133,7 +133,7 @@ async function updateCustomer(customer) {
 //deleteCustomer(13)
 async function deleteCustomer(id) {
     var connection = await Connect();
-    const createCustomerQuery = `DELETE FROM customers where id = ${id}`
+    const createCustomerQuery = `DELETE FROM registeredcustomers where id = ${id}`
     try {
         const [result]= await connection.query(createCustomerQuery);
             if (result.affectedRows > 0) {

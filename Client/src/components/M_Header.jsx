@@ -6,7 +6,7 @@ export default function M_Header() {
         <>
             <header>
                 <NavLink to={`/home`} >התנתקות</NavLink><br/>
-                <NavLink to={`/manager`} >מנהל</NavLink><br/>
+                <NavLink to={`/manager`} >דף בית מנהל</NavLink><br/>
             </header>
         </>
     )

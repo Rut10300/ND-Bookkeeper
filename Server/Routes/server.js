@@ -2,9 +2,10 @@ import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
 dotenv.config({ path: "../.env" });
-import customersRouter from './customers.js'
-import customersController from '../Controlles/CustomersController.js'
+import customersRouter from './registeredCustomers.js'
+import customersController from '../Controlles/registeredCustomersController.js'
 import passwordsController from '../Controlles/PasswordsController.js'
+import newCustomersController from '../Controlles/newCustomersController.js'
 const host = process.env.MYSQL_HOST;
 const port = process.env.PORT;
 import bodyParser from 'body-parser';
@@ -29,6 +30,13 @@ server.post('/login', async (req, res) => {
         return res.status(500).send("An error occurred. Please try again later"); // Internal Server Error status
     }
 });
+
+server.post('/signup',async (req, res) => {
+    const email = req.body;
+    const resultGetNewCustomer= await newCustomersController.getNewCustomerByEmail(email);
+    console.log(resultGetNewCustomer.data);
+    
+})
 // server.use((cors({ origin:'http://localhost:5173'})));
 
 

@@ -1,19 +1,17 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import React, { useState, useRef } from 'react';
 import './App.css'
-import C_Home from './pages/customersInterface/c_home/Home.jsx'
-import C_Domains from './pages/customersInterface/c_domains/Domains.jsx'
-import C_Links from './pages/customersInterface/c_links/Links.jsx'
-import C_ContactUs from './pages/customersInterface/c_contactUs/Contact.jsx';
-import C_Articles from './pages/customersInterface/c_articles/Articles.jsx'
+import C_Home from './pages/C_Home.jsx'
+import Domains from './pages/domains/Domains.jsx'
+import Links from './pages/links/Links.jsx'
+import ContactUs from './pages/contactUs/Contact.jsx';
+import Articles from './pages/articles/Articles.jsx'
 import C_HomeLayout from './components/C_HomeLayout.jsx';
-import M_Home from './pages/managerInterface/m_home/Home.jsx'
-import M_Domains from './pages/managerInterface/m_domains/Domains.jsx'
-import M_Links from './pages/managerInterface/m_links/Links.jsx'
-import M_ContactUs from './pages/managerInterface/m_contactUs/Contact.jsx';
-import M_Articles from './pages/managerInterface/m_articles/Articles.jsx';
+import M_Home from './pages/M_Home.jsx'
 import M_HomeLayout from './components/M_HomeLayout.jsx';
 import Login from './pages/Login.jsx';
+import Signup from './pages/signup/Signup.jsx'
+
 
 
 const App = () => {
@@ -24,19 +22,27 @@ const App = () => {
           <Route index element={<Navigate to='/home' replace />} />
           <Route path='home' element={<C_HomeLayout />}>
             <Route index element={<C_Home />} />
-            <Route path='articles' element={<C_Articles />} />
-            <Route path='domains' element={<C_Domains />} />
-            <Route path='links' element={<C_Links />} />
-            <Route path='contactUs' element={<C_ContactUs />} />
+            <Route path='articles' element={<Articles />} />
+            <Route path='domains' element={<Domains />} />
+            <Route path='links' element={<Links />} />
+            <Route path='contactUs' element={<ContactUs />} />
           </Route>
           <Route path='manager' element={<M_HomeLayout />}>
             <Route index element={<M_Home />} />
-            <Route path='articles' element={<M_Articles />} />
-            <Route path='domains' element={<M_Domains />} />
-            <Route path='links' element={<M_Links />} />
-            <Route path='contactUs' element={<M_ContactUs />} />
+            <Route path='articles' element={<Articles />} />
+            <Route path='domains' element={<Domains />} />
+            <Route path='links' element={<Links />} />
+            <Route path='contactUs' element={<ContactUs />} />
+          </Route>
+          <Route path='customers/:id/home' element={<C_HomeLayout flag={false}/>}>
+            <Route index element={<C_Home />} />
+            <Route path='articles' element={<Articles />} />
+            <Route path='domains' element={<Domains />} />
+            <Route path='links' element={<Links />} />
+            <Route path='contactUs' element={<ContactUs />} />
           </Route>
           <Route path='login' element={<Login />} />
+          <Route path='signup' element={<Signup />} />
         </Route>
       </Routes>
     </BrowserRouter>

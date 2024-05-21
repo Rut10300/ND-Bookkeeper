@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 
-function Home() {
+function M_Home() {
     return (
         <>
             <h1>ManagerHome Home</h1>
@@ -15,4 +15,4 @@ function Home() {
 }
 
 
-export default Home;
+export default M_Home;

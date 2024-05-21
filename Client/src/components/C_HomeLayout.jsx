@@ -4,10 +4,10 @@ import  Header from "./C_Header.jsx"
 import Footer from './Footer.jsx'
 
 //import {Footer} from "../../components/Footer.jsx"
-export default function C_HomeLayout() {
+export default function C_HomeLayout({flag=true}) {
     return (
         <>
-            <Header />
+            <Header flag1={flag} />
             <main>
                 <Outlet />
             </main>

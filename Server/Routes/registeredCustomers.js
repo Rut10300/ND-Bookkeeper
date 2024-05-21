@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
 dotenv.config({ path: "../.env" });
-import customersController from '../Controlles/CustomersController.js';
+import customersController from '../Controlles/registeredCustomersController.js';
 import passwordsController from '../Controlles/PasswordsController.js';
 const router = express.Router();
 router.use(express.json());
@@ -67,30 +67,5 @@ router.delete('/:customerId', async (req, res) => {
         res.status(500).send('Internal Server Error');
     }
 });
-
-router.post('/signup', async (req, res) => {
-    debugger;
-    const newCustomer = req.body;
-    try {
-        const find = await customersController.getCustomerByEmail(newCustomer.email);
-        if (find.data != null) {
-            console.log("badd");
-        }
-        const resultRegister = await customersController.createCustomer(newCustomer);
-        if (resultRegister.insertId > 0) {
-            res.status(200).send(`${resultRegister.insertId}`);
-        } else {
-            res.status(404).send('customer already registered');
-        }
-    } catch (error) {
-        res.status(500).send('Internal Server Error');
-    }
-});
-
-
-
-
-
-
 
 export default router;
