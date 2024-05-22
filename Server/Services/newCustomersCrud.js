@@ -22,7 +22,7 @@ async function createNewCustomer(newCustomer) {
 //getAllCustomers();
 async function getAllNewCustomers() {
     var connection = await Connect();
-    const createCustomerQuery = `SELECT * FROM registeredcustomers`
+    const createCustomerQuery = `SELECT * FROM new_customers`
     try {
         const [result] = await connection.query(createCustomerQuery); // פירוק מבנה נתונים לתוצאה תמציתית
         return prepareResult(false, 0, 0, result);
@@ -33,7 +33,7 @@ async function getAllNewCustomers() {
 }
 async function getNewCustomerById(email) {
     var connection = await Connect();
-    const createCustomerQuery = `SELECT * FROM registeredcustomers where email = "${email}"`
+    const createCustomerQuery = `SELECT * FROM new_customers where email = "${email}"`
     try {
         const [result]= await connection.query(createCustomerQuery);
             if (result.length != 0) {
@@ -50,9 +50,10 @@ async function getNewCustomerById(email) {
 //getCustomerById(13);
 async function getNewCustomerByEmail(email) {
     var connection = await Connect();
-    const createCustomerQuery = `SELECT * FROM new_customers where email = "${email}"`
+    const createCustomerQuery = `SELECT * FROM new_customers where email = "${email}"`;
     try {
         const [result]= await connection.query(createCustomerQuery);
+    
             if (result.length != 0) {
                 return prepareResult(false, 0, 0, result)
             }
@@ -66,7 +67,7 @@ async function getNewCustomerByEmail(email) {
 }
 async function updateNewCustomer(customer) {
     var connection = await Connect();
-    const createCustomerQuery = `UPDATE registeredcustomers SET ? WHERE id = ?`;
+    const createCustomerQuery = `UPDATE new_customers SET ? WHERE id = ?`;
     const [result]= await connection.query(createCustomerQuery, [customer, customer.id])
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)
@@ -78,11 +79,28 @@ async function updateNewCustomer(customer) {
 //deleteCustomer(13)
 async function deleteNewCustomer(id) {
     var connection = await Connect();
-    const createCustomerQuery = `DELETE FROM registeredcustomers where id = ${id}`
+    const createCustomerQuery = `DELETE FROM new_customers where id = ${id}`
     try {
         const [result]= await connection.query(createCustomerQuery);
             if (result.affectedRows > 0) {
                 return prepareResult(false, result.affectedRows , 0)
+            }
+            else {
+                return prepareResult(true, 0, 0);
+            }
+    }
+    catch (err) {
+        console.log(err);
+    }
+}
+async function checkPassword(email, password) {
+    var connection = await Connect();
+    const createCustomerQuery = `SELECT * FROM new_customers where email = "${email}" and temporary_password ="${password}"`
+    console.log(createCustomerQuery);
+    try {
+        const [result]= await connection.query(createCustomerQuery);
+            if (result.length != 0) {
+                return prepareResult(false, 0, 0, result)
             }
             else {
                 return prepareResult(true, 0, 0);
@@ -98,5 +116,6 @@ export default {
     getNewCustomerById,
     getNewCustomerByEmail,
     updateNewCustomer,
-    deleteNewCustomer
+    deleteNewCustomer,
+    checkPassword
 };

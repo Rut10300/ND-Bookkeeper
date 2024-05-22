@@ -1,5 +1,6 @@
-import newCustomersCrud from '../Controlles/newCustomersCrud.js';
-const Controller={
+import newCustomersCrud from '../Services/newCustomersCrud.js';
+
+const Controller = {
     createNewCustomer: async (customer) => {
         return await newCustomersCrud.createNewCustomer(customer);
     },
@@ -10,6 +11,7 @@ const Controller={
         return await newCustomersCrud.getNewCustomerById(id);
     },
     getNewCustomerByEmail: async (email) => {
+
         return await newCustomersCrud.getNewCustomerByEmail(email);
     },
     updateNewCustomer: async (customer) => {
@@ -17,7 +19,9 @@ const Controller={
     },
     deleteNewCustomer: async (id) => {
         return await newCustomersCrud.deleteNewCustomer(id);
+    },
+    checkPassword: async (email, password) => {
+        return await newCustomersCrud.checkPassword(email, password);
     }
-    
 }
 export default Controller;

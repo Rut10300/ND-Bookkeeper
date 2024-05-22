@@ -26,7 +26,7 @@ async function createDb() {
 };
 
 async function createRegisteredCustomersTable() {
-    var createRegisteredCustomersTableQuery = `CREATE TABLE IF NOT EXISTS registeredCustomers (
+    var createRegisteredCustomersTableQuery = `CREATE TABLE IF NOT EXISTS registered_customers (
         id INT AUTO_INCREMENT PRIMARY KEY,
             nickname VARCHAR(255) NOT NULL,
             first_name VARCHAR(255) NOT NULL,
@@ -46,9 +46,9 @@ async function createRegisteredCustomersTable() {
 function createNewCustomers() {
     var createNewCustomersTableQuery = `CREATE TABLE IF NOT EXISTS new_customers (
         id INT PRIMARY KEY AUTO_INCREMENT,
-        email VARCHAR(255) NOT NULL,s
+        email VARCHAR(255) NOT NULL,
         temporary_password VARCHAR(255),
-        paswword_creation_date VARCHAR(255)
+        paswword_creation_date DATETIME
       )`;
     createQuery(createNewCustomersTableQuery);
 }
@@ -57,7 +57,7 @@ function createPasswordsTable() {
     var createPasswordsTableQuery = `CREATE TABLE IF NOT EXISTS passwords (
         id INT PRIMARY KEY AUTO_INCREMENT,
         password VARCHAR(255) NOT NULL,
-        FOREIGN KEY (id) REFERENCES customers(id) ON DELETE CASCADE
+        FOREIGN KEY (id) REFERENCES registered_customers(id) ON DELETE CASCADE
       )`;
     createQuery(createPasswordsTableQuery);
 }
@@ -108,8 +108,8 @@ async function createSendingFormsTable() {
         form_name VARCHAR(255) NOT NULL,
         from_path TEXT NOT NULL,
         signed BOOLEAN NOT NULL,
-        FOREIGN KEY (from_id) REFERENCES customers(id),
-        FOREIGN KEY (to_id) REFERENCES customers(id)
+        FOREIGN KEY (from_id) REFERENCES registered_customers(id),
+        FOREIGN KEY (to_id) REFERENCES registered_customers(id)
     )`;
     await createQuery(createSendingFormsTableQuery);
 }

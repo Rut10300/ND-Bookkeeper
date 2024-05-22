@@ -23,7 +23,8 @@ function Login() {
         if (response.status == 200) {
           const customer = await response.json();
           localStorage.setItem("currentCustomer", JSON.stringify(customer[0]));
-          navigate(`/customers/${customer[0].id}/home`)
+          navigate(`/customers/${customer[0].id}/home`);
+          
         }
         else if (response.status == 404) {
           alert("Incorrect username or password.")
