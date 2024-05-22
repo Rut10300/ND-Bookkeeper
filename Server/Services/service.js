@@ -1,11 +1,11 @@
 
 class service {
     constructor(repository) {
-        this.repository = repository;
+        return this.repository = repository;
     }
     async create(data) {
         try {
-            this.repository.create(data);
+            return this.repository.create(data);
         }
         catch (err) {
             console.log(err);
@@ -13,7 +13,8 @@ class service {
     }
     async getAll() {
         try {
-            this.repository.getAll();
+           return this.repository.getAll();
+            
         }
         catch (err) {
             console.log(err);
@@ -21,15 +22,15 @@ class service {
     }
     async getById(id) {
         try {
-            this.repository.getById(id);
+            return this.repository.getById(id);
         }
         catch (err) {
-            console.log(err);
+            return console.log(err);
         }
     }
     async getByEmail(email) {
         try {
-            this.repository.getByEmail(email);
+            return  this.repository.getByEmail(email);
         }
         catch (err) {
             console.log(err);
@@ -37,7 +38,7 @@ class service {
     }
     async update(data) {
         try {
-            this.repository.update(data);
+            return this.repository.update(data);
         }
         catch (err) {
             console.log(err);
@@ -45,7 +46,8 @@ class service {
     }
     async delete(id) {
         try {
-            this.repository.delete(id);
+            console.log("service");
+            return this.repository.delete(id);
         }
         catch (err) {
             console.log(err);

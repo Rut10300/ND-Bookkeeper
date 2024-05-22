@@ -6,7 +6,7 @@ class controller {
     async create(req, res, next) {
         const newData = req.body;
         try {
-            const result = await this.service.update(newData);
+            const result = await this.service.create(newData);
             if (result.affectedRows > 0) {
                 res.status(200).send(result.insertId);
             } else {
@@ -19,9 +19,7 @@ class controller {
     }
     async getAll(req, res, next) {
         try {
-            console.log("com");
             const result = await this.service.getAll();
-            console.log(result);
             if (result.hasError) {
                 res.status(404).send('Error');
             }
@@ -64,7 +62,9 @@ class controller {
     async delete(req, res, next) {
         const id = req.params.id;
         try {
-            const result = await this.service.delete(idd);
+            console.log(id);
+            const result = await this.service.delete(id);
+            console.log(result);
             if (result.affectedRows > 0) {
                 res.status(200).send(`${id} deleted successfully`);
             } else {

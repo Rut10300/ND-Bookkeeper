@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 import mysql from 'mysql2';
 dotenv.config({ path: "../.env" });
-
+import mysql2 from 'promise-mysql2'
 async function Connect() {
   try {
     const connection = {
