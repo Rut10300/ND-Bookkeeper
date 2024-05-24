@@ -28,14 +28,7 @@ class service {
             return console.log(err);
         }
     }
-    async getByEmail(email) {
-        try {
-            return  this.repository.getByEmail(email);
-        }
-        catch (err) {
-            console.log(err);
-        }
-    }
+  
     async update(data) {
         try {
             return this.repository.update(data);
@@ -46,7 +39,6 @@ class service {
     }
     async delete(id) {
         try {
-            console.log("service");
             return this.repository.delete(id);
         }
         catch (err) {

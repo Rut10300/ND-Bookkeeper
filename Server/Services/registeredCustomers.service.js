@@ -5,6 +5,15 @@ class registeredCustomersService extends service {
     constructor(repository) {
         super(repository);
     }
+    async getByEmail(email) {
+        try {
+            console.log('customer service');
+            return  this.repository.getByEmail(email);
+        }
+        catch (err) {
+            console.log(err);
+        }
+    }
 }
 export default new registeredCustomersService(registeredCustomerRepository);
 // createCustomer( {

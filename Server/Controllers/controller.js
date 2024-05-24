@@ -7,8 +7,8 @@ class controller {
         const newData = req.body;
         try {
             const result = await this.service.create(newData);
-            if (result.affectedRows > 0) {
-                res.status(200).send(result.insertId);
+            if (result.insertId!=-1) {
+                res.status(200).send(`${result.insertId}`);
             } else {
                 res.status(404).send('failed to add');
             }
