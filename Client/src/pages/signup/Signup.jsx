@@ -12,7 +12,7 @@ function Signup() {
     async function signupCustomer() {
       try {
         debugger;
-        const response = await fetch(`http://localhost:8080/signup`, {
+        const response = await fetch(`http://localhost:8080/api/signup`, {
           method: 'POST',
           headers: {
             'Content-type': 'application/json'
@@ -27,7 +27,7 @@ function Signup() {
         }
         else if (response.status == 404) {
           alert("כתובת המייל שלך אינה נמצאת במערכת שלנו")
-          setInput({ email: '' })
+
         }
       }
       catch {
@@ -43,22 +43,29 @@ function Signup() {
     async function getCustomerData(navigate) {
       try {
         debugger;
-        const response = await fetch(`http://localhost:8080/new_customer_login`, {
+        const response = await fetch(`http://localhost:8080/api/new_customer_login`, {
           method: 'POST',
           headers: {
             'Content-type': 'application/json'
           },
           body: JSON.stringify(input)
         });
+        debugger;
+        console.log(response.status);
         if (response.status === 500) {
           alert("Invalid email or password");
-        } else if (response.status === 200) {
+        }
+        if (response.status === 304) {
+          alert("פג התוקף של הסיסמא שלך");
+        }
+        else if (response.status === 200) {
           debugger;
           console.log("po");
           const customer = await response.json();
-          navigate(`/customers/${customer.email}/home`);
-          window.location.href=`/customers/${customer.email}/home`;//להעיף מפהההההההה :)
-        } else if (response.status === 404) {
+          //navigate(`/customers/${customer.email}/home`);
+          window.location.href = `/customers/${customer.email}/addDetails`;//להעיף מפהההההההה :)
+        }
+        else if (response.status === 404) {
           alert("Incorrect username or password.");
           setInput({ email: '', password: '' });
         }

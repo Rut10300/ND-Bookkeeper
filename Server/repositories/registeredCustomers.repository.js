@@ -7,10 +7,13 @@ class registeredCustomerRepository extends reposiroty {
         this.connection = Connect();
     }
     async create(data) {
+        console.log('repos');
         const connection = await Connect();
         const createCustomerQuery = `INSERT INTO registered_customers (nickname, first_name, last_name,email,phone,cellphone, city,street,building_number,entity,entity_number) VALUES ('${data.nickname}', '${data.first_name}','${data.last_name}', '${data.email}','${data.phone}','${data.cellphone}','${data.city}','${data.street}','${data.building_number}', '${data.entity}','${data.entity_number}')`;
+        console.log(createCustomerQuery);
         const [result] = await connection.query(createCustomerQuery)
         if (result.insertId > 0) {
+            console.log('seccseed');
             return prepareResult(false, 0, result.insertId)
         }
         else {

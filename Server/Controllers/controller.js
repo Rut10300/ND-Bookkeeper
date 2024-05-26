@@ -4,16 +4,19 @@ class controller {
         this.service = service;
     }
     async create(req, res, next) {
+        console.log('controller create');
         const newData = req.body;
         try {
             const result = await this.service.create(newData);
-            if (result.insertId!=-1) {
-                res.status(200).send(`${result.insertId}`);
+            console.log(result+" "+result.insertId);
+            if (result.insertId != -1) {
+                console.log('send 200');
+                return res.status(200).send(`${result.insertId}`);
             } else {
-                res.status(404).send('failed to add');
+                return res.status(404).send('failed to add');
             }
         } catch (error) {
-            res.status(500).send('Internal Server Error');
+            return res.status(500).send('Internal Server Error');
         }
 
     }
@@ -32,19 +35,19 @@ class controller {
     }
     async getById(req, res, next) {
         const id = req.params.id;
-    try {
-        const result = await this.service.getById(id);
-        if (result.hasError) {
-            res.status(404).send('Error');
+        try {
+            const result = await this.service.getById(id);
+            if (result.hasError) {
+                res.status(404).send('Error');
+            }
+            else {
+                res.status(200).send(result.data);
+            }
+        } catch (error) {
+            res.status(500).send('Internal Server Error');
         }
-        else {
-            res.status(200).send(result.data);
-        }
-    } catch (error) {
-        res.status(500).send('Internal Server Error');
     }
-    }
-    
+
     async update(req, res, next) {
         const id = req.params.id;
         const updatedData = req.body;

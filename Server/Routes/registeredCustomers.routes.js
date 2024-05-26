@@ -9,6 +9,7 @@ router.get('/', (req, res, next) => {
 });
 
 router.post('/', (req, res, next) => {
+    console.log('routes create');
     registerCustomersController.create(req, res, next);
 });
 

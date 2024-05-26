@@ -5,7 +5,6 @@ import { Connect } from './globalDBFunctions.js';
 
 if (false) {
     createDb();
-    createPasswordsTable();
     createLinksTable();
     createWardsTable();
     createArticlesTable();
@@ -13,6 +12,7 @@ if (false) {
     createSendingFormsTable();
     createRegisteredCustomersTable();
     createNewCustomers()
+    createPasswordsTable();
 }
 
 async function createDb() {
@@ -56,7 +56,7 @@ function createNewCustomers() {
 function createPasswordsTable() {
     var createPasswordsTableQuery = `CREATE TABLE IF NOT EXISTS passwords (
         id INT PRIMARY KEY AUTO_INCREMENT,
-        password VARCHAR(255) NOT NULL,
+        password TEXT NOT NULL,
         FOREIGN KEY (id) REFERENCES registered_customers(id) ON DELETE CASCADE
       )`;
     createQuery(createPasswordsTableQuery);

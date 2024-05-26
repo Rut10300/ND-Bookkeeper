@@ -5,6 +5,7 @@ class service {
     }
     async create(data) {
         try {
+            console.log('services');
             return this.repository.create(data);
         }
         catch (err) {

@@ -11,6 +11,8 @@ import M_Home from './pages/M_Home.jsx'
 import M_HomeLayout from './components/M_HomeLayout.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/signup/Signup.jsx'
+import AddDetails from './pages/AddDetails.jsx';
+
 
 
 
@@ -34,7 +36,7 @@ const App = () => {
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />
           </Route>
-          <Route path='customers/:id/home' element={<C_HomeLayout flag={false}/>}>
+          <Route path='customers/:email/home' element={<C_HomeLayout flag={false}/>}>
             <Route index element={<C_Home />} />
             <Route path='articles' element={<Articles />} />
             <Route path='domains' element={<Domains />} />
@@ -43,6 +45,7 @@ const App = () => {
           </Route>
           <Route path='login' element={<Login />} />
           <Route path='signup' element={<Signup />} />
+          <Route path='customers/:email/addDetails' element={<AddDetails />} />
         </Route>
       </Routes>
     </BrowserRouter>

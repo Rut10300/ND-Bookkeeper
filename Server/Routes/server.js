@@ -1,10 +1,10 @@
 import dotenv from 'dotenv';
 import express from 'express';
-import nodemailer from 'nodemailer';
 import cors from 'cors';
 dotenv.config({ path: "../.env" });
  import registerCustomersRouter from './registeredCustomers.routes.js'
- import accountManagement from './accountManagement.routes.js'
+ import accountManagementRouter from './accountManagement.routes.js'
+ import passwordsRouter from '../Routes/passwords.routes.js';
 
 //import customersController from '../Controlles/registeredCustomersController.js'
 // import passwordsController from '../Controlles/PasswordsController.js'
@@ -16,38 +16,24 @@ const server = express();
 server.use(cors());
 server.use(bodyParser.json())
 server.use("/api/customers",registerCustomersRouter);
-server.use("/api/",accountManagement);
+server.use("/api/",accountManagementRouter);
+server.use('/api/passwords',passwordsRouter);
 
 
 
-// server.post('/new_customer_login', async (req, res) => {
-//     try {
-//         const { email, password } = req.body;
-//         const resultCheckPassword = await newCustomersController.checkPassword(email,password);
-//         if (resultCheckPassword.hasError || resultCheckPassword.data == null) {
-//             return res.status(404).send('Error');
-//         }
-//         if (resultCheckPassword.data[0] == null) {
-//             return res.status(404).send("Incorrect username or password");
-//         }
-//         return res.status(200).send(resultCheckPassword.data[0]); // OK status with user data
-//     } catch (err) {
-//         return res.status(500).send("An error occurred. Please try again later"); // Internal Server Error status
-//     }
-// });
-server.post('/signup', async (req, res) => {
-    const email = req.body.email;
-    const resultGetNewCustomer = await newCustomersController.getNewCustomerByEmail(email);
+// server.post('/signup', async (req, res) => {
+//     const email = req.body.email;
+//     const resultGetNewCustomer = await newCustomersController.getNewCustomerByEmail(email);
     
-    if (resultGetNewCustomer.hasError) {
-        res.status(404);
-    }
-    else {
-        await connectNewCustomer(resultGetNewCustomer.data[0].id,email);
-        res.status(200).send(resultGetNewCustomer);
-    };
+//     if (resultGetNewCustomer.hasError) {
+//         res.status(404);
+//     }
+//     else {
+//         await connectNewCustomer(resultGetNewCustomer.data[0].id,email);
+//         res.status(200).send(resultGetNewCustomer);
+//     };
 
-})
+// })
  server.use((cors({ origin:'http://localhost:5173'})));
 
 server.use((req, res, next) => {
@@ -77,54 +63,3 @@ server.listen(port, host, () => {
 //         }
 //     }
 // }));
-async function connectNewCustomer(id,email) {
-
-    var newPassword=getRandomPassword();
-    var passwordCreationTime =new Date();
-    var newCustomer = {
-        id: id,
-        email: email,
-        temporary_password:  newPassword,
-        paswword_creation_date: passwordCreationTime
-    }
-    var resultCreateNewCustomer = await newCustomersController.updateNewCustomer(newCustomer);
-    if (resultCreateNewCustomer.hasError) {
-        console.log(resultCreateNewCustomer);
-    }
-    else {
-        sendTemporaryPasswordToCustomerEmail(newCustomer);
-    }
-}
-function getRandomPassword() {
-    const characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    let newPassword = '';
-
-    for (let i = 0; i < 8; i++) {
-        newPassword += characters[Math.floor(Math.random() * characters.length)];
-    }
-    return newPassword;
-};
-
-function sendTemporaryPasswordToCustomerEmail(newCustomer) {
-    const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: 'mazaltovchagit16@gmail.com',
-          pass: 'bysr woai nxmd jtti'
-        }
-      });
-    
-      const mailOptions = {
-        from: 'mazaltovchagit16@gmail.com',
-        to: newCustomer.email,
-        subject: 'שלום וברכהההה',
-        text:`${newCustomer.temporary_password} זוהי הסיסמא הזמנית שלך!`
-      };
-    
-      transporter.sendMail(mailOptions, function(error, info){
-        if (error) {
-          console.log(error);
-        }
-      });
-
-}
