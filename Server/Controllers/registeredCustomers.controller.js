@@ -1,7 +1,9 @@
 import controller from "./controller.js";
 import registeredCustomerdService from '../Services/registeredCustomers.service.js';
 import passwordsServices from "../Services/passwords.services.js";
+import newCustomerdService from "../Services/newCustomers.services.js"
 import bcrypt from 'bcrypt';
+import fs from 'fs';
 
 class registerCustomersController extends controller {
     constructor(service) {
@@ -22,17 +24,19 @@ class registerCustomersController extends controller {
         }
     }
     async create(req, res, next) {
-        console.log('controller create');
         try {
             const result = await this.service.create(req.body);
-            console.log(result + " " + result.insertId);
             if (result.insertId != -1) {
-                console.log('send 200');
-                const insertId =  await result.insertId;
-                const hashPassword=await hashPasswordWithUserId(req.body.password);
-                const savePasswordeResponse = await passwordsServices.create({id:insertId,password:hashPassword})
+                const insertId = await result.insertId;
+                const hashPassword = await hashPasswordWithUserId(req.body.password);
+                const savePasswordeResponse = await passwordsServices.create({ id: insertId, password: hashPassword })
                 if (!savePasswordeResponse.hasError) {
-                    return res.status(200).send(`${insertId}`);
+                    const getNewCustomerIdByEmail = await newCustomerdService.getByEmail(req.body.email);
+                    const deleteFromNewCustomersTable = await newCustomerdService.delete(getNewCustomerIdByEmail.data[0].id);
+                    if (!deleteFromNewCustomersTable.hasError) {
+                        createNewFileForNewCustomer(insertId);
+                        return res.status(200).send(`${insertId}`);
+                    }
                 } else {
                     return res.status(404).send('failed to add');
                 }
@@ -45,14 +49,31 @@ class registerCustomersController extends controller {
 
 }
 async function hashPasswordWithUserId(password) {
-   const saltRounds = 10;
-  try {
-      const hashedPassword = await bcrypt.hash(password, saltRounds);
-      console.log('Hashed password:', hashedPassword);
-      return hashedPassword;
-  } catch (error) {
-      console.error('Error hashing password:', error);
-  }
+    const saltRounds = 10;
+    try {
+        const hashedPassword = await bcrypt.hash(password, saltRounds);
+        console.log('Hashed password:', hashedPassword);
+        return hashedPassword;
+    } catch (error) {
+        console.error('Error hashing password:', error);
+    }
+}
+
+async function createNewFileForNewCustomer(insertId) {
+    const newFolderPath = `../../../FilesDB/${insertId}`;
+
+    fs.mkdir(newFolderPath, { recursive: true }, (err) => {
+        if (err) {
+            if (err.code === 'EEXIST') {
+                console.error('התיקיה כבר קיימת:', newFolderPath);
+            } else {
+                console.error('שגיאה ביצירת תיקיה:', err);
+            }
+            return;
+        }
+
+        console.log('התיקיה נוצרה בהצלחה:', newFolderPath);
+    });
 }
 
 export default new registerCustomersController(registeredCustomerdService);

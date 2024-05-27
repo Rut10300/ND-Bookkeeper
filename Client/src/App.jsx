@@ -12,8 +12,8 @@ import M_HomeLayout from './components/M_HomeLayout.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/signup/Signup.jsx'
 import AddDetails from './pages/AddDetails.jsx';
-
-
+import Files from './pages/files/Files.jsx'
+import GeneralFiles from './pages/files/GeneralFiles.jsx'
 
 
 const App = () => {
@@ -36,12 +36,18 @@ const App = () => {
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />
           </Route>
-          <Route path='customers/:email/home' element={<C_HomeLayout flag={false}/>}>
+          <Route path='customers/:id/home' element={<C_HomeLayout isCustomerLogin={true} />}>
             <Route index element={<C_Home />} />
             <Route path='articles' element={<Articles />} />
             <Route path='domains' element={<Domains />} />
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />
+            <Route path='files/general_files' element={<GeneralFiles />} />
+            <Route path='files' element={<Files />} />
+
+            {/* <Route path='files' element={<Files />} >
+              <Route path='general_files' element={<GeneralFiles />} />
+            </Route> */}
           </Route>
           <Route path='login' element={<Login />} />
           <Route path='signup' element={<Signup />} />

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Routes, Route, NavLink, Link, Outlet } from "react-router-dom"
 
-export default function Header({flag1=true}) {
+export default function Header({ isCustomerLogin = false }) {
     return (
         <>
             <header>
@@ -9,8 +9,9 @@ export default function Header({flag1=true}) {
                 <Link to={`articles`}><div className="posts">Articles</div></Link>
                 <Link to={`contactUs`}><div className="posts">Contact Us</div></Link>
                 <Link to={`links`}><div className="posts">link</div></Link>
-                {flag1 && <NavLink to ={'/login'}>כניסת לקוחות</NavLink>}
-                <NavLink to={`/home`} >Home page</NavLink><br/>
+                {isCustomerLogin && <Link to={`files`}><div>files</div></Link>}
+                {!isCustomerLogin && <NavLink to={'/login'}>כניסת לקוחות</NavLink>}
+                <NavLink to={`/home`} >Home page</NavLink><br />
                 <NavLink to={`/manager`} >manager</NavLink>
 
             </header>

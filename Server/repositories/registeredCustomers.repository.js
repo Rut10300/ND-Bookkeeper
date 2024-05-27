@@ -22,15 +22,15 @@ class registeredCustomerRepository extends reposiroty {
     }
     async getAll() {
         const connection = await Connect();
-        const createCustomerQuery = `SELECT * FROM registered_customers`;
-        const [result] = await connection.query(createCustomerQuery);
+        const getAllCustomerQuery = `SELECT * FROM registered_customers`;
+        const [result] = await connection.query(getAllCustomerQuery);
         console.log("pop");
         return await prepareResult(false, 0, 0, result);
     }
     async getById(id) {
         const connection = await Connect();
-        const createCustomerQuery = `SELECT * FROM registered_customers where id = ${id}`
-        const [result] = await connection.query(createCustomerQuery)
+        const getCustomerQuery = `SELECT * FROM registered_customers where id = ${id}`
+        const [result] = await connection.query(getCustomerQuery)
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
         }
@@ -40,9 +40,8 @@ class registeredCustomerRepository extends reposiroty {
     }
     async getByEmail(email) {
         const connection = await Connect();
-        console.log('getByEmail repository');
-        const createCustomerQuery = `SELECT * FROM registered_customers where email = "${email}"`
-        const [result] = await connection.query(createCustomerQuery);
+        const getByIdCustomerQuery = `SELECT * FROM registered_customers where email = "${email}"`
+        const [result] = await connection.query(getByIdCustomerQuery);
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
         }
@@ -52,8 +51,8 @@ class registeredCustomerRepository extends reposiroty {
     }
     async update(data) {
         const connection = await Connect();
-        const createCustomerQuery = `UPDATE registered_customers SET ? WHERE id = ?`;
-        const [result] = await connection.query(createCustomerQuery, [data, data.id])
+        const updateCustomerQuery = `UPDATE registered_customers SET ? WHERE id = ?`;
+        const [result] = await connection.query(updateCustomerQuery, [data, data.id])
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)
         }
@@ -63,8 +62,8 @@ class registeredCustomerRepository extends reposiroty {
     }
     async delete(id) {
         const connection = await Connect();
-        const createCustomerQuery = `DELETE FROM registered_customers where id = ${id}`
-        const [result] = await connection.query(createCustomerQuery);
+        const deleteCustomerQuery = `DELETE FROM registered_customers where id = ${id}`
+        const [result] = await connection.query(deleteCustomerQuery);
         console.log(result);
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)

@@ -5,14 +5,14 @@ import { Connect } from './globalDBFunctions.js';
 
 if (false) {
     createDb();
-    createLinksTable();
     createWardsTable();
     createArticlesTable();
-    createGeneralFormsTable();
-    createSendingFormsTable();
     createRegisteredCustomersTable();
     createNewCustomers()
     createPasswordsTable();
+    createFilesTable();
+    createSendingFilesTable();
+    createLinksTable();
 }
 
 async function createDb() {
@@ -66,7 +66,7 @@ async function createLinksTable() {
     var createLinksTableQuery = `CREATE TABLE IF NOT EXISTS links (
         id INT PRIMARY KEY AUTO_INCREMENT,
         name VARCHAR(255) NOT NULL,
-        save_path TEXT NOT NULL
+        path TEXT NOT NULL
       )`;
     await createQuery(createLinksTableQuery);
 }
@@ -90,28 +90,30 @@ async function createArticlesTable() {
     await createQuery(createArticlesTableQuery)
 }
 
-async function createGeneralFormsTable() {
-    var createGeneralFormsTableQuery = `CREATE TABLE IF NOT EXISTS general_forms(
+async function createFilesTable() {
+    var createFilesTableQuery = `CREATE TABLE IF NOT EXISTS files(
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(255) NOT NULL,
-    save_path TEXT NOT NULL
+    save_path TEXT NOT NULL,
+    is_general BOOLEAN NOT NULL
 )`;
-    await createQuery(createGeneralFormsTableQuery);
+    await createQuery(createFilesTableQuery);
 }
 
-async function createSendingFormsTable() {
-    var createSendingFormsTableQuery = `CREATE TABLE IF NOT EXISTS sending_forms(
+async function createSendingFilesTable() {
+    var createSendingFilesTableQuery = `CREATE TABLE IF NOT EXISTS sended_files(
     id INT PRIMARY KEY AUTO_INCREMENT,
         from_id INT NOT NULL,
         to_id INT NOT NULL,
         message TEXT,
-        form_name VARCHAR(255) NOT NULL,
-        from_path TEXT NOT NULL,
+        file_id INT NOT NULL,
         signed BOOLEAN NOT NULL,
-        FOREIGN KEY (from_id) REFERENCES registered_customers(id),
-        FOREIGN KEY (to_id) REFERENCES registered_customers(id)
+        FOREIGN KEY (from_id) REFERENCES registered_customers(id) ON DELETE CASCADE,
+        FOREIGN KEY (to_id) REFERENCES registered_customers(id) ON DELETE CASCADE,    
+        FOREIGN KEY (file_id) REFERENCES files(id) ON DELETE CASCADE
+
     )`;
-    await createQuery(createSendingFormsTableQuery);
+    await createQuery(createSendingFilesTableQuery);
 }
 async function createQuery(createTableQuery) {
     var connection = await Connect();

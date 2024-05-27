@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { useNavigate, useLocation } from "react-router-dom"
+import { useNavigate, useLocation,useParams } from "react-router-dom"
 export default function AddDetails() {
+    const { email } = useParams();
+    console.log(email + "email");
     const navigate = useNavigate();
     const userValues = {
         nickname: '',
         firstName: '',
         lastName: '',
-        email: '',
+        email: email,
         phone: '',
         cellphone: '',
         city: '',
@@ -90,8 +92,6 @@ export default function AddDetails() {
                         <input id="firstName" className='notTouch' required name="firstName" onChange={(e) => handleInputChange(e)} type="text" placeholder='' /><br />
                         <label htmlFor="lastName">* Last Name</label><br />
                         <input id="lastName" className='notTouch' required name="lastName" onChange={(e) => handleInputChange(e)} type="text" placeholder='' /><br />
-                        <label htmlFor="email">* Email</label><br />
-                        <input id="email" className='notTouch' required name="email" type="email" onChange={(e) => handleInputChange(e)} placeholder='' /><br />
                     </div>
                     <div>
                         <h3>Address</h3>
