@@ -1,4 +1,4 @@
-class reposiroty{
+class Reposiroty{
     constructor() {
     }
     async create(data){
@@ -20,4 +20,4 @@ class reposiroty{
         this.delete(id);
     }
 }
-export default reposiroty;
+export default Reposiroty;

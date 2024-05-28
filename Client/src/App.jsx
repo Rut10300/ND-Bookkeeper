@@ -14,6 +14,7 @@ import Signup from './pages/signup/Signup.jsx'
 import AddDetails from './pages/AddDetails.jsx';
 import Files from './pages/files/Files.jsx'
 import GeneralFiles from './pages/files/GeneralFiles.jsx'
+import UploadFiles from './pages/files/UploadFile.jsx';
 
 
 const App = () => {
@@ -29,6 +30,7 @@ const App = () => {
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />
           </Route>
+
           <Route path='manager' element={<M_HomeLayout />}>
             <Route index element={<M_Home />} />
             <Route path='articles' element={<Articles />} />
@@ -42,12 +44,11 @@ const App = () => {
             <Route path='domains' element={<Domains />} />
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />
-            <Route path='files/general_files' element={<GeneralFiles />} />
-            <Route path='files' element={<Files />} />
-
-            {/* <Route path='files' element={<Files />} >
+            <Route path='files' >
+              <Route index element={<Files />} />
               <Route path='general_files' element={<GeneralFiles />} />
-            </Route> */}
+              <Route path='upload_files' element={<UploadFiles />} />
+            </Route>
           </Route>
           <Route path='login' element={<Login />} />
           <Route path='signup' element={<Signup />} />

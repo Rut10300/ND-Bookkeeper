@@ -1,7 +1,6 @@
-
-import service from "./service.js";
-import registeredCustomerRepository from '../repositories/registeredCustomers.repository.js'
-class registeredCustomersService extends service {
+import Service from "./service.js";
+import RegisteredCustomerRepository from '../Repositories/registeredCustomers.repository.js'
+class RegisteredCustomersService extends Service {
     constructor(repository) {
         super(repository);
     }
@@ -15,7 +14,7 @@ class registeredCustomersService extends service {
         }
     }
 }
-export default new registeredCustomersService(registeredCustomerRepository);
+export default new RegisteredCustomersService(RegisteredCustomerRepository);
 // createCustomer( {
 //     nickname: '12313213',
 //     first_name: 'jjj',

@@ -2,20 +2,21 @@ import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
 dotenv.config({ path: "../.env" });
-import registerCustomersRouter from './registeredCustomers.routes.js'
-import accountManagementRouter from './accountManagement.routes.js'
-import passwordsRouter from '../Routes/passwords.routes.js';
-import filesRouter from '../Routes/files.router.js'
+import RegisterCustomersRouter from './registeredCustomers.routes.js'
+import AccountManagementRouter from './accountManagement.routes.js'
+import PasswordsRouter from '../Routes/passwords.routes.js';
+import FilesRouter from '../Routes/files.router.js'
 const host = process.env.MYSQL_HOST;
 const port = process.env.PORT;
 import bodyParser from 'body-parser';
 const server = express();
 server.use(cors());
 server.use(bodyParser.json())
-server.use("/api/customers", registerCustomersRouter);
-server.use("/api/", accountManagementRouter);
-server.use('/api/passwords', passwordsRouter);
-server.use('/api/files', filesRouter);
+server.use(express.urlencoded({ extended: true }));
+server.use("/api/customers", RegisterCustomersRouter);
+server.use("/api/", AccountManagementRouter);
+server.use('/api/passwords', PasswordsRouter);
+server.use('/api/files', FilesRouter);
 
 server.use((cors({ origin: 'http://localhost:5173' })));
 

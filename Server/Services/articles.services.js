@@ -1,9 +1,9 @@
-import service from "./service.js";
-import articlesRepository from '../repositories/articles.repository.js'
-class articlesService extends service {
+import Service from "./service.js";
+import ArticlesRepository from '../Repositories/articles.repository.js'
+class ArticlesService extends Service {
     constructor(repository) {
         super(repository);
     }
    
 }
-export default new articlesService(articlesRepository);
+export default new ArticlesService(ArticlesRepository);

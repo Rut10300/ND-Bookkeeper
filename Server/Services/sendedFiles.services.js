@@ -1,9 +1,9 @@
-import service from "./service.js";
-import sendedFilesRepository from '../repositories/sendedFiles.repository.js'
-class sendedFilesService extends service {
+import Service from "./service.js";
+import SendedFilesRepository from '../Repositories/sendedFiles.repository.js'
+class SendedFilesService extends Service {
     constructor(repository) {
         super(repository);
     }
    
 }
-export default new sendedFilesService(sendedFilesRepository);
+export default new SendedFilesService(SendedFilesRepository);

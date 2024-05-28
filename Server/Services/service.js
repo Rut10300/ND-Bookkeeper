@@ -1,5 +1,5 @@
 
-class service {
+class Service {
     constructor(repository) {
         return this.repository = repository;
     }
@@ -47,4 +47,4 @@ class service {
         }
     }
 }
-export default service;
+export default Service;

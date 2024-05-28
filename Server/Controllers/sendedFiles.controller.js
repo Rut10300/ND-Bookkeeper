@@ -1,9 +1,9 @@
-import controller from "./controller.js";
-import sendedFilesService from '../Services/sendedFiles.services.js';
-class sendedFilesController extends controller {
+import Controller from "./controller.js";
+import SendedFilesService from '../Services/sendedFiles.services.js';
+class SendedFilesController extends Controller {
     constructor(service) {
         super(service);
     }
 }
 
-export default new sendedFilesController(sendedFilesService);
+export default new SendedFilesController(SendedFilesService);

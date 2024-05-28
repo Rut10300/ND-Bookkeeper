@@ -1,9 +1,9 @@
-import controller from "./controller.js";
-import articlesService from '../Services/articles.services.js';
-class articlesController extends controller {
+import Controller from "./controller.js";
+import ArticlesService from '../Services/articles.services.js';
+class ArticlesController extends Controller {
     constructor(service) {
         super(service);
     }
 }
 
-export default new articlesController(articlesService);
+export default new ArticlesController(ArticlesService);

@@ -1,7 +1,6 @@
 import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
-import reposiroty from './repository.js'
-
-class ArticlesRepository extends reposiroty {
+import Reposiroty from './repository.js'
+class ArticlesRepository extends Reposiroty {
     constructor() {
         super()
         this.connection = Connect();

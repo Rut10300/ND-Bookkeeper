@@ -1,9 +1,9 @@
-import service from "./service.js";
-import wardsRepository from '../repositories/wards.repository.js'
-class wardsService extends service {
+import Service from "./service.js";
+import WardsRepository from '../Repositories/wards.repository.js'
+class WardsService extends Service {
     constructor(repository) {
         super(repository);
     }
    
 }
-export default new wardsService(wardsRepository);
+export default new WardsService(WardsRepository);

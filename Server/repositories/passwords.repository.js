@@ -1,7 +1,7 @@
 import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
-import reposiroty from './repository.js'
+import Reposiroty from './repository.js'
 
-class passwordRepository extends reposiroty {
+class PasswordRepository extends Reposiroty {
     constructor() {
         super()
         this.connection = Connect();
@@ -76,4 +76,4 @@ class passwordRepository extends reposiroty {
 
     }
 }
-export default new passwordRepository();
+export default new PasswordRepository();

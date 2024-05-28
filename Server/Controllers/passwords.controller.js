@@ -1,9 +1,9 @@
-import controller from "./controller.js";
-import passwordsService from '../Services/passwords.services.js';
-class passwordsController extends controller {
+import Controller from "./controller.js";
+import PasswordsService from '../Services/passwords.services.js';
+class PasswordsController extends Controller {
     constructor(service) {
         super(service);
     }
 }
 
-export default new passwordsController(passwordsService);
+export default new PasswordsController(PasswordsService);

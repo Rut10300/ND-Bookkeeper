@@ -1,32 +1,42 @@
 import express from 'express';
-import filesController from '../Controllers/files.controller.js';
+import FilesController from '../Controllers/files.controller.js';
 const router = express.Router();
+import multer from 'multer';
+const upload = multer();
 router.use(express.json());
 
 router.get('/', (req, res, next) => {
-    filesController.getAll(req, res, next);
+    FilesController.getAll(req, res, next);
 });
 router.get('/general_files', (req, res, next) => {
-    filesController.getAllGeneral(req, res, next);
+    FilesController.getAllGeneral(req, res, next);
 
 });
 router.post('/', (req, res, next) => {
     console.log('routes create');
-    filesController.create(req, res, next);
+    FilesController.create(req, res, next);
 });
 
 
+router.get('/general_files/download/:file_id', (req, res, next) => {
+    FilesController.downloadFile(req, res, next);
+    
+});
+router.post('/upload', upload.single('file'), (req, res, next) => {
+    FilesController.create(req, res, next);
+    
+});
 router.get('/:id', (req, res, next) => {
-    filesController.getById(req, res, next)
+    FilesController.getById(req, res, next)
 });
 
 
 router.put('/:id', (req, res, next) => {
-    filesController.update(req, res, next)
+    FilesController.update(req, res, next)
 });
 
 router.delete('/:id', (req, res, next) => {
-    filesController.delete(req, res, next)
+    FilesController.delete(req, res, next)
 });
 
 export default router;

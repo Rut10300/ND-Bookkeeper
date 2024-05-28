@@ -1,11 +1,27 @@
-import controller from "./controller.js";
-import filesService from '../Services/files.services.js';
-import multer from 'multer'
+import Controller from "./controller.js";
+import dotenv from 'dotenv';
+import FilesService from '../Services/files.services.js';
 import fs from 'fs';
 import path from 'path'
-class filesController extends controller {
+import fileUpload from 'express-fileupload'
+dotenv.config({ path: "../.env" });
+
+class FilesController extends Controller {
     constructor(service) {
         super(service);
+    }
+
+    async downloadFile(req, res, next) {
+        try {
+            console.log('download file');
+            const file_id = req.params.file_id;
+            const result = await this.service.getById(file_id);
+            console.log(file_id);
+            console.log(`${result.data[0].save_path}`, `${result.data[0].name}`);
+            res.download(result.data[0].save_path, result.data[0].name);
+        } catch (error) {
+            res.status(500).send('Internal Server Error');
+        }
     }
     async getAllGeneral(req, res, next) {
         try {
@@ -20,58 +36,54 @@ class filesController extends controller {
     }
     async create(req, res, next) {
         console.log('controller create');
-        const { name, from_id, fileData } = req.body;
+        const file = req.file;
+        const name = req.body.name;
+        const from_id = req.body.from_id;
+        console.log("p" + file);
         try {
             console.log("befor save to folder");
-            console.log( req.body);
-            saveSelectedFile(from_id, fileData);
-            // const result = await this.service.create(newData);
-            // console.log(result + " " + result.insertId);
-            // if (true) {
-            //     console.log('send 200');
-            //     return res.status(200).send('1');
-            // } else {
-            //     return res.status(404).send('failed to add');
-            // }
+            const path = await uploadFile(file, from_id, name);
+            console.log(path);
+            const newData = {
+                name: name,
+                save_path: path,
+                is_general: 1
+            }
+            const result = await this.service.create(newData);
+            if (result.insertId != -1) {
+                console.log('send 200');
+                return res.status(200).send(`${result.insertId}`);
+            } else {
+                return res.status(404).send('failed to add');
+            }
         } catch (error) {
             return res.status(500).send('Internal Server Error');
         }
 
     }
 }
-const storage = multer.diskStorage({
-    destination: './uploads/', // Replace with your desired upload directory path
-    filename: (req, file, cb) => {
-        const uniqueFileName = `${Date.now()}-${file.originalname}`;
-        cb(null, uniqueFileName);
-    },
-});
-async function saveFile(filePath, file) {
-    let fileContent;
-   if (file instanceof File) {
-      // Handle File object (assuming from client-side upload)
-      fileContent = await file.arrayBuffer();
-    } else if (file instanceof Buffer) {
-      // Handle Buffer object (e.g., from Multer)
-      fileContent = file;
-    } else {
-      // Handle other cases (throw error or handle differently)
-      throw new Error('Unsupported file format');
-    }
-  
-    await fs.promises.writeFile(filePath, fileContent);
-    console.log(`File saved successfully to ${filePath}`);
-  }
-  
-  async function saveSelectedFile(from_id, selectedFile) {
-    const fileName = selectedFile.name; // Get file name
-    const savePath = `./savedFiles/${from_id}/${fileName}`; // Construct save path
-  
+
+async function uploadFile(file, from_id, name) {
     try {
-      await saveFile(savePath, selectedFile);
+        console.log(process.env.FILESLOCATION);
+        const uploadDir = path.join(process.env.FILESLOCATION, `${from_id}`); // Relative path to the images directory
+
+        // Read the file buffer from the file object
+        const fileBuffer = file.buffer;
+
+        // Construct the full path to save the file
+        const filePath = path.join(uploadDir, name);
+
+        // Write the file buffer to the specified file path
+        await fs.promises.writeFile(filePath, fileBuffer);
+
+        return filePath.replace(/\\/g, '/');
     } catch (error) {
-      console.error(`Error saving file: ${error}`);
+        console.error('Error uploading product image:', error);
+        throw error; // Re-throw the error to handle it in the caller function
     }
 }
 
-export default new filesController(filesService);
+export default new FilesController(FilesService);
+
+

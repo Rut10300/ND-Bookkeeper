@@ -7,6 +7,7 @@ function Signup() {
   const [emailSent, setEmailSent] = useState(false);
 
   function handleSubmit() {
+
     signupCustomer();
 
     async function signupCustomer() {
@@ -27,7 +28,6 @@ function Signup() {
         }
         else if (response.status == 404) {
           alert("כתובת המייל שלך אינה נמצאת במערכת שלנו")
-
         }
       }
       catch {
@@ -37,12 +37,12 @@ function Signup() {
 
   }
 
-  function submitl() {
+  function submitl(e) {
+    e.preventDefault();
     getCustomerData(navigate);
-
     async function getCustomerData(navigate) {
       try {
-        debugger;
+        console.log("befor");
         const response = await fetch(`http://localhost:8080/api/new_customer_login`, {
           method: 'POST',
           headers: {
@@ -50,8 +50,9 @@ function Signup() {
           },
           body: JSON.stringify(input)
         });
+
         debugger;
-        console.log(response.status);
+        console.log("affter");
         if (response.status === 500) {
           alert("Invalid email or password");
         }
@@ -59,15 +60,12 @@ function Signup() {
           alert("פג התוקף של הסיסמא שלך");
         }
         else if (response.status === 200) {
-          debugger;
-          console.log("po");
           const customer = await response.json();
-          //navigate(`/customers/${customer.email}/home`);
-          window.location.href = `/customers/${customer.email}/addDetails`;//להעיף מפהההההההה :)
+          navigate(`/customers/${customer.email}/addDetails`);
+          //window.location.href = `/customers/${customer.email}/addDetails`;//להעיף מפהההההההה :)
         }
         else if (response.status === 404) {
           alert("Incorrect username or password.");
-          setInput({ email: '', password: '' });
         }
       } catch (err) {
         alert("An error occurred. Please try again");
@@ -77,7 +75,7 @@ function Signup() {
   return (
     <>
       <h1>Signup</h1>
-      <form onSubmit={submitl}>
+      <form onSubmit={e => submitl(e)}>
         <label >Email</label>
         <input value={input.email} onChange={(e) => setInput({ ...input, email: e.target.value })} type="text" name='email' placeholder='cha@gmail.com' required />
         {emailSent && <div> <h4>שלחנו לכתובת המייל שלך ססימא זמנית, אנא הכנס אותה:</h4>
@@ -88,7 +86,7 @@ function Signup() {
         <br />
         <NavLink to={`/login`} >התחברות</NavLink>
       </form>
-      <button onClick={() => handleSubmit()}>שליחת קוד אימות למייל</button>
+      <button type="button" onClick={handleSubmit}>שליחת קוד אימות למייל</button>
 
     </>
   )

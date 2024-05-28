@@ -1,11 +1,11 @@
-import controller from "./controller.js";
-import registeredCustomerdService from '../Services/registeredCustomers.service.js';
-import passwordsServices from "../Services/passwords.services.js";
-import newCustomerdService from "../Services/newCustomers.services.js"
+import Controller from "./controller.js";
+import RegisteredCustomerdService from '../Services/registeredCustomers.service.js';
+import PasswordsServices from "../Services/passwords.services.js";
+import NewCustomerdService from "../Services/newCustomers.services.js"
 import bcrypt from 'bcrypt';
 import fs from 'fs';
 
-class registerCustomersController extends controller {
+class RegisterCustomersController extends Controller {
     constructor(service) {
         super(service);
     }
@@ -29,10 +29,10 @@ class registerCustomersController extends controller {
             if (result.insertId != -1) {
                 const insertId = await result.insertId;
                 const hashPassword = await hashPasswordWithUserId(req.body.password);
-                const savePasswordeResponse = await passwordsServices.create({ id: insertId, password: hashPassword })
+                const savePasswordeResponse = await PasswordsServices.create({ id: insertId, password: hashPassword })
                 if (!savePasswordeResponse.hasError) {
-                    const getNewCustomerIdByEmail = await newCustomerdService.getByEmail(req.body.email);
-                    const deleteFromNewCustomersTable = await newCustomerdService.delete(getNewCustomerIdByEmail.data[0].id);
+                    const getNewCustomerIdByEmail = await NewCustomerdService.getByEmail(req.body.email);
+                    const deleteFromNewCustomersTable = await NewCustomerdService.delete(getNewCustomerIdByEmail.data[0].id);
                     if (!deleteFromNewCustomersTable.hasError) {
                         createNewFileForNewCustomer(insertId);
                         return res.status(200).send(`${insertId}`);
@@ -76,4 +76,4 @@ async function createNewFileForNewCustomer(insertId) {
     });
 }
 
-export default new registerCustomersController(registeredCustomerdService);
+export default new RegisterCustomersController(RegisteredCustomerdService);

@@ -1,5 +1,5 @@
 
-class controller {
+class Controller {
     constructor(service) {
         this.service = service;
     }
@@ -8,7 +8,7 @@ class controller {
         const newData = req.body;
         try {
             const result = await this.service.create(newData);
-            console.log(result+" "+result.insertId);
+            console.log(result + " " + result.insertId);
             if (result.insertId != -1) {
                 console.log('send 200');
                 return res.status(200).send(`${result.insertId}`);
@@ -27,7 +27,8 @@ class controller {
                 res.status(404).send('Error');
             }
             else {
-                res.status(200).send(result.data);
+                res.json(result.data);
+                //res.status(200).send(result.data);
             }
         } catch (error) {
             res.status(500).send('Internal Server Error');
@@ -78,4 +79,4 @@ class controller {
         }
     }
 }
-export default controller;
+export default Controller;
