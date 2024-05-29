@@ -13,11 +13,8 @@ class FilesController extends Controller {
 
     async downloadFile(req, res, next) {
         try {
-            console.log('download file');
             const file_id = req.params.file_id;
             const result = await this.service.getById(file_id);
-            console.log(file_id);
-            console.log(`${result.data[0].save_path}`, `${result.data[0].name}`);
             res.download(result.data[0].save_path, result.data[0].name);
         } catch (error) {
             res.status(500).send('Internal Server Error');
@@ -27,7 +24,6 @@ class FilesController extends Controller {
         try {
             const result = await this.service.getAllGeneral();
             if (!result.hasError) {
-                console.log(result.data);
                 res.status(200).send(result.data);
             }
         } catch (error) {
@@ -35,15 +31,11 @@ class FilesController extends Controller {
         }
     }
     async create(req, res, next) {
-        console.log('controller create');
         const file = req.file;
         const name = req.body.name;
         const from_id = req.body.from_id;
-        console.log("p" + file);
         try {
-            console.log("befor save to folder");
             const path = await uploadFile(file, from_id, name);
-            console.log(path);
             const newData = {
                 name: name,
                 save_path: path,
@@ -51,7 +43,6 @@ class FilesController extends Controller {
             }
             const result = await this.service.create(newData);
             if (result.insertId != -1) {
-                console.log('send 200');
                 return res.status(200).send(`${result.insertId}`);
             } else {
                 return res.status(404).send('failed to add');
@@ -65,7 +56,6 @@ class FilesController extends Controller {
 
 async function uploadFile(file, from_id, name) {
     try {
-        console.log(process.env.FILESLOCATION);
         const uploadDir = path.join(process.env.FILESLOCATION, `${from_id}`); // Relative path to the images directory
 
         // Read the file buffer from the file object

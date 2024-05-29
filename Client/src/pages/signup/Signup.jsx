@@ -20,6 +20,7 @@ function Signup() {
           },
           body: JSON.stringify(input)
         });
+        console.log(response);
         if (response.status == 500) {
           alert("Invalid email or password");
         }

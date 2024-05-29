@@ -71,7 +71,8 @@ class NewCustomersRepository extends Reposiroty {
             return prepareResult(true, 0, 0);
         }
     }
-    async getByEmailAndPassword(email, password){
+    async getByEmailAndPassword(email, password) {
+        console.log('get by email and password reposiyhjbh' + email + password);
         const connection = await Connect();
         const createNewCustomerQuery = `SELECT * FROM new_customers where email = "${email}" and temporary_password = "${password}"`;
         console.log(createNewCustomerQuery);

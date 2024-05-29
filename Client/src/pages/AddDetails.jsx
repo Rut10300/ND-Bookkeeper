@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useLocation,useParams } from "react-router-dom"
+import { useNavigate, useLocation, useParams } from "react-router-dom"
 export default function AddDetails() {
     const { email } = useParams();
     console.log(email + "email");
@@ -32,7 +32,7 @@ export default function AddDetails() {
     async function saveDetails() {
 
         const customer = {
-            password:password,
+            password: password,
             nickname: detailsAddUser.nickname,
             first_name: detailsAddUser.firstName,
             last_name: detailsAddUser.lastName,
@@ -55,15 +55,15 @@ export default function AddDetails() {
                     'Content-type': 'application/json'
                 },
                 body: JSON.stringify(customer)
-        
+
             });
-            const insertId =await response.json();
+            const insertId = await response.json();
             if (response.status == 500) {
                 alert("Invalid email or password");
             }
             if (response.status == 200) {
                 console.log(insertId);
-                    navigate(`/customers/${insertId}/home`);
+                navigate(`/customers/${insertId}/home`);
             }
         }
         catch {

@@ -1,5 +1,10 @@
 import Service from "./service.js";
 import RegisteredCustomerRepository from '../Repositories/registeredCustomers.repository.js'
+import NewCustomersRepository from '../Repositories/newCustomers.repository.js'
+import PasswordsRepository from "../Repositories/passwords.repository.js";
+import bcrypt from 'bcrypt';
+import fs from 'fs'
+import { log } from "console";
 class RegisteredCustomersService extends Service {
     constructor(repository) {
         super(repository);
@@ -7,83 +12,60 @@ class RegisteredCustomersService extends Service {
     async getByEmail(email) {
         try {
             console.log('customer service');
-            return  this.repository.getByEmail(email);
+            return RegisteredCustomerRepository.getByEmail(email);
         }
         catch (err) {
             console.log(err);
         }
     }
+    async create(data) {
+        console.log(data +"RUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUT");
+        const result = await RegisteredCustomerRepository.create(data);
+        if (result.insertId != -1) {
+            console.log(result.insertId+" hiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii");
+            const insertId = await result.insertId;
+            console.log(insertId);
+            const hashPassword = await hashPasswordWithUserId(data.password);
+            const savePasswordeResponse = await PasswordsRepository.create({ id: insertId, password: hashPassword })
+            if (!savePasswordeResponse.hasError) {
+                const getNewCustomerIdByEmail = await NewCustomersRepository.getByEmail(data.email);
+                console.log(getNewCustomerIdByEmail.data[0] + 'getNwCustomer');
+                const deleteFromNewCustomersTable = await NewCustomersRepository.delete(getNewCustomerIdByEmail.data[0].id);
+                if (!deleteFromNewCustomersTable.hasError) {
+                    createNewFileForNewCustomer(insertId);
+                    return insertId;
+                }
+            } else {
+                return '404';
+            }
+        }
+    }
+}
+async function hashPasswordWithUserId(password) {
+    const saltRounds = 10;
+    try {
+        const hashedPassword = await bcrypt.hash(password, saltRounds);
+        console.log('Hashed password:', hashedPassword);
+        return hashedPassword;
+    } catch (error) {
+        console.error('Error hashing password:', error);
+    }
+}
+
+async function createNewFileForNewCustomer(insertId) {
+    const newFolderPath = `../../../FilesDB/${insertId}`;
+
+    fs.mkdir(newFolderPath, { recursive: true }, (err) => {
+        if (err) {
+            if (err.code === 'EEXIST') {
+                console.error('התיקיה כבר קיימת:', newFolderPath);
+            } else {
+                console.error('שגיאה ביצירת תיקיה:', err);
+            }
+            return;
+        }
+
+        console.log('התיקיה נוצרה בהצלחה:', newFolderPath);
+    });
 }
 export default new RegisteredCustomersService(RegisteredCustomerRepository);
-// createCustomer( {
-//     nickname: '12313213',
-//     first_name: 'jjj',
-//     last_name: 'Smith',
-//     email: 'jaqddh@xe.com',
-//     phone: '123-456-7890',
-//     cellphone: '987-654-3210',
-//     city: 'New York',
-//     street: '123 Main Street',
-//     building_number: 5,
-//     entity: 'ACME Corp.',
-//     entity_number: '23132'
-//   })
-
-//getAllCustomers();
-
-
-//getCustomerById(13);
-
-
-//getCustomerByEmail('jasj5ככs5v66ככddh@xe.com');
-
-
-
-
-// updateCustomer({
-    //     id: 9,
-    //     nickname: '12313213',
-    //     first_name: 'jjj',
-    //     last_name: 'Smith',
-    //     email: 'חדש',
-    //     phone: '123-456-7890',
-    //     cellphone: '987-654-3210',
-    //     city: 'New d',
-    //     street: '123 Main Street',
-    //     building_number: 5,
-    //     entity: 'ACME hhhhhhhhhhhhhhhh.',
-    //     entity_number: '132'
-    // })
-   
-    
-    //deleteCustomer(13)
-    
-    // export default {
-    //     createCustomer,
-    //     getAllCustomers,
-    //     getCustomerById,
-    //     //getCustomerByEntity_number,
-    //     getCustomerByEmail,
-    //     deleteCustomer,
-    //     updateCustomer
-    // };
-    
-    // //getCustomerByEntity_number(5);
-    // async function getCustomerByEntity_number(entity_number) {
-    //     var connection = await Connect();
-    //     const createCustomerQuery = `SELECT * FROM registered_customers where entity_number = ${entity_number}`
-    //     try {
-    //         connection.query(createCustomerQuery, function (err, result) {
-    //             if (err) throw err;
-    //             if (result.length != 0) {
-    //                 return prepareResult(false, 0, 0, result)
-    //             }
-    //             else {
-    //                 return prepareResult(true, 0, 0);
-    //             }
-    //         });
-    //     }
-    //     catch (err) {
-    //         console.log(err);
-    //     }
-    // }

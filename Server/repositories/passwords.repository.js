@@ -7,6 +7,7 @@ class PasswordRepository extends Reposiroty {
         this.connection = Connect();
     }
     async create(data) {
+        console.log("i am not come to heat");
         console.log(data);
         const connection = await Connect();
         const createPasswordQuery = `INSERT INTO passwords (id,password) VALUES(${data.id},"${data.password}")`;
@@ -27,6 +28,7 @@ class PasswordRepository extends Reposiroty {
         return await prepareResult(false, 0, 0, result);
     }
     async getById(id) {
+        console.log('password repository',id);
         const connection = await Connect();
         const createPasswordsQuery = `SELECT * FROM passwords where id = ${id}`
         const [result] = await connection.query(createPasswordsQuery)
