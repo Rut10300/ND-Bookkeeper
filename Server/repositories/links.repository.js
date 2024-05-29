@@ -51,7 +51,6 @@ class LinksRepository extends Reposiroty {
         const connection = await Connect();
         const deleteLinksQuery = `DELETE FROM links where id = ${id}`
         const [result] = await connection.query(deleteLinksQuery);
-        console.log(result);
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)
         }

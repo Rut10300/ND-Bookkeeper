@@ -1,7 +1,7 @@
 import Service from "./service.js";
 import RegisteredCustomerRepository from '../Repositories/registeredCustomers.repository.js'
 import NewCustomersRepository from '../Repositories/newCustomers.repository.js'
-import PasswordsRepository from "../Repositories/passwords.repository.js";
+import PasswordsRepository from '../Repositories/passwords.repository.js';
 import bcrypt from 'bcrypt';
 import fs from 'fs'
 import { log } from "console";
@@ -11,7 +11,6 @@ class RegisteredCustomersService extends Service {
     }
     async getByEmail(email) {
         try {
-            console.log('customer service');
             return RegisteredCustomerRepository.getByEmail(email);
         }
         catch (err) {
@@ -19,12 +18,10 @@ class RegisteredCustomersService extends Service {
         }
     }
     async create(data) {
-        console.log(data +"RUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUT");
+        console.log("lo");
         const result = await RegisteredCustomerRepository.create(data);
         if (result.insertId != -1) {
-            console.log(result.insertId+" hiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii");
             const insertId = await result.insertId;
-            console.log(insertId);
             const hashPassword = await hashPasswordWithUserId(data.password);
             const savePasswordeResponse = await PasswordsRepository.create({ id: insertId, password: hashPassword })
             if (!savePasswordeResponse.hasError) {
@@ -66,6 +63,7 @@ async function createNewFileForNewCustomer(insertId) {
         }
 
         console.log('התיקיה נוצרה בהצלחה:', newFolderPath);
+        return;
     });
 }
-export default new RegisteredCustomersService(RegisteredCustomerRepository);
+export default new RegisteredCustomersService();

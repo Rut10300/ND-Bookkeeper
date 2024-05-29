@@ -4,13 +4,10 @@ class Controller {
         this.service = service;
     }
     async create(req, res, next) {
-        console.log('controller create');
         const newData = req.body;
         try {
             const result = await this.service.create(newData);
-            console.log(result + " " + result.insertId);
             if (result.insertId != -1) {
-                console.log('send 200');
                 return res.status(200).send(`${result.insertId}`);
             } else {
                 return res.status(404).send('failed to add');
@@ -66,9 +63,7 @@ class Controller {
     async delete(req, res, next) {
         const id = req.params.id;
         try {
-            console.log(id);
             const result = await this.service.delete(id);
-            console.log(result);
             if (result.affectedRows > 0) {
                 res.status(200).send(`${id} deleted successfully`);
             } else {

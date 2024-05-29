@@ -17,9 +17,7 @@ function CustomersTable() {
       if (!response.ok) {
         throw new Error(response.statusText);
       }
-      console.log(response);
       const fetchedCustomers = await response.json();
-      console.log(fetchedCustomers);
       setAllCustomers(fetchedCustomers); // Update state with fetched data
     }
     catch (error) {

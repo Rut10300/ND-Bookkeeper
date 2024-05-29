@@ -6,7 +6,6 @@ class PasswordsService extends Service {
     }
     async getByIdAndPassword(id, password) {
         try {
-            console.log('password services');
             return this.repository.getByIdAndPassword(id, password);
         }
         catch (err) {

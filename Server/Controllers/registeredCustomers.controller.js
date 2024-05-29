@@ -1,5 +1,5 @@
 import Controller from "./controller.js";
-import RegisteredCustomerdService from '../Services/registeredCustomers.service.js';
+import RegisteredCustomerdService from '../Services/registeredCustomers.service.js'
 import PasswordsServices from "../Services/passwords.services.js";
 import NewCustomerdService from "../Services/newCustomers.services.js"
 import bcrypt from 'bcrypt';
@@ -26,12 +26,12 @@ class RegisterCustomersController extends Controller {
     async create(req, res, next) {
         try {
             const data = req.body;
-            const result = await this.service.create(data);
+            const result = await RegisteredCustomerdService.create(data);
             console.log(result);
-            if (result == '404') {
+           if (result == '404') {
                 return res.status(404).send('failed to add');
             } else {
-                return res.status(200).json(result.insertId);
+                return res.status(200).json(result);
             }
         }
         catch (error) {

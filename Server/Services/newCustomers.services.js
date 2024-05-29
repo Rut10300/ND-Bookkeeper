@@ -6,7 +6,6 @@ class NewCustomersService extends Service {
     }
     async getByEmail(email) {
         try {
-            console.log('customer service');
             return  this.repository.getByEmail(email);
         }
         catch (err) {
@@ -15,7 +14,6 @@ class NewCustomersService extends Service {
     }
     async getByEmailAndPassword(email, password) {
         try {
-            console.log('password services');
             return this.repository.getByEmailAndPassword(email, password);
         }
         catch (err) {

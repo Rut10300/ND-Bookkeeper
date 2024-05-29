@@ -7,12 +7,11 @@ class PasswordRepository extends Reposiroty {
         this.connection = Connect();
     }
     async create(data) {
-        console.log("i am not come to heat");
-        console.log(data);
         const connection = await Connect();
         const createPasswordQuery = `INSERT INTO passwords (id,password) VALUES(${data.id},"${data.password}")`;
-        console.log(createPasswordQuery);
+        console.log("ll");
         const [result] = await connection.query(createPasswordQuery)
+        console.log("ujj");
         if (result.insertId > 0) {
             return prepareResult(false, 0, result.insertId)
         }
@@ -24,11 +23,9 @@ class PasswordRepository extends Reposiroty {
         const connection = await Connect();
         const createPasswordsQuery = `SELECT * FROM passwords`;
         const [result] = await connection.query(createPasswordsQuery);
-        console.log("pop");
         return await prepareResult(false, 0, 0, result);
     }
     async getById(id) {
-        console.log('password repository',id);
         const connection = await Connect();
         const createPasswordsQuery = `SELECT * FROM passwords where id = ${id}`
         const [result] = await connection.query(createPasswordsQuery)

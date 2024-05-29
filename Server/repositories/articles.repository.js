@@ -50,7 +50,6 @@ class ArticlesRepository extends Reposiroty {
         const connection = await Connect();
         const deleteArticlesQuery = `DELETE FROM articles where id = ${id}`
         const [result] = await connection.query(deleteArticlesQuery);
-        console.log(result);
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)
         }
