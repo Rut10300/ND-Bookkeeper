@@ -30,7 +30,7 @@ export default function AddNewCustomer() {
         alert("Invalid email or password");
       } else if (response.status == 200) {
         console.log(insertId);
-        navigate(`/customers/${insertId}/home`);
+        alert("לקוח חדש התווסף למערכת בהצלחה ");
       }
     } catch (error) {
       alert("An error occurred!. Please try again ");
