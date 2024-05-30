@@ -15,7 +15,7 @@ function UploadFiles() {
         fileData.append('file', selectedFile);
         fileData.append('name', selectedFile.name); // Add other data as needed
         fileData.append('from_id', id);
-
+        
         try {
             const response = await fetch(`http://localhost:8080/api/files/upload`, {
                 method: 'POST',
@@ -74,7 +74,6 @@ function UploadFiles() {
     return (
         <>
             <div>
-                <p>ppppppppppppppppppp</p>
                 <input type="file" accept="application/pdf" onChange={handleFileChange} />
                 <button onClick={() => uploadHandleSubmit()
                 }>Upload</button>

@@ -15,6 +15,7 @@ import AddDetails from './pages/AddDetails.jsx';
 import Files from './pages/files/Files.jsx'
 import GeneralFiles from './pages/files/GeneralFiles.jsx'
 import UploadFiles from './pages/files/UploadFile.jsx';
+import UploadArticle from './pages/articles/UploadArticle.jsx';
 
 
 const App = () => {
@@ -40,7 +41,10 @@ const App = () => {
           </Route>
           <Route path='customers/:id/home' element={<C_HomeLayout isCustomerLogin={true} />}>
             <Route index element={<C_Home />} />
-            <Route path='articles' element={<Articles />} />
+            <Route path='articles' >
+              <Route index element={<Articles />} />
+              <Route path='upload_article' element={<UploadArticle />} />
+            </Route>
             <Route path='domains' element={<Domains />} />
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />

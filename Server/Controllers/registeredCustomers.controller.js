@@ -2,8 +2,6 @@ import Controller from "./controller.js";
 import RegisteredCustomerdService from '../Services/registeredCustomers.service.js'
 import PasswordsServices from "../Services/passwords.services.js";
 import NewCustomerdService from "../Services/newCustomers.services.js"
-import bcrypt from 'bcrypt';
-import fs from 'fs';
 
 class RegisterCustomersController extends Controller {
     constructor(service) {

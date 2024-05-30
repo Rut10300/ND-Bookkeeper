@@ -39,7 +39,7 @@ class FilesController extends Controller {
             const newData = {
                 name: name,
                 save_path: path,
-                is_general: 0
+                is_general: 1
             }
             const result = await this.service.create(newData);
             if (result.insertId != -1) {

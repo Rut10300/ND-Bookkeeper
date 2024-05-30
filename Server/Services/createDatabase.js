@@ -83,9 +83,8 @@ async function createArticlesTable() {
     id INT PRIMARY KEY AUTO_INCREMENT,
     title TEXT NOT NULL,
     body TEXT NOT NULL,
-    ward_id  INT NOT NULL, 
+    ward_id  INT , 
     FOREIGN KEY (ward_id) REFERENCES wards(id) ON DELETE CASCADE
-
 )`;
     await createQuery(createArticlesTableQuery)
 }

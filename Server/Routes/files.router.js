@@ -24,7 +24,6 @@ router.get('/general_files/download/:file_id', (req, res, next) => {
 });
 router.post('/upload', upload.single('file'), (req, res, next) => {
     FilesController.create(req, res, next);
-    
 });
 router.get('/:id', (req, res, next) => {
     FilesController.getById(req, res, next)

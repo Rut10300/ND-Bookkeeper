@@ -7,8 +7,9 @@ class ArticlesRepository extends Reposiroty {
     }
     async create(data) {
         const connection = await Connect();
-        const createArticlesQuery = `INSERT INTO articles (title, body, ward_id)
-        VALUES ('${data.title}', '${data.body}', '${data.ward_id}')`;
+        const createArticlesQuery = `INSERT INTO articles (title, save_path)
+        VALUES ('${data.title}', '${data.save_path}')`;
+        console.log(createArticlesQuery);
         const [result] = await connection.query(createArticlesQuery)
         if (result.insertId > 0) {
             return prepareResult(false, 0, result.insertId)
