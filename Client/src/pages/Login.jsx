@@ -1,5 +1,7 @@
 import { React, useState } from 'react'
-import { Link, useNavigate,NavLink } from 'react-router-dom'
+
+import { Link, useNavigate, NavLink } from 'react-router-dom'
+const MANAGER_EMAIL = 'rut10300@gmail.com'
 function Login() {
   const navigate = useNavigate();
   const [input, setInput] = useState({ email: '', password: '' });
@@ -23,8 +25,14 @@ function Login() {
         if (response.status == 200) {
           const customer = await response.json();
           localStorage.setItem("currentCustomer", JSON.stringify(customer[0]));
-          navigate(`/customers/${customer[0].id}/home`);
-          
+          if (input.email == MANAGER_EMAIL) {
+            navigate(`/manager`);
+
+          }
+          else {
+            navigate(`/customers/${customer[0].id}/home`);
+          }
+
         }
         else if (response.status == 404) {
           alert("Incorrect username or password.")

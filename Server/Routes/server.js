@@ -8,6 +8,7 @@ import PasswordsRouter from '../Routes/passwords.routes.js';
 import FilesRouter from '../Routes/files.router.js'
 import LinksRouter from '../Routes/links.routes.js'
 import ArticlesRouter from '../Routes/articles.routes.js'
+import NewCustomerRouter from '../Routes/newCustomers.routes.js'
 const host = process.env.MYSQL_HOST;
 const port = process.env.PORT;
 import bodyParser from 'body-parser';
@@ -21,6 +22,7 @@ server.use('/api/passwords', PasswordsRouter);
 server.use('/api/files', FilesRouter);
 server.use('/api/links', LinksRouter);
 server.use('/api/articles', ArticlesRouter);
+server.use('/api/new_customers',NewCustomerRouter)
 
 server.use((cors({ origin: 'http://localhost:5173' })));
 

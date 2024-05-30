@@ -86,33 +86,33 @@ export default function AddDetails() {
                     <div>
                         <label htmlFor="password">סיסמא</label><br />
                         <input id="password" className='notTouch' name="password" onChange={(e) => setPassword(e.target.value)} type="password" placeholder='' /><br />
-                        <label htmlFor="nickname">Nickname</label><br />
+                        <label htmlFor="nickname">שם ייחודי</label><br />
                         <input id="nickname" className='notTouch' name="nickname" onChange={(e) => handleInputChange(e)} type="text" placeholder='' /><br />
-                        <label htmlFor="firstName">* First Name</label><br />
+                        <label htmlFor="firstName">* שם פרטי</label><br />
                         <input id="firstName" className='notTouch' required name="firstName" onChange={(e) => handleInputChange(e)} type="text" placeholder='' /><br />
-                        <label htmlFor="lastName">* Last Name</label><br />
+                        <label htmlFor="lastName">* שם משפחה</label><br />
                         <input id="lastName" className='notTouch' required name="lastName" onChange={(e) => handleInputChange(e)} type="text" placeholder='' /><br />
                     </div>
                     <div>
-                        <h3>Address</h3>
-                        <label htmlFor="street">Street</label><br />
+                        <h3>כתובת</h3>
+                        <label htmlFor="street">רחוב</label><br />
                         <input id="street" className='notTouch' name="street" onChange={(e) => handleInputChange(e)} type="text" placeholder='' /><br />
-                        <label htmlFor="city">* City</label><br />
+                        <label htmlFor="city">* עיר</label><br />
                         <input id="city" className='notTouch' required name="city" onChange={(e) => handleInputChange(e)} type="text" placeholder='' /><br />
-                        <label htmlFor="buildingNumber">Building Number</label><br />
+                        <label htmlFor="buildingNumber">מספר בניין</label><br />
                         <input id="buildingNumber" className='notTouch' name="buildingNumber" type="number" onChange={(e) => handleInputChange(e)} placeholder='' /><br />
                     </div>
                     <div>
-                        <label htmlFor="phone">Phone</label><br />
+                        <label htmlFor="phone">פלאפון</label><br />
                         <input id="phone" className='notTouch' name="phone" type="tel" onChange={(e) => handleInputChange(e)} placeholder='' pattern="[0-9]{10}" /><br />
-                        <label htmlFor="cellphone">Cellphone</label><br />
+                        <label htmlFor="cellphone">טלפון בית</label><br />
                         <input id="cellphone" className='notTouch' name="cellphone" type="tel" onChange={(e) => handleInputChange(e)} placeholder='' pattern="[0-9]{10}" /><br />
-                        <label htmlFor="entity">Entity</label><br />
+                        <label htmlFor="entity">ישות</label><br />
                         <input id="entity" className='notTouch' name="entity" type="text" onChange={(e) => handleInputChange(e)} placeholder='' /><br />
-                        <label htmlFor="entityNumber">Entity Number</label><br />
-                        <input id="entityNumber" className='notTouch' name="entityNumber" type="text" onChange={(e) => handleInputChange(e)} placeholder='' pattern="[0-9]{1}" /><br />
+                        <label htmlFor="entityNumber"> מספר ישות</label><br />
+                        <input id="entityNumber" className='notTouch' name="entityNumber" type="text" onChange={(e) => handleInputChange(e)} placeholder='' pattern="[0-9]{11}" /><br />
                     </div>
-                    <button type="sumbit" id='submitButton' className='submit' style={{ backgroundColor: "rgb(67, 148, 162)", color: 'white' }} >Add</button>
+                    <button type="sumbit" id='submitButton' className='submit' style={{ backgroundColor: "rgb(67, 148, 162)", color: 'white' }} >שליחה</button>
                 </div>
             </form>
         </>

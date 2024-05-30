@@ -4,7 +4,7 @@ import { NavLink, Link } from 'react-router-dom';
 function C_Home() {
     return (
         <>
-            <h1>Home</h1>
+            <h1>בית</h1>
            
         </>
     );

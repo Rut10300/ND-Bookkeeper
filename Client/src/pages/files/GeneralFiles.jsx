@@ -31,7 +31,7 @@ function GeneralFiles() {
 
   return (
     <>
-      <h2>general files</h2>
+      <h2>טפסים כליים</h2>
       {generalFiles.map((file) => (
         <SingleFile key={file.id} file={file} /> // Add unique key for better performance
       ))}

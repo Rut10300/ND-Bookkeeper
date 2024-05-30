@@ -30,7 +30,7 @@ function Links() {
 
   return (
     <>
-      <h1>Links</h1>
+      <h1>לינקים שימושיים</h1>
       {links.map((link) => (
         <><a key={link.id} href={link.path} target="_blank">
           {link.name}

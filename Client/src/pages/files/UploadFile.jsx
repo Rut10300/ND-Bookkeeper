@@ -76,7 +76,7 @@ function UploadFiles() {
             <div>
                 <input type="file" accept="application/pdf" onChange={handleFileChange} />
                 <button onClick={() => uploadHandleSubmit()
-                }>Upload</button>
+                }>העלאה</button>
                 {isAfterUploadFile && <a onClick={openFileInNewTab}>{selectedFile.name}</a>}
                 {displayPDFContent()}
             </div>

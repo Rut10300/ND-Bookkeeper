@@ -16,19 +16,22 @@ function M_Home() {
 
     return (
         <>
-            <h1>Manager Home</h1>
+            <h1>דף הבית - מנהל</h1>
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
                 <NavLink to={`domains`} style={navLinkStyle}>
-                    <div className="todos">Domains</div>
+                    <div className="todos">תחומים</div>
                 </NavLink>
                 <NavLink to={`articles`} style={navLinkStyle}>
-                    <div className="posts">Articles</div>
+                    <div className="posts">מאמרים</div>
                 </NavLink>
                 <NavLink to={`contactUs`} style={navLinkStyle}>
-                    <div className="posts">Contact Us</div>
+                    <div className="posts">צרו קשר</div>
                 </NavLink>
                 <NavLink to={`links`} style={navLinkStyle}>
-                    <div className="posts">Links</div>
+                    <div className="posts">קישורים</div>
+                </NavLink>
+                <NavLink to={`add_new_customer`} style={navLinkStyle}>
+                    <div className="posts">לקוח חדש</div>
                 </NavLink>
             </div>
         </>

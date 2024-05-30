@@ -4,9 +4,11 @@ class Controller {
         this.service = service;
     }
     async create(req, res, next) {
+        console.log('controlle created');
         const newData = req.body;
         try {
             const result = await this.service.create(newData);
+            console.log(result);
             if (result.insertId != -1) {
                 return res.status(200).send(`${result.insertId}`);
             } else {

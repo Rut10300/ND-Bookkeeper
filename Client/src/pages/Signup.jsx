@@ -5,11 +5,8 @@ function Signup() {
   const navigate = useNavigate();
   const [input, setInput] = useState({ email: '', password: '' });
   const [emailSent, setEmailSent] = useState(false);
-
   function handleSubmit() {
-
     signupCustomer();
-
     async function signupCustomer() {
       try {
         debugger;
@@ -22,7 +19,7 @@ function Signup() {
         });
         console.log(response);
         if (response.status == 500) {
-          alert("Invalid email or password");
+          alert("המייל או הסיסמא שהוזנו אינם תקינים");
         }
         if (response.status == 200) {
           setEmailSent(true);
@@ -32,7 +29,7 @@ function Signup() {
         }
       }
       catch {
-        alert("An error occurred!. Please try again ")
+        alert(".התרחשה שגיאה! בבקשה נסה שוב ")
       }
     };
 
@@ -55,7 +52,7 @@ function Signup() {
         debugger;
         console.log("affter");
         if (response.status === 500) {
-          alert("Invalid email or password");
+          alert("המייל או הסיסמא שהוזנו אינם תקינים");
         }
         if (response.status === 304) {
           alert("פג התוקף של הסיסמא שלך");
@@ -75,13 +72,13 @@ function Signup() {
   }
   return (
     <>
-      <h1>Signup</h1>
+      <h1>הרשמה</h1>
       <form onSubmit={e => submitl(e)}>
-        <label >Email</label>
+        <label >מייל</label>
         <input value={input.email} onChange={(e) => setInput({ ...input, email: e.target.value })} type="text" name='email' placeholder='cha@gmail.com' required />
         {emailSent && <div> <h4>שלחנו לכתובת המייל שלך ססימא זמנית, אנא הכנס אותה:</h4>
           <input value={input.password} onChange={(e) => setInput({ ...input, password: e.target.value })} type="Password" placeholder='*********' required />
-          <button type='submit'>Submit</button>
+          <button type='submit'>שליחה</button>
         </div>
         }
         <br />
