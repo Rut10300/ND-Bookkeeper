@@ -30,6 +30,9 @@ function M_Home() {
                 <NavLink to={`links`} style={navLinkStyle}>
                     <div className="posts">קישורים</div>
                 </NavLink>
+                <NavLink to={`files`} style={navLinkStyle}>
+                    <div className="posts">טפסים</div>
+                </NavLink>
                 <NavLink to={`add_new_customer`} style={navLinkStyle}>
                     <div className="posts">לקוח חדש</div>
                 </NavLink>

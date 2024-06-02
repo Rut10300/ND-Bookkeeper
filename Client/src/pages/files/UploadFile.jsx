@@ -1,21 +1,28 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useParams, useOutletContext } from 'react-router-dom';
 import { pdfjs } from 'react-pdf';
 import html2canvas from 'html2canvas';
 
 function UploadFiles() {
+    const [message, setMessage] = useState('');
+    const generalFuncAndTools = useOutletContext();
+    var userData = generalFuncAndTools.funcGetUserData();
     const [selectedFile, setSelectedFile] = useState(null);
     const [fileContent, setFileContent] = useState(null);
     const [isAfterUploadFile, setIsAfterUploadFile] = useState(false);
-    const { id } = useParams();
+    const  id  = userData.id;
+    
 
     async function uploadHandleSubmit() {
+        console.log(id);
         setIsAfterUploadFile(true);
         const fileData = new FormData();
         fileData.append('file', selectedFile);
         fileData.append('name', selectedFile.name); // Add other data as needed
         fileData.append('from_id', id);
-        
+        console.log(message);
+        fileData.append('message', message);
+        fileData.append('to_id', userData.id);
         try {
             const response = await fetch(`http://localhost:8080/api/files/upload`, {
                 method: 'POST',
@@ -56,8 +63,6 @@ function UploadFiles() {
     };
 
     const displayPDFContent = () => {
-
-
         if (fileContent) {
             const blob = new Blob([fileContent], { type: 'application/pdf' });
             const blobURL = URL.createObjectURL(blob);
@@ -73,8 +78,10 @@ function UploadFiles() {
     };
     return (
         <>
+
             <div>
                 <input type="file" accept="application/pdf" onChange={handleFileChange} />
+                <input type="text" onChange={(e) => setMessage(e.target.value)} />
                 <button onClick={() => uploadHandleSubmit()
                 }>העלאה</button>
                 {isAfterUploadFile && <a onClick={openFileInNewTab}>{selectedFile.name}</a>}

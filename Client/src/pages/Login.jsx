@@ -1,8 +1,9 @@
-import { React, useState } from 'react'
-
-import { Link, useNavigate, NavLink } from 'react-router-dom'
+import { React, useState, createContext, useContext } from 'react'
+import { Link, useNavigate, NavLink, useOutletContext } from 'react-router-dom'
 const MANAGER_EMAIL = 'rut10300@gmail.com'
+
 function Login() {
+  const generalFuncAndTools = useOutletContext();
   const navigate = useNavigate();
   const [input, setInput] = useState({ email: '', password: '' });
   function handleSubmit(e) {
@@ -11,7 +12,6 @@ function Login() {
 
     async function getCustomerData() {
       try {
-        debugger;
         const response = await fetch(`http://localhost:8080/api/login`, {
           method: 'POST',
           headers: {
@@ -19,18 +19,23 @@ function Login() {
           },
           body: JSON.stringify(input)
         });
+        debugger;
         if (response.status == 500) {
           alert("Invalid email or password");
         }
         if (response.status == 200) {
-          const customer = await response.json();
-          localStorage.setItem("currentCustomer", JSON.stringify(customer[0]));
+          const user = await response.json();
+          //localStorage.setItem("currentCustomer", JSON.stringify(user[0]));
           if (input.email == MANAGER_EMAIL) {
+            console.log({ type: 'manager', id: user[0].id });
+            generalFuncAndTools.funcSetUserData({ type: 'manager', id: user[0].id });
+            //console.log(generalFuncAndTools.funcGetUserData() + ' login after customer');
             navigate(`/manager`);
 
           }
           else {
-            navigate(`/customers/${customer[0].id}/home`);
+            generalFuncAndTools.funcSetUserData({ type: 'customer', id: user[0].id });
+            navigate(`/customers/${user[0].id}/home`);
           }
 
         }

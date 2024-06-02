@@ -1,6 +1,7 @@
 import Controller from "./controller.js";
 import dotenv from 'dotenv';
 import FilesService from '../Services/files.services.js';
+import SendedFilesService from '../Services/sendedFiles.services.js'
 import fs from 'fs';
 import path from 'path'
 import fileUpload from 'express-fileupload'
@@ -42,8 +43,22 @@ class FilesController extends Controller {
                 is_general: 1
             }
             const result = await this.service.create(newData);
+
             if (result.insertId != -1) {
-                return res.status(200).send(`${result.insertId}`);
+                const newObjDate = {
+                    from_id: req.body.from_id,
+                    to_id: req.body.to_id,
+                    message: req.body.message,
+                    file_id: result.insertId,
+                    signed: 0
+                }
+                const resultEnterToSendedFiles = await SendedFilesService.create(newObjDate)
+                if (resultEnterToSendedFiles != -1) {
+                    return res.status(200).send(`${resultEnterToSendedFiles.insertId}`);
+                }
+                else {
+                    return res.status(404).send('failed to add');
+                }
             } else {
                 return res.status(404).send('failed to add');
             }

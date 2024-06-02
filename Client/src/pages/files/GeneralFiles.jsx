@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useOutletContext } from 'react-router-dom';
 import SingleFile from './SingleFile.jsx';
 
 function GeneralFiles() {
@@ -35,6 +35,7 @@ function GeneralFiles() {
       {generalFiles.map((file) => (
         <SingleFile key={file.id} file={file} /> // Add unique key for better performance
       ))}
+
     </>
   );
 }

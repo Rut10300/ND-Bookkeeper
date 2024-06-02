@@ -1,3 +1,4 @@
+import { get } from 'mongoose';
 import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
 import Reposiroty from './repository.js'
 
@@ -61,6 +62,20 @@ class SendedFilesRepository extends Reposiroty {
             return prepareResult(true, 0, 0);
         }
     }
- 
+
+
+    async getByToId(to_id) {
+        const connection = await Connect();
+        const getSendedFilesQuery = `SELECT * FROM sended_files where to_id = ${to_id}`
+        console.log('repopopop');
+        console.log(getSendedFilesQuery); 
+        const [result] = await connection.query(getSendedFilesQuery)
+        if (result.length != 0) {
+            return prepareResult(false, 0, 0, result)
+        }
+        else {
+            return prepareResult(true, 0, 0);
+        }
+    }
 }
 export default new SendedFilesRepository();

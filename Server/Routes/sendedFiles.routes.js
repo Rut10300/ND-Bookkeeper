@@ -12,6 +12,10 @@ router.post('/', (req, res, next) => {
     SendedFilesController.create(req, res, next);
 });
 
+router.get('/ol',(req, res, next) => {
+    console.log('router ');
+    SendedFilesController.getByToId(req, res, next)
+});
 
 router.get('/:id', (req, res, next) => {
     SendedFilesController.getById(req, res, next)
@@ -21,6 +25,7 @@ router.get('/:id', (req, res, next) => {
 router.put('/:id', (req, res, next) => {
     SendedFilesController.update(req, res, next)
 });
+
 
 router.delete('/:id', (req, res, next) => {
     SendedFilesController.delete(req, res, next)

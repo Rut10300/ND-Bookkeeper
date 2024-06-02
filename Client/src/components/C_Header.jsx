@@ -11,7 +11,7 @@ export default function Header({ isCustomerLogin = false }) {
                     <Link to={`contactUs`}><div className="posts">Contact Us</div></Link>
                     <Link to={`links`}><div className="posts">link</div></Link>
                     {isCustomerLogin && <Link to={`files`}><div>files</div></Link>}
-                    {!isCustomerLogin && <NavLink to={'/login'}>כניסת לקוחות</NavLink>}
+                    {!isCustomerLogin && <NavLink to={'login'}>כניסת לקוחות</NavLink>}
                     <NavLink to={`/home`} >Home page</NavLink>
                     <NavLink to={`/manager`} >manager</NavLink>
                 </div>

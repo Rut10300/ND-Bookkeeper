@@ -23,6 +23,9 @@ function Files() {
             <NavLink to={`upload_files`} style={navLinkStyle}>
                 העלאת קבצים
             </NavLink>
+            <NavLink to={`unsigned_files`} style={navLinkStyle}>
+                 קבצים לחתימה
+            </NavLink>
             <Outlet />
         </>
     );

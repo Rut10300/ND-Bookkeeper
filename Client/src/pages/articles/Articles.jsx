@@ -1,10 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useOutletContext } from 'react-router-dom';
 import SingleArticle from './SingleArticle.jsx'
 import UploadArticle from './UploadArticle.jsx'
 function Articles() {
   const [articles, setArticles] = useState([]); // Initialize with an empty array
-
+  const generalFuncAndTools = useOutletContext();
+  console.log(generalFuncAndTools);
+  
+  // Access the function:
+  const userData = generalFuncAndTools.getUserData();
+  
+  console.log('userData', userData);
   useEffect(() => {
     const fetchArticles = async () => {
       try {
@@ -32,9 +38,9 @@ function Articles() {
   return (
     <>
       <h1>Articles</h1>
-      <NavLink to={`upload_article`} >
+      {userData.type == 'manager' && <NavLink to={`upload_article`} >
         להעלת מאמר
-      </NavLink>
+      </NavLink>}
       {articles.map((article) => (
         <SingleArticle key={article.id} article={article} />
       ))}

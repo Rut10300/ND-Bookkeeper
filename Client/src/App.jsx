@@ -6,9 +6,8 @@ import Domains from './pages/domains/Domains.jsx'
 import Links from './pages/links/Links.jsx'
 import ContactUs from './pages/contactUs/Contact.jsx';
 import Articles from './pages/articles/Articles.jsx'
-import C_HomeLayout from './components/C_HomeLayout.jsx';
+import HomeLayout from './components/HomeLayout.jsx';
 import M_Home from './pages/M_Home.jsx'
-import M_HomeLayout from './components/M_HomeLayout.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx'
 import AddDetails from './pages/AddDetails.jsx';
@@ -17,6 +16,7 @@ import GeneralFiles from './pages/files/GeneralFiles.jsx'
 import UploadFiles from './pages/files/UploadFile.jsx';
 import UploadArticle from './pages/articles/UploadArticle.jsx';
 import AddNewCustomer from './pages/AddNewCustomer.jsx'
+import UnsignedFiles from './pages/files/UnsignedFiles.jsx';
 
 const App = () => {
   return (
@@ -24,24 +24,32 @@ const App = () => {
       <Routes>
         <Route path='/'>
           <Route index element={<Navigate to='/home' replace />} />
-          <Route path='home' element={<C_HomeLayout />}>
+          <Route path='home' element={<HomeLayout />}>
             <Route index element={<C_Home />} />
+            <Route path='login' element={<Login />} />
             <Route path='articles' element={<Articles />} />
             <Route path='domains' element={<Domains />} />
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />
           </Route>
 
-          <Route path='manager' element={<M_HomeLayout />}>
+          <Route path='manager' element={<HomeLayout />}>
             <Route index element={<M_Home />} />
             <Route path='articles' element={<Articles />} />
             <Route path='domains' element={<Domains />} />
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />
             <Route path='add_new_customer' element={<AddNewCustomer />} />
+            <Route path='files' >
+              <Route index element={<Files />} />
+              <Route path='general_files' element={<GeneralFiles />} />
+              <Route path='upload_files' element={<UploadFiles />} />
+              <Route path='unsigned_files' element={<UnsignedFiles />} />
+
+            </Route>
 
           </Route>
-          <Route path='customers/:id/home' element={<C_HomeLayout isCustomerLogin={true} />}>
+          <Route path='customers/:id/home' element={<HomeLayout isCustomerLogin={true} />}>
             <Route index element={<C_Home />} />
             <Route path='articles' >
               <Route index element={<Articles />} />
@@ -54,6 +62,8 @@ const App = () => {
               <Route index element={<Files />} />
               <Route path='general_files' element={<GeneralFiles />} />
               <Route path='upload_files' element={<UploadFiles />} />
+              <Route path='unsigned_files' element={<UnsignedFiles />} />
+
             </Route>
           </Route>
           <Route path='login' element={<Login />} />
