@@ -37,11 +37,12 @@ class LinksRepository extends Reposiroty {
     }
 
     async update(data) {
+        console.log("hi");
         const connection = await Connect();
         const updateLinksQuery = `UPDATE links SET ? WHERE id = ?`;
         const [result] = await connection.query(updateLinksQuery, [data, data.id])
         if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
+            return prepareResult(false, result.affectedRows, data.id)
         }
         else {
             return prepareResult(true, 0, 0);

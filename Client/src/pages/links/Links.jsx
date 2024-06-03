@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useOutletContext } from 'react-router-dom';
 import AddWindow from '../../components/AddWindow.jsx'
+import UpdateWindow from '../../components/UpdateWindow.jsx';
 function Links() {
   const [links, setLinks] = useState([]); // Initialize with an empty array
   const [isShowAddLinksWindow, setIsShowAddLinksWindow] = useState(false);
+  const [uptadeLinksWindow, setUptadeLinksWindow] = useState(null);
   const generalFuncAndTools = useOutletContext();
   console.log(generalFuncAndTools);
 
@@ -71,27 +73,42 @@ function Links() {
   return (
     <>
       <h1>לינקים שימושיים</h1>
-      {userData.type == 'manager' && <button onClick={()=>{setIsShowAddLinksWindow(true)}}>
+      {userData.type == 'manager' && <button onClick={() => { setIsShowAddLinksWindow(true) }}>
         להוספת קישור ➕
-        </button>}<br></br>
-        {isShowAddLinksWindow&&<AddWindow
-         setIsAddWindowShow={setIsShowAddLinksWindow} baseItem={{
+      </button>}<br></br>
+      {isShowAddLinksWindow && <AddWindow
+        setIsAddWindowShow={setIsShowAddLinksWindow} baseItem={{
           name: '',
           path: ''
-        }} propertiesArr={["name","path"]} url={`links`} setFilteredItems={setLinks} />}
+        }} propertiesArr={["name", "path"]} url={`links`} setFilteredItems={setLinks} />}
+      {uptadeLinksWindow != null && <UpdateWindow
+        url={`links/${uptadeLinksWindow.id}`}
+        oldItem={uptadeLinksWindow}
+        setOldItem={setUptadeLinksWindow}
+        filteredItems={links}
+        setFilteredItems={setLinks}
+        allItems={links}
+        setAllItems={setLinks}
+        propertiesArr={["name", "path"]}
+
+      />}
       {links.map((link) => (
         <>
           <a key={link.id} href={link.path} target="_blank">
             {link.name}
           </a>
           {userData.type == 'manager' && <button onClick={() =>
-            generalFuncAndTools.deleteItemFunc(`links/${link.id}`,link.id,links,setLinks)}>
+            generalFuncAndTools.deleteItemFunc(`links/${link.id}`, link.id, links, setLinks)}>
             🗑️
           </button>}
-          <br />
+          {userData.type == 'manager' && <button onClick={() =>
+            setUptadeLinksWindow(link)}>
+            ✏️
+          </button>}
 
+          <br />
         </>
-        
+
       ))}
     </>
   );
