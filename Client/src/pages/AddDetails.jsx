@@ -110,7 +110,7 @@ export default function AddDetails() {
                         <label htmlFor="entity">ישות</label><br />
                         <input id="entity" className='notTouch' name="entity" type="text" onChange={(e) => handleInputChange(e)} placeholder='' /><br />
                         <label htmlFor="entityNumber"> מספר ישות</label><br />
-                        <input id="entityNumber" className='notTouch' name="entityNumber" type="text" onChange={(e) => handleInputChange(e)} placeholder='' pattern="[0-9]{11}" /><br />
+                        <input id="entityNumber" className='notTouch' name="entityNumber" type="text" onChange={(e) => handleInputChange(e)} placeholder='' pattern="[0-9]{2}" /><br />
                     </div>
                     <button type="sumbit" id='submitButton' className='submit' style={{ backgroundColor: "rgb(67, 148, 162)", color: 'white' }} >שליחה</button>
                 </div>

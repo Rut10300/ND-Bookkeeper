@@ -13,7 +13,7 @@ export default function HomeLayout({ isCustomerLogin = false }) {
         return null; // Handle no data case
       }
     }
-    function funcSetUserData(newUserData = { type: 'customer', id: 0 }) {
+    function setUserDataFunc(newUserData = { type: 'customer', id: 0 }) {
       console.log(newUserData);
       localStorage.setItem('currentUserData', JSON.stringify(newUserData));
     }
@@ -21,9 +21,45 @@ export default function HomeLayout({ isCustomerLogin = false }) {
     const context = {
       userType: funcGetUserData(), // This will get the user data object (potentially null)
       getUserData: funcGetUserData,  // Pass the function itself
-      funcSetUserData, // Optional: Pass funcSetUserData as well
+      setUserDataFunc,// Optional: Pass setUserDataFunc as well
+      deleteItemFunc 
     };
+    async function deleteItemFunc(url, itemId, filteredItems, setFilteredItems, allItems = null, setAllItems = null) {
+      if (confirm("Are You Sure that You Want to Delete this item?")) {
+        debugger;
+        try {
+          //delete item form server
+          const response = await fetch(`http://localhost:8080/api/${url}`, {
+            method: "DELETE",
+            headers: {
+              "Content-type": "application/json",
+            },
   
+          });
+          debugger;
+          if (!response.ok) {
+            throw response.statusText;
+          }
+  
+          //delete item from screen
+          console.log(filteredItems);
+          let currentItemIndex = filteredItems.findIndex((e) => e.id == itemId);
+          let tempItemsArr = [...filteredItems];
+          tempItemsArr.splice(currentItemIndex, 1);
+          setFilteredItems(tempItemsArr);
+          if (allItems && setAllItems) {
+            currentItemIndex = allItems.findIndex((e) => e.id == itemId);
+            tempItemsArr = [...allItems];
+            tempItemsArr.splice(currentItemIndex, 1);
+            setAllItems(tempItemsArr);
+          }
+        } catch {
+          alert(`An error occurred. Please try again `);
+        }
+  
+      }
+    }
+
     return (
       <>
         <Header isCustomerLogin={isCustomerLogin} />

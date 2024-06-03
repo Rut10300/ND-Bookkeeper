@@ -28,13 +28,13 @@ function Login() {
           //localStorage.setItem("currentCustomer", JSON.stringify(user[0]));
           if (input.email == MANAGER_EMAIL) {
             console.log({ type: 'manager', id: user[0].id });
-            generalFuncAndTools.funcSetUserData({ type: 'manager', id: user[0].id });
+            generalFuncAndTools.setUserDataFunc({ type: 'manager', id: user[0].id });
             //console.log(generalFuncAndTools.funcGetUserData() + ' login after customer');
             navigate(`/manager`);
 
           }
           else {
-            generalFuncAndTools.funcSetUserData({ type: 'customer', id: user[0].id });
+            generalFuncAndTools.setUserDataFunc({ type: 'customer', id: user[0].id });
             navigate(`/customers/${user[0].id}/home`);
           }
 

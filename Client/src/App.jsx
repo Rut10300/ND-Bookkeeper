@@ -17,7 +17,8 @@ import UploadFiles from './pages/files/UploadFile.jsx';
 import UploadArticle from './pages/articles/UploadArticle.jsx';
 import AddNewCustomer from './pages/AddNewCustomer.jsx'
 import UnsignedFiles from './pages/files/UnsignedFiles.jsx';
-
+import AddLink from './pages/links/AddLink.jsx';
+import AddWindow from './components/AddWindow.jsx';
 const App = () => {
   return (
     <BrowserRouter>
@@ -35,9 +36,15 @@ const App = () => {
 
           <Route path='manager' element={<HomeLayout />}>
             <Route index element={<M_Home />} />
-            <Route path='articles' element={<Articles />} />
+            <Route path='articles' >
+            <Route index element={<Articles />} />
+              <Route path='upload_article' element={<UploadArticle />} />
+            </Route>
             <Route path='domains' element={<Domains />} />
-            <Route path='links' element={<Links />} />
+            <Route path='links' >
+              <Route index element={<Links />} />
+              <Route path='add_link' element={<AddWindow />} />
+            </Route>
             <Route path='contactUs' element={<ContactUs />} />
             <Route path='add_new_customer' element={<AddNewCustomer />} />
             <Route path='files' >
