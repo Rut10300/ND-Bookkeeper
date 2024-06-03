@@ -6,16 +6,15 @@ router.use(express.json());
 router.get('/', (req, res, next) => {
     SendedFilesController.getAll(req, res, next);
 });
-
+router.get('/WHERE_to_id=:to_id',(req, res, next) => {
+    console.log("routree");
+    SendedFilesController.getByToId(req, res, next)
+})
 router.post('/', (req, res, next) => {
-    console.log('routes create');
     SendedFilesController.create(req, res, next);
 });
 
-router.get('/ol',(req, res, next) => {
-    console.log('router ');
-    SendedFilesController.getByToId(req, res, next)
-});
+
 
 router.get('/:id', (req, res, next) => {
     SendedFilesController.getById(req, res, next)

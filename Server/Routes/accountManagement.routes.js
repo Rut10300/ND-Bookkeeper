@@ -5,14 +5,12 @@ import AccountManagementController from '../Controllers/accountManagement.contro
 const router = express.Router();
 router.use(express.json());
 router.post('/login', async (req, res,next) => {
-    console.log('routes');
     AccountManagementController.login(req,res,next);
 });
 router.post('/signup', async (req, res, next) => {
     AccountManagementController.signup(req,res,next);
 });
 router.post('/new_customer_login', async (req, res, next) => {
-    console.log("New customer login");
     AccountManagementController.newCustomerLogin(req,res,next);
 });
 export default router;

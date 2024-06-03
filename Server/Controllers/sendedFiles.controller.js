@@ -5,14 +5,18 @@ class SendedFilesController extends Controller {
         super(service);
     }
     async getByToId(req,res,next){
-        // const to_id = req.params.to_id;
-        // console.log(to_id+' controller');
+         const to_id = req.params.to_id;
+         console.log(to_id+' controller');
         try {
-            const result = await this.service.getByToId('69');
+
+            const result = await this.service.getByToId(to_id);
             if (result.hasError) {
                 return res.status(404).send('Error');
             }
             else {
+                console.log("result.data");
+                console.log(result.data);
+
                 return res.status(200).json(result.data);
             }
         } catch (error) {

@@ -28,7 +28,7 @@ function SingleFile({ file }) {
   }
   return (
     <>
-      <button onClick={() => { showPdf(file.file_id) }}>{file.name == null ? 'להצגת המסמך' : file.name}</button>
+      <button onClick={() => { showPdf(file.file_id ? file.file_id : file.id) }}>{file.name == null ? 'להצגת המסמך' : file.name}</button>
     </>
   );
 }

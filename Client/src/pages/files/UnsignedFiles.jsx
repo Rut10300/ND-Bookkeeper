@@ -15,14 +15,17 @@ function UnsignedFiles() {
   // Fetch general files on component mount (using useEffect)
   console.log(userData.id);
   useEffect(() => {
-    const fetchGeneralFiles = async () => {
+    const fetchUnsignedFiles = async () => {
       try {
-        const response = await fetch(`http://localhost:8080/api/sended_files/ol`, {
+        debugger;
+        console.log(`http://localhost:8080/api/sended_files/WHERE_to_id=${userData.id}`);
+        const response = await fetch(`http://localhost:8080/api/sended_files/WHERE_to_id=${userData.id}`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
           },
         });
+    
         if (response.status === 200) {
 
           setUnsignedFiles(await response.json());
@@ -34,7 +37,7 @@ function UnsignedFiles() {
       }
     };
 
-    fetchGeneralFiles();
+    fetchUnsignedFiles();
   }, []); // Empty dependency array ensures fetching occurs only once on mount]
   return (
     <>

@@ -70,6 +70,7 @@ class SendedFilesRepository extends Reposiroty {
         console.log('repopopop');
         console.log(getSendedFilesQuery); 
         const [result] = await connection.query(getSendedFilesQuery)
+        console.log(result);
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
         }
