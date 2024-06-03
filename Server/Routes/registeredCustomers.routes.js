@@ -7,9 +7,10 @@ router.use(express.json());
 router.get('/', (req, res, next) => {
     RegisterCustomersController.getAll(req, res, next);
 });
-
+router.get('/where_email=:email', (req, res, next) => {
+   RegisterCustomersController.getByEmail(req, res, next);
+});
 router.post('/', (req, res, next) => {
-    console.log('routes create');
     RegisterCustomersController.create(req, res, next);
 });
 

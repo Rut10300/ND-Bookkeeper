@@ -32,6 +32,7 @@ class FilesController extends Controller {
         }
     }
     async create(req, res, next) {
+
         const file = req.file;
         const name = req.body.name;
         const from_id = req.body.from_id;
@@ -40,7 +41,7 @@ class FilesController extends Controller {
             const newData = {
                 name: name,
                 save_path: path,
-                is_general: 1
+                is_general: 0
             }
             const result = await this.service.create(newData);
 
@@ -52,6 +53,7 @@ class FilesController extends Controller {
                     file_id: result.insertId,
                     signed: 0
                 }
+                console.log("newObjDate"+newObjDate);
                 const resultEnterToSendedFiles = await SendedFilesService.create(newObjDate)
                 if (resultEnterToSendedFiles != -1) {
                     return res.status(200).send(`${resultEnterToSendedFiles.insertId}`);

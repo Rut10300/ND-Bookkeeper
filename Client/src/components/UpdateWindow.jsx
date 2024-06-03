@@ -16,6 +16,7 @@ function UpdateCommentWindow({ url, oldItem, setOldItem, filteredItems, setFilte
           },
           body: JSON.stringify(newItem),
         });
+        
         if (!response.ok) {
           throw response.statusText;
         }
