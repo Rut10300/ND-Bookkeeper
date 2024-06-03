@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import { Routes, Route, NavLink, Link, Outlet } from "react-router-dom"
-import Header from "./C_Header.jsx"
+import C_header from "./C_Header.jsx"
+import M_header from "./M_Header.jsx"
 import Footer from './Footer.jsx'
 import { set } from 'mongoose';
 
 export default function HomeLayout({ isCustomerLogin = false }) {
-    function funcGetUserData() {
+  const [userData, setUserData] = useState({ type: 'customer', id: 0 }); // Manage user data state
+
+    function getUserDataFunc() {
       const storedData = localStorage.getItem('currentUserData');
       if (storedData) {
         return JSON.parse(storedData); // Parse JSON string to object
@@ -14,13 +17,13 @@ export default function HomeLayout({ isCustomerLogin = false }) {
       }
     }
     function setUserDataFunc(newUserData = { type: 'customer', id: 0 }) {
-      console.log(newUserData);
+      setUserData(newUserData);
       localStorage.setItem('currentUserData', JSON.stringify(newUserData));
     }
   
     const context = {
-      userType: funcGetUserData(), // This will get the user data object (potentially null)
-      getUserData: funcGetUserData,  // Pass the function itself
+      userType: getUserDataFunc(), // This will get the user data object (potentially null)
+      getUserData: getUserDataFunc,  // Pass the function itself
       setUserDataFunc,// Optional: Pass setUserDataFunc as well
       deleteItemFunc 
     };
@@ -59,10 +62,10 @@ export default function HomeLayout({ isCustomerLogin = false }) {
   
       }
     }
-
     return (
       <>
-        <Header isCustomerLogin={isCustomerLogin} />
+      {userData.type === "customer" && <C_header isCustomerLogin={isCustomerLogin} />}
+      {userData.type === "manager" && <M_header setUserDataFunc={setUserDataFunc}/>}
         <main>
           <Outlet context={context} />
         </main>

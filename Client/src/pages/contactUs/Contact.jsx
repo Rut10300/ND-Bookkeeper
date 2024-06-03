@@ -28,6 +28,7 @@ const Contact= () => {
       if (response.status == 500) {
         alert("Invalid email or password");
       } else if (response.status == 200) {
+        
         alert('ההודעה נשלחה בהצלחה!');
       }
     } catch (error) {

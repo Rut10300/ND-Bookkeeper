@@ -29,7 +29,7 @@ function Login() {
           if (input.email == MANAGER_EMAIL) {
             console.log({ type: 'manager', id: user[0].id });
             generalFuncAndTools.setUserDataFunc({ type: 'manager', id: user[0].id });
-            //console.log(generalFuncAndTools.funcGetUserData() + ' login after customer');
+            //console.log(generalFuncAndTools.getUserDataFunc() + ' login after customer');
             navigate(`/manager`);
 
           }
