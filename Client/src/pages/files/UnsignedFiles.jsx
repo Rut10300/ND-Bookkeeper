@@ -1,13 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useOutletContext } from 'react-router-dom';
+import SingleFile from './SingleFile.jsx';
 
 import { pdfjs } from 'react-pdf';
 import html2canvas from 'html2canvas';
 
 function UnsignedFiles() {
-  const [ggggFiles, setGgggFiles] = useState([]);
+  const [unsignedFiles, setUnsignedFiles] = useState([]);
   const generalFuncAndTools = useOutletContext();
-  const userData = generalFuncAndTools.funcGetUserData();
+  console.log(generalFuncAndTools);
+
+  // Access the function:
+  const userData = generalFuncAndTools.getUserData();
   // Fetch general files on component mount (using useEffect)
   console.log(userData.id);
   useEffect(() => {
@@ -20,8 +24,8 @@ function UnsignedFiles() {
           },
         });
         if (response.status === 200) {
-          
-          setGgggFiles(await response.json());
+
+          setUnsignedFiles(await response.json());
         } else {
           console.error('Error fetching general files:', response.statusText); // Handle API errors more gracefully
         }
@@ -31,17 +35,17 @@ function UnsignedFiles() {
     };
 
     fetchGeneralFiles();
-  }, []); // Empty dependency array ensures fetching occurs only once on mount
+  }, []); // Empty dependency array ensures fetching occurs only once on mount]
   return (
     <>
-      <>
       <h2>טפסים לחתימה</h2>
-      {ggggFiles.map((file) => (
-        <h4>{file.message}</h4> // Add unique key for better performance
+      {unsignedFiles.map((file) => (
+        <div>
+          <h4>{file.from_id}</h4>
+          <h5>{file.message}</h5>
+          <SingleFile key={file.id} file={file} /> 
+        </div>
       ))}
-
-    </>
-
     </>
   );
 }

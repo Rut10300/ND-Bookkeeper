@@ -6,12 +6,12 @@ import html2canvas from 'html2canvas';
 function UploadFiles() {
     const [message, setMessage] = useState('');
     const generalFuncAndTools = useOutletContext();
-    var userData = generalFuncAndTools.funcGetUserData();
+    const userData = generalFuncAndTools.getUserData();
     const [selectedFile, setSelectedFile] = useState(null);
     const [fileContent, setFileContent] = useState(null);
     const [isAfterUploadFile, setIsAfterUploadFile] = useState(false);
-    const  id  = userData.id;
-    
+    const id = userData.id;
+
 
     async function uploadHandleSubmit() {
         console.log(id);

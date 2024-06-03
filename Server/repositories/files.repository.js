@@ -27,8 +27,10 @@ class FilesRepository extends Reposiroty {
     async getById(id) {
         const connection = await Connect();
         const getFilesQuery = `SELECT * FROM  files where id = ${id}`
+        console.log('getFilesQuery', getFilesQuery);
         const [result] = await connection.query(getFilesQuery)
         if (result.length != 0) {
+            console.log('secseed');
             return prepareResult(false, 0, 0, result)
         }
         else {

@@ -7,16 +7,13 @@ function SingleFile({ file }) {
 
   async function showPdf(file_id) {
     try {
-      debugger;
       const response = await fetch(`http://localhost:8080/api/files/general_files/download/${file_id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
         },
       });
-      debugger;
       if (response.status === 200) {
-        console.log('dhfejhb');
         const blob = await response.blob();
         const link = document.createElement('a');
         link.href = window.URL.createObjectURL(blob);
@@ -31,8 +28,7 @@ function SingleFile({ file }) {
   }
   return (
     <>
-      <button onClick={() => { showPdf(file.id) }}>{file.name}</button>
-
+      <button onClick={() => { showPdf(file.file_id) }}>{file.name == null ? 'להצגת המסמך' : file.name}</button>
     </>
   );
 }

@@ -69,4 +69,4 @@ export default function HomeLayout({ isCustomerLogin = false }) {
         <Footer />
       </>
     );
-  }
+  } 
