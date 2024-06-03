@@ -10,6 +10,7 @@ import LinksRouter from '../Routes/links.routes.js'
 import ArticlesRouter from '../Routes/articles.routes.js'
 import NewCustomerRouter from '../Routes/newCustomers.routes.js'
 import SendedFilesRouter from '../Routes/sendedFiles.routes.js'
+import nodemailer from 'nodemailer';
 const host = process.env.MYSQL_HOST;
 const port = process.env.PORT;
 import bodyParser from 'body-parser';
@@ -23,8 +24,44 @@ server.use('/api/passwords', PasswordsRouter);
 server.use('/api/files', FilesRouter);
 server.use('/api/links', LinksRouter);
 server.use('/api/articles', ArticlesRouter);
-server.use('/api/new_customers',NewCustomerRouter)
-server.use('/api/sended_files',SendedFilesRouter)
+server.use('/api/new_customers', NewCustomerRouter)
+server.use('/api/sended_files', SendedFilesRouter)
+server.use('/api/send_email', (req, res, next) => {
+    const data = req.body;
+    const transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+            user: 'mazaltovchagit16@gmail.com',
+            pass: 'bysr woai nxmd jtti'
+        }
+    });
+
+    const mailOptions = {
+        from: 'mazaltovchagit16@gmail.com',
+        to: "rut10300@gmail.com",
+        subject: `${data.name} - שלח/ה לך הודעה דרך אתר האינטרנט שלך`,
+        html: `
+        <div style="text-align: center;">
+            <div style="background-color: lightBlue; display: inline-block; padding: 10px;">
+                <p style="font-size: 16px; color: black;">${data.message}<br/>${data.email}</p>
+            </div>
+        </div>
+        `
+    };
+
+    transporter.sendMail(mailOptions, function (error, info) {
+        if (error) {
+            console.log(error);
+
+        }
+        res.status(200).send("ko");
+    }
+
+);
+
+
+
+});
 
 server.use((cors({ origin: 'http://localhost:5173' })));
 

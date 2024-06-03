@@ -23,6 +23,7 @@ router.get('/general_files/download/:file_id', (req, res, next) => {
     
 });
 router.post('/upload', upload.single('file'), (req, res, next) => {
+    console.log("up r");
     FilesController.create(req, res, next);
 });
 router.get('/:id', (req, res, next) => {

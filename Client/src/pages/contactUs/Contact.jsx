@@ -1,14 +1,80 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
 
-function ContactUs() {
+const Contact= () => {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+
+  async function handleSubmit  (event)  {
+    event.preventDefault();
+
+    // שלח את המידע למייל של המנהל
+    const data = {
+      name,
+      email,
+      message,
+    };
+    debugger;
+    try {
+      const response = await fetch(`http://localhost:8080/api/send_email`, {
+        method: 'POST',
+        headers: {
+          'Content-type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+      debugger;
+      console.log(response.status);
+      if (response.status == 500) {
+        alert("Invalid email or password");
+      } else if (response.status == 200) {
+        alert('ההודעה נשלחה בהצלחה!');
+      }
+    } catch (error) {
+      alert("An error occurred!. Please try again ");
+    }    // ... (שלח את data למייל)
+
+  };
+
   return (
-    <>
-     <h1>Contact Us</h1>
-    </>
+    <div className="container">
+      <h1>צור קשר</h1>
+      <form id="contact-form" onSubmit={handleSubmit}>
+        <label for="name">שם:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          required
+        />
+        <br/>
+
+        <label for="email">דואר אלקטרוני:</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+        />
+        <br/>
+        <label for="message">הודעה:</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="10"
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          required
+        />
+
+        <button type="submit">שלח</button>
+      </form>
+    </div>
   );
+};
 
-}
-
-
-export default ContactUs;
+export default Contact;

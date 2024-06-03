@@ -2,9 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useParams, useOutletContext } from 'react-router-dom';
 import { pdfjs } from 'react-pdf';
 import html2canvas from 'html2canvas';
-
+const MANAGER_EMAIL = 'rut10300@gmail.com'
 function UploadFiles() {
     const [message, setMessage] = useState('');
+    const[toEmail,setToEmail]=useState(MANAGER_EMAIL);
     const generalFuncAndTools = useOutletContext();
     const userData = generalFuncAndTools.getUserData();
     const [selectedFile, setSelectedFile] = useState(null);
@@ -22,7 +23,22 @@ function UploadFiles() {
         fileData.append('from_id', id);
         console.log(message);
         fileData.append('message', message);
-        fileData.append('to_id', userData.id);
+        var response=null;
+        try {
+            response = await fetch(`http://localhost:8080/api/customers/where_email=${toEmail}`, {
+                method: 'GET',
+            });
+
+            if (response.status == 500) {
+                alert("Invalid email or password");
+            }}
+        catch {
+            alert("An error occurred!. Please try again ")
+        }
+        debugger;
+        const data=await response.json();
+        console.log(data[0].id);
+        fileData.append('to_id', data[0].id);
         try {
             const response = await fetch(`http://localhost:8080/api/files/upload`, {
                 method: 'POST',
@@ -80,8 +96,11 @@ function UploadFiles() {
         <>
 
             <div>
-                <input type="file" accept="application/pdf" onChange={handleFileChange} />
-                <input type="text" onChange={(e) => setMessage(e.target.value)} />
+                <input type="file" accept="application/pdf" onChange={handleFileChange}  />
+        
+                {userData.type=='manager' && <input type='email' accept="text" onChange={(e)=>setToEmail(e.target.value)} placeholder='email' />}
+                <br />
+                <input type="text" onChange={(e) => setMessage(e.target.value)} placeholder='message'/>
                 <button onClick={() => uploadHandleSubmit()
                 }>העלאה</button>
                 {isAfterUploadFile && <a onClick={openFileInNewTab}>{selectedFile.name}</a>}
