@@ -19,6 +19,7 @@ router.get('/:id', (req, res, next) => {
 
 
 router.put('/:id', (req, res, next) => {
+    console.log("hi routr");
     LinksController.update(req, res, next)
 });
 
