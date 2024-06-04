@@ -12,6 +12,7 @@ export default function Header({ isCustomerLogin = false }) {
                     <Link to={`domains`}><div className="todos">תחומים</div></Link>
                     <Link to={`links`}><div className="posts">קישורים שימושים</div></Link>
                     <Link to={`articles`}><div className="posts">מאמרים</div></Link>
+                    {isCustomerLogin&&<Link to={`profile`}><div className="posts">פרופיל</div></Link>}
                     {isCustomerLogin && <Link to={`files`}><div>טפסים</div></Link>}
                     <Link to={`.`} > 🏠</Link>
 

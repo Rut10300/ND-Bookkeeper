@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 
-function UpdateCommentWindow({ url, oldItem, setOldItem, filteredItems, setFilteredItems, allItems, setAllItems, propertiesArr, setItemInAdditionalWindow=null }) {
+function UpdateCommentWindow({ url, oldItem, setOldItem, filteredItems, setFilteredItems=null, allItems=null, setAllItems=null, propertiesArr, setItemInAdditionalWindow=null }) {
 
   const [newItem, setNewItem] = useState({ ...oldItem })
 
@@ -34,16 +34,22 @@ function UpdateCommentWindow({ url, oldItem, setOldItem, filteredItems, setFilte
             }                })
         const po=await response1.json();
         setFilteredItems((prev) => {
-          prev = [...prev];
-          prev[currentIndex] = po[0];
-          return prev;
+          if(prev[0]){
+            prev = [...prev];
+            prev[currentIndex] = po[0];
+            return prev;
+          }
+          return po[0];
         });
         if (allItems && setAllItems) {
           currentIndex = allItems.findIndex((e) => e == oldItem);
           setAllItems((prev) => {
-            prev = [...prev];
-            prev[currentIndex] = po[0];
-            return prev;
+            if(prev[0]){
+              prev = [...prev];
+              prev[currentIndex] = po[0];
+              return prev;
+            }
+            return po[0];
           });
         }
         

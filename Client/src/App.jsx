@@ -17,9 +17,9 @@ import UploadFiles from './pages/files/UploadFile.jsx';
 import UploadArticle from './pages/articles/UploadArticle.jsx';
 import AddNewCustomer from './pages/AddNewCustomer.jsx'
 import UnsignedFiles from './pages/files/UnsignedFiles.jsx';
-import AddLink from './pages/links/AddLink.jsx';
 import AddWindow from './components/AddWindow.jsx';
 import Customers from './pages/files/Customers/Customers.jsx';
+import Profile from './pages/profile/Profile.jsx';
 const App = () => {
   return (
     <BrowserRouter>
@@ -67,6 +67,7 @@ const App = () => {
             <Route path='domains' element={<Domains />} />
             <Route path='links' element={<Links />} />
             <Route path='contactUs' element={<ContactUs />} />
+            <Route path='profile' element={<Profile />} />
             <Route path='files' >
               <Route index element={<Files />} />
               <Route path='general_files' element={<GeneralFiles />} />
