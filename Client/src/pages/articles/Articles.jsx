@@ -6,10 +6,10 @@ function Articles() {
   const [articles, setArticles] = useState([]); // Initialize with an empty array
   const generalFuncAndTools = useOutletContext();
   console.log(generalFuncAndTools);
-  
+
   // Access the function:
   const userData = generalFuncAndTools.getUserData();
-  
+
   console.log('userData', userData);
   useEffect(() => {
     const fetchArticles = async () => {
@@ -23,7 +23,9 @@ function Articles() {
         console.log(response.status);
         if (response.status === 200) {
           const fetchedArticles = await response.json();
+          console.log(fetchArticles + ' fetched articles');
           setArticles(fetchedArticles);
+          console.log(articles+'ppppppp'+ ' articles');
         } else {
           console.error('Error fetching articles:', response.statusText);
         }
@@ -41,8 +43,13 @@ function Articles() {
       {userData.type == 'manager' && <NavLink to={`upload_article`} >
         להעלת מאמר
       </NavLink>}
+      <br/>
       {articles.map((article) => (
-        <SingleArticle key={article.id} article={article} />
+        <>
+          {userData.type == 'manager' && <button onClick={() =>
+            generalFuncAndTools.deleteItemFunc(`articles/${article.id}`, article.id, articles, setArticles)}>🗑️</button>}
+          <SingleArticle key={article.id} article={article} />
+        </>
       ))}
     </>
   );

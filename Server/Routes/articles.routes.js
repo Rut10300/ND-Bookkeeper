@@ -24,6 +24,7 @@ router.put('/:id', (req, res, next) => {
 });
 
 router.delete('/:id', (req, res, next) => {
+    console.log('delete article');
     ArticlesController.delete(req, res, next)
 });
 

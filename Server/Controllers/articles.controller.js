@@ -10,20 +10,16 @@ class ArticlesController extends Controller {
     }
     async getAll(req, res) {
         const articles = await this.service.getAll();
-
         const processedArticles = [];
-
         for (const article of articles.data) {
             const filePath = article.save_path;
             const fileContent = await readFile(`${process.env.FILESLOCATION}/articles/${filePath}`);
-
             const articleContentLines = fileContent.split('\n'); // Split file content into lines
-
             const processedArticle = {
+                id:article.id,
                 title: article.title,
                 content: articleContentLines.join('\n'), // Join lines with newlines
             };
-
             processedArticles.push(processedArticle);
         }
         res.status(200).json(processedArticles);
