@@ -9,6 +9,15 @@ class RegisteredCustomersService extends Service {
     constructor(repository) {
         super(repository);
     }
+    async getAll() {
+        try {
+           return RegisteredCustomerRepository.getAll();
+            
+        }
+        catch (err) {
+            console.log(err);
+        }
+    }
     async getByEmail(email) {
         try {
             return RegisteredCustomerRepository.getByEmail(email);
@@ -17,7 +26,7 @@ class RegisteredCustomersService extends Service {
             console.log(err);
         }
     }
-    async create(data) {
+    async create1(data) {
         console.log("lo");
         const result = await RegisteredCustomerRepository.create(data);
         if (result.insertId != -1) {

@@ -1,11 +1,11 @@
 
 class Service {
     constructor(repository) {
+        console.log("repository: " + repository);
         return this.repository = repository;
     }
     async create(data) {
         try {
-            console.log('services');
             return this.repository.create(data);
         }
         catch (err) {

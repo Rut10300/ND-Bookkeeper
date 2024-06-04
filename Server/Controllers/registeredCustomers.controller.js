@@ -24,13 +24,15 @@ class RegisterCustomersController extends Controller {
     async create(req, res, next) {
         try {
             const data = req.body;
-            const result = await RegisteredCustomerdService.create(data);
-            console.log(result);
-           if (result == '404') {
-                return res.status(404).send('failed to add');
+            const result = await RegisteredCustomerdService.create1(data);
+          if (result != -1) {
+                return res.status(200).send(`${result}`);
             } else {
-                return res.status(200).json(result);
+                return res.status(404).send('failed to add');
             }
+        } catch (error) {
+            return res.status(500).send('Internal Server Error');
+        }
         }
         catch (error) {
             return res.status(500).send('Internal Server Error');
@@ -38,5 +40,5 @@ class RegisterCustomersController extends Controller {
 
     }
 
-}
+
 export default new RegisterCustomersController(RegisteredCustomerdService);

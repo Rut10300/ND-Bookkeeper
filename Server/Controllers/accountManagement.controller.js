@@ -1,6 +1,4 @@
-import PasswordsService from '../Services/passwords.services.js';
-import RegisteredCustomersService from "../Services/registeredCustomers.service.js";
-import NewCustomersService from "../Services/newCustomers.services.js"
+
 import AccountManagementServices from '../Services/accountManagement.services.js';
 
 class AccountManagementController {
