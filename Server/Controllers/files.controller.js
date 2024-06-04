@@ -31,7 +31,31 @@ class FilesController extends Controller {
             res.status(500).send('Internal Server Error');
         }
     }
-    async create(req, res, next) {
+    async craete(req, res, next) {
+        const file = req.file;
+        const name = req.body.name;
+        const from_id = req.body.from_id;
+        try {
+            const path = await uploadFile(file, from_id, name);
+            const newData = {
+                name: name,
+                save_path: path,
+                is_general: 1
+            }
+            console.log('newData', newData);
+            const result = await this.service.create(newData);
+            console.log(result);
+            if (result.insertId != -1) {
+                return res.status(200).send(`${result.insertId}`);
+            } else {
+                return res.status(404).send('failed to add');
+            }
+        } catch (error) {
+            return res.status(500).send('Internal Server Error');
+        }
+
+    }
+    async upload(req, res, next) {
 
         const file = req.file;
         const name = req.body.name;
@@ -53,7 +77,7 @@ class FilesController extends Controller {
                     file_id: result.insertId,
                     signed: 0
                 }
-                console.log("newObjDate"+newObjDate);
+                console.log("newObjDate" + newObjDate);
                 const resultEnterToSendedFiles = await SendedFilesService.create(newObjDate)
                 if (resultEnterToSendedFiles != -1) {
                     return res.status(200).send(`${resultEnterToSendedFiles.insertId}`);
@@ -69,6 +93,7 @@ class FilesController extends Controller {
         }
 
     }
+
 }
 
 async function uploadFile(file, from_id, name) {

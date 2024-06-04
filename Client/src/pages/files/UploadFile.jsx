@@ -97,7 +97,6 @@ function UploadFiles() {
 
             <div>
                 <input type="file" accept="application/pdf" onChange={handleFileChange}  />
-        
                 {userData.type=='manager' && <input type='email' accept="text" onChange={(e)=>setToEmail(e.target.value)} placeholder='email' />}
                 <br />
                 <input type="text" onChange={(e) => setMessage(e.target.value)} placeholder='message'/>

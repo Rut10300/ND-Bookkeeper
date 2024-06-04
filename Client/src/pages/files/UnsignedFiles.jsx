@@ -8,9 +8,6 @@ import html2canvas from 'html2canvas';
 function UnsignedFiles() {
   const [unsignedFiles, setUnsignedFiles] = useState([]);
   const generalFuncAndTools = useOutletContext();
-  console.log(generalFuncAndTools);
-
-  // Access the function:
   const userData = generalFuncAndTools.getUserData();
   // Fetch general files on component mount (using useEffect)
   console.log(userData.id);

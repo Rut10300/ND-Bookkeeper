@@ -5,6 +5,7 @@ const router = express.Router();
 router.use(express.json());
 
 router.get('/', (req, res, next) => {
+    console.log('get all registered customers');
     RegisterCustomersController.getAll(req, res, next);
 });
 router.get('/where_email=:email', (req, res, next) => {

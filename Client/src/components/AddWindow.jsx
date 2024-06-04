@@ -48,7 +48,6 @@ function AddWindow({ setIsAddWindowShow, baseItem, propertiesArr, url, setFilter
             }
         })()
     }
-
     return (
         <div >
             <div >

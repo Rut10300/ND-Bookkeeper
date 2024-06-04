@@ -10,6 +10,7 @@ class FilesRepository extends Reposiroty {
         const connection = await Connect();
         const createFilesQuery = `INSERT INTO  files (name, save_path, is_general)
         VALUES ('${data.name}', '${data.save_path}', '${data.is_general}')`;
+        console.log(createFilesQuery);
         const [result] = await connection.query(createFilesQuery)
         if (result.insertId > 0) {
             return prepareResult(false, 0, result.insertId)

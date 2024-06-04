@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useOutletContext } from 'react-router-dom';
 import SingleFile from './SingleFile.jsx';
-
+import AddFileWindow from './AddFileWindow.jsx';
 function GeneralFiles() {
   const [generalFiles, setGeneralFiles] = useState([]);
-
+  const [isAddWindowShow, setIsAddWindowShow] = useState(false);
+  const generalFuncAndTools = useOutletContext();
+  const userData = generalFuncAndTools.getUserData();
   // Fetch general files on component mount (using useEffect)
   useEffect(() => {
     const fetchGeneralFiles = async () => {
@@ -29,13 +31,30 @@ function GeneralFiles() {
     fetchGeneralFiles();
   }, []); // Empty dependency array ensures fetching occurs only once on mount
 
+
   return (
     <>
-      <h2>טפסים כליים</h2>
+      <h2>טפסים כלליים</h2>
+      {/* <button onClick={() => setIsAddWindowShow(prevValue => !prevValue)}>הוספת טופס</button> */}
+      {userData.type == 'manager' && <button onClick={()=>setIsAddWindowShow(isAddWindowShow=>!isAddWindowShow)}> + הוספת טופס</button>}
+      <br/>
       {generalFiles.map((file) => (
         <SingleFile key={file.id} file={file} /> // Add unique key for better performance
       ))}
-
+      {isAddWindowShow && (
+        <AddFileWindow
+          setIsAddWindowShow={setIsAddWindowShow}
+          baseItem={{
+            name: '',
+            file: '',
+            is_general: 1
+          }}
+          propertiesArr={['name', 'file']}
+          url={`files`}
+          setFilteredItems={setGeneralFiles}
+          setAllItems={generalFiles}
+        />
+      )}
     </>
   );
 }
