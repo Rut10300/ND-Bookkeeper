@@ -31,10 +31,11 @@ class FilesController extends Controller {
             res.status(500).send('Internal Server Error');
         }
     }
-    async craete(req, res, next) {
+    async create(req, res, next) {
         const file = req.file;
         const name = req.body.name;
         const from_id = req.body.from_id;
+        console.log(file + ' ' + name + ' ' + from_id);
         try {
             const path = await uploadFile(file, from_id, name);
             const newData = {
@@ -97,6 +98,7 @@ class FilesController extends Controller {
 }
 
 async function uploadFile(file, from_id, name) {
+
     try {
         const uploadDir = path.join(process.env.FILESLOCATION, `${from_id}`); // Relative path to the images directory
 

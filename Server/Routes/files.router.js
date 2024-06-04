@@ -20,7 +20,6 @@ router.post('/', (req, res, next) => {
 
 router.get('/general_files/download/:file_id', (req, res, next) => {
     FilesController.downloadFile(req, res, next);
-    
 });
 router.post('/upload', upload.single('file'), (req, res, next) => {
     FilesController.upload(req, res, next);

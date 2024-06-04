@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink,useOutletContext } from 'react-router-dom';
 import { pdfjs } from 'react-pdf';
 import html2canvas from 'html2canvas';
 
 function SingleFile({ file }) {
-
+  const generalFuncAndTools = useOutletContext();
+  const userData = generalFuncAndTools.getUserData();
   async function showPdf(file_id) {
     try {
       const response = await fetch(`http://localhost:8080/api/files/general_files/download/${file_id}`, {
@@ -28,6 +29,7 @@ function SingleFile({ file }) {
   }
   return (
     <>
+    
       <button onClick={() => { showPdf(file.file_id ? file.file_id : file.id) }}>{file.name == null ? 'להצגת המסמך' : file.name}</button>
     </>
   );

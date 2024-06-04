@@ -39,7 +39,12 @@ function GeneralFiles() {
       {userData.type == 'manager' && <button onClick={()=>setIsAddWindowShow(isAddWindowShow=>!isAddWindowShow)}> + הוספת טופס</button>}
       <br/>
       {generalFiles.map((file) => (
-        <SingleFile key={file.id} file={file} /> // Add unique key for better performance
+        <>
+        {userData.type=='manager'&&<button onClick={() =>
+            generalFuncAndTools.deleteItemFunc(`files/${file.id}`, file.id, generalFiles, setGeneralFiles)}>🗑️</button>}
+        <SingleFile key={file.id} file={file} /> 
+        <br/>
+        </>
       ))}
       {isAddWindowShow && (
         <AddFileWindow

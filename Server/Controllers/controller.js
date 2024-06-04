@@ -6,6 +6,7 @@ class Controller {
     async create(req, res, next) {
         console.log('controlle created');
         const newData = req.body;
+        console.log(newData);
         try {
             const result = await this.service.create(newData);
             console.log(result);
