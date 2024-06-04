@@ -7,17 +7,17 @@ router.use(express.json());
 router.get('/', (req, res, next) => {
     PasswordsController.getAll(req, res, next);
 });
-
 router.post('/', (req, res, next) => {
-    console.log('routes create');
     PasswordsController.create(req, res, next);
 });
-
+router.post('/:id', (req, res, next) => {
+    console.log('routes create');
+    PasswordsController.verifyPassword(req, res, next);
+});
 
 router.get('/:id', (req, res, next) => {
     PasswordsController.getById(req, res, next)
 });
-
 
 router.put('/:id', (req, res, next) => {
     PasswordsController.update(req, res, next)

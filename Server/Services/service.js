@@ -1,7 +1,6 @@
 
 class Service {
     constructor(repository) {
-        console.log("repository: " + repository);
         return this.repository = repository;
     }
     async create(data) {
@@ -23,6 +22,7 @@ class Service {
     }
     async getById(id) {
         try {
+            console.log(id+' id');
             return this.repository.getById(id);
         }
         catch (err) {
