@@ -49,6 +49,7 @@ export default function AddDetails() {
         }
         try {
             console.log(customer);
+            debugger;
             const response = await fetch(`http://localhost:8080/api/customers`, {
                 method: 'POST',
                 headers: {
@@ -57,13 +58,15 @@ export default function AddDetails() {
                 body: JSON.stringify(customer)
 
             });
-            const insertId = await response.json();
+            debugger;
+            const j=await response.json();
+            
+            debugger;
             if (response.status == 500) {
                 alert("Invalid email or password");
             }
             if (response.status == 200) {
-                console.log(insertId);
-                navigate(`/customers/${insertId}/home`);
+                navigate(`/customers/${j}/home`);
             }
         }
         catch {

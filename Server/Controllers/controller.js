@@ -21,13 +21,16 @@ class Controller {
     }
     async getAll(req, res, next) {
         try {
+            console.log("this.service");
+            console.log(this.service);
             const result = await this.service.getAll();
+            console.log(result);
+
             if (result.hasError) {
                 res.status(404).send('Error');
             }
             else {
-                res.json(result.data);
-                //res.status(200).send(result.data);
+                res.status(200).json(result.data);
             }
         } catch (error) {
             res.status(500).send('Internal Server Error');

@@ -19,6 +19,7 @@ import AddNewCustomer from './pages/AddNewCustomer.jsx'
 import UnsignedFiles from './pages/files/UnsignedFiles.jsx';
 import AddLink from './pages/links/AddLink.jsx';
 import AddWindow from './components/AddWindow.jsx';
+import Customers from './pages/files/Customers/Customers.jsx';
 const App = () => {
   return (
     <BrowserRouter>
@@ -40,13 +41,15 @@ const App = () => {
             <Route path='articles' >
             <Route index element={<Articles />} />
               <Route path='upload_article' element={<UploadArticle />} />
-            </Route>8
+            </Route>
             <Route path='domains' element={<Domains />} />
             <Route path='links' >
               <Route index element={<Links />} />
               <Route path='add_link' element={<AddWindow />} />
             </Route>
             <Route path='contactUs' element={<ContactUs />} />
+            <Route path='customers' element={<Customers />} />
+
             <Route path='add_new_customer' element={<AddNewCustomer />} />
             <Route path='files' >
               <Route index element={<Files />} />

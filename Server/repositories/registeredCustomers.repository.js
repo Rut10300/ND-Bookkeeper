@@ -21,10 +21,10 @@ class RegisteredCustomerRepository extends Reposiroty {
         }
     }
     async getAll() {
+        console.log("pop");
         const connection = await Connect();
         const getAllCustomerQuery = `SELECT * FROM registered_customers`;
         const [result] = await connection.query(getAllCustomerQuery);
-        console.log("pop");
         return await prepareResult(false, 0, 0, result);
     }
     async getById(id) {
