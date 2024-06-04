@@ -24,7 +24,9 @@ class RegisterCustomersController extends Controller {
     async create(req, res, next) {
         try {
             const data = req.body;
-            const result = await RegisteredCustomerdService.create1(data);
+            console.log(RegisteredCustomerdService);
+            //const RegisteredCustomerdService1=RegisteredCustomerdService
+            const result = await RegisteredCustomerdService.create(data);
           if (result != -1) {
                 return res.status(200).send(`${result}`);
             } else {

@@ -9,10 +9,44 @@ class RegisteredCustomersService extends Service {
     constructor(repository) {
         super(repository);
     }
+    async create(data) {
+        try {
+            return RegisteredCustomerRepository.create(data);
+        }
+        catch (err) {
+            console.log(err);
+        }
+    }
     async getAll() {
         try {
+            
            return RegisteredCustomerRepository.getAll();
             
+        }
+        catch (err) {
+            console.log(err);
+        }
+    }
+    async getById(id) {
+        try {
+            return RegisteredCustomerRepository.getById(id);
+        }
+        catch (err) {
+            return console.log(err);
+        }
+    }
+  
+    async update(data) {
+        try {
+            return RegisteredCustomerRepository.update(data);
+        }
+        catch (err) {
+            console.log(err);
+        }
+    }
+    async delete(id) {
+        try {
+            return RegisteredCustomerRepository.delete(id);
         }
         catch (err) {
             console.log(err);
@@ -26,7 +60,7 @@ class RegisteredCustomersService extends Service {
             console.log(err);
         }
     }
-    async create1(data) {
+    async create(data) {
         console.log("lo");
         const result = await RegisteredCustomerRepository.create(data);
         if (result.insertId != -1) {
