@@ -6,7 +6,11 @@ function Profile() {
     const generalFuncAndTools = useOutletContext();
     const userData = generalFuncAndTools.getUserData();
     const [customerDetails, setCustomerDetails] = useState([]);
+    const [updateCustomerPassword, setUpdateCustomerPassword] = useState(null);
     const [updateCustomer, setUpdateCustomer] = useState(null);
+    const [showVerifyPassword, setShowVerifyPassword] = useState(false);
+    const [verifyPassword, setVerifyPassword] = useState('');
+
     useEffect(() => {
         const fetchCustomerDetails = async () => {
             try {
@@ -31,7 +35,7 @@ function Profile() {
 
         fetchCustomerDetails();
     }, []);
-    async function changePassword(){
+    async function changePassword() {
         try {
             const response = await fetch(`http://localhost:8080/api/passwords/${userData.id}`, {
                 method: 'GET',
@@ -40,8 +44,15 @@ function Profile() {
                 },
             });
             if (response.status === 200) {
+                debugger;
                 const fetchedGetPassword = await response.json();
-                
+                if (fetchedGetPassword[0].password == verifyPassword) {
+                    setUpdateCustomerPassword(fetchedGetPassword[0]);
+                    setUpdatePassword(!updatePassword);
+                }
+                else {
+                    alert("סיסמא שגויה");
+                }
             } else {
                 console.error('Error fetching links:', response.statusText);
             }
@@ -51,6 +62,29 @@ function Profile() {
     }
     return (
         <>
+            <button onClick={() =>
+                setShowVerifyPassword(!showVerifyPassword)}>
+                שינוי סיסמא
+            </button>
+
+            {showVerifyPassword &&
+                <div>
+                    <label>הכנס את הסיסמא שלך</label>
+                    <input type="password" placeholder='********' onChange={(e) => setVerifyPassword(e.target.value)}></input>
+                    <button onClick={changePassword}>שלח</button>
+                </div>}
+
+            {updateCustomerPassword != null && <UpdateWindow
+                url={`passwords/${userData.id}`}
+                oldItem={updateCustomerPassword}
+                setOldItem={setUpdateCustomerPassword}
+                filteredItems={[{ "jjd": "fjgjk" }, updateCustomerPassword]}
+                setFilteredItems={setUpdateCustomerPassword}
+                allItems={[{ "jjd": "fjgjk" }, updateCustomerPassword]}
+                setAllItems={setUpdateCustomerPassword}
+                propertiesArr={["password"]}
+
+            />}
             <div>
                 <div>
 
@@ -86,10 +120,6 @@ function Profile() {
                 </div>
             </div>
             <button onClick={() =>
-                changePassword()}>
-                שינוי סיסמא
-            </button>
-            <button onClick={() =>
                 setUpdateCustomer(customerDetails)}>
                 ✏️
             </button>
@@ -97,11 +127,11 @@ function Profile() {
                 url={`customers/${updateCustomer.id}`}
                 oldItem={updateCustomer}
                 setOldItem={setUpdateCustomer}
-                filteredItems={[{"jjd":"fjgjk"},customerDetails]}
+                filteredItems={[{ "jjd": "fjgjk" }, customerDetails]}
                 setFilteredItems={setCustomerDetails}
-                allItems={[{"jjd":"fjgjk"},customerDetails]}
+                allItems={[{ "jjd": "fjgjk" }, customerDetails]}
                 setAllItems={setCustomerDetails}
-                propertiesArr={["nickname", "first_name","last_name","phone","cellphone","city","street","building_number","entity","entity_number"]}
+                propertiesArr={["nickname", "first_name", "last_name", "phone", "cellphone", "city", "street", "building_number", "entity", "entity_number"]}
 
             />}
         </>
