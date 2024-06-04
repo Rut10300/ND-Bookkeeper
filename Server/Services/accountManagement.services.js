@@ -54,6 +54,27 @@ class AccountManagementServices extends Service {
             return '304';
         }
     }
+    async forgotPassword(email) {
+        const resultGetNewCustomer = await RegisteredCustomersRepository.getByEmail(email);
+        if (resultGetNewCustomer.hasError) {
+            console.log("in 404");
+            return '404'
+        }
+        else {
+            var newPassword = getRandomPassword();
+            var passwordCreationTime = new Date();
+            var customer = {
+                email: email,
+                temporary_password: newPassword,
+                paswword_creation_date: passwordCreationTime
+            }
+            sendTemporaryPasswordToCustomerEmail(customer);
+            const result = await NewCustomersRepository.create(customer);
+            if (!result.hasError) {
+                return result.insertId;
+            }
+        };
+    }
 }
 async function connectNewCustomer(id, email) {
     console.log(id + email);
@@ -73,6 +94,7 @@ async function connectNewCustomer(id, email) {
     else {
         sendTemporaryPasswordToCustomerEmail(newCustomer);
     }
+
 }
 function getRandomPassword() {
     const characters = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';

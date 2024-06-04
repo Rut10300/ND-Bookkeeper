@@ -27,6 +27,8 @@ class RegisteredCustomersService extends Service {
             console.log(err);
         }
     }
+
+    
     async getById(id) {
         try {
             return RegisteredCustomerRepository.getById(id);

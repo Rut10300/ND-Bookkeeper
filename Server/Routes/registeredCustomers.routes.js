@@ -9,7 +9,12 @@ router.get('/', (req, res, next) => {
     RegisterCustomersController.getAll(req, res, next);
 });
 router.get('/where_email=:email', (req, res, next) => {
-   RegisterCustomersController.getByEmail(req, res, next);
+    RegisterCustomersController.getByEmail(req, res, next);
+});
+router.get('/forgot_password_:email', (req, res, next) => {
+    console.log("kjk");
+    console.log(req.params.email)
+    RegisterCustomersController.forgotPassword(req, res, next);
 });
 router.post('/', (req, res, next) => {
     RegisterCustomersController.create(req, res, next);

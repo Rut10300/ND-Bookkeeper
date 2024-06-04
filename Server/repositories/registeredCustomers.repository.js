@@ -41,6 +41,7 @@ class RegisteredCustomerRepository extends Reposiroty {
     async getByEmail(email) {
         const connection = await Connect();
         const getByIdCustomerQuery = `SELECT * FROM registered_customers where email = "${email}"`
+        console.log(getByIdCustomerQuery);
         const [result] = await connection.query(getByIdCustomerQuery);
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
