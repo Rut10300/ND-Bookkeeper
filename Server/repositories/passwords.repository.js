@@ -40,7 +40,6 @@ class PasswordRepository extends Reposiroty {
 
     async update(data) {
         console.log(data.password);
-        const kl=await hashPasswordWithUserId(data.password)
         const ko={id:data.id,password:kl}
         
         const connection = await Connect();
@@ -80,14 +79,5 @@ class PasswordRepository extends Reposiroty {
 
     }
 }
-async function hashPasswordWithUserId(password) {
-    const saltRounds = 10;
-    try {
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-        console.log('Hashed password:', hashedPassword);
-        return hashedPassword;
-    } catch (error) {
-        console.error('Error hashing password:', error);
-    }
-}
+
 export default new PasswordRepository();

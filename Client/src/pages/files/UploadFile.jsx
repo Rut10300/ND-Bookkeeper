@@ -25,7 +25,7 @@ function UploadFiles() {
         fileData.append('message', message);
         var response=null;
         try {
-            response = await fetch(`http://localhost:8080/api/customers/ail=${toEmawhere_emil}`, {
+            response = await fetch(`http://localhost:8080/api/customers/where_email=${toEmail}`, {
                 method: 'GET',
             });
 
@@ -39,6 +39,7 @@ function UploadFiles() {
         const data=await response.json();
         console.log(data[0].id);
         fileData.append('to_id', data[0].id);
+        debugger;
         try {
             const response = await fetch(`http://localhost:8080/api/files/upload`, {
                 method: 'POST',
