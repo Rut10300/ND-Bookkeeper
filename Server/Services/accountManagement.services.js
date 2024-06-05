@@ -17,6 +17,7 @@ class AccountManagementServices extends Service {
             return '404';
         }
         const getCustomerById = await PasswordsRepository.getById(resultGetCustomerByEmail.data[0].id);
+        console.log(getCustomerById.data[0].password);
         const isPasswordOk = await bcrypt.compare(password, getCustomerById.data[0].password);
         if (!isPasswordOk || getCustomerById.hasError) {
             console.log('failed to get customer');

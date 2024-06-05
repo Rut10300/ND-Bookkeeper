@@ -72,12 +72,12 @@ export default function ForgotPaddword() {
     async function saveNewPassword() {
         try {
             debugger;
-            const response = await fetch(`http://localhost:8080/api/passwords/28`, {
+            const response = await fetch(`http://localhost:8080/api/passwords/68`, {
                 method: 'PUT',
                 headers: {
                     'Content-type': 'application/json'
                 },
-                body: JSON.stringify({ "id": "28", "password": newPassword })
+                body: JSON.stringify({ "id": "68", "password": newPassword })
             });
 
             debugger;

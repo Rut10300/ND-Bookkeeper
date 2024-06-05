@@ -32,9 +32,9 @@ class PasswordsService extends Service {
         }
     }
     async update(data) {
-        const hushPass=await hashPasswordWithUserId(data.password)
+        console.log("lkl");
         try {
-            return this.repository.update({id:data.id,password:hushPass});
+            return this.repository.update({id:data.id,password:data.password});
         }
         catch (err) {
             console.log(err);
@@ -42,14 +42,5 @@ class PasswordsService extends Service {
     }
 }
 
-async function hashPasswordWithUserId(password) {
-    const saltRounds = 10;
-    try {
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-        console.log('Hashed password:', hashedPassword);
-        return hashedPassword;
-    } catch (error) {
-        console.error('Error hashing password:', error);
-    }
-}
+
 export default new PasswordsService(PasswordsRepository);
