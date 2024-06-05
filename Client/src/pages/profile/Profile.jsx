@@ -38,21 +38,22 @@ function Profile() {
     async function changePassword() {
         try {
             const response = await fetch(`http://localhost:8080/api/passwords/${userData.id}`, {
-                method: 'GET',
+                method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
+                body: JSON.stringify({
+                    password: verifyPassword
+                }),
             });
             if (response.status === 200) {
                 debugger;
                 const fetchedGetPassword = await response.json();
-                if (fetchedGetPassword[0].password == verifyPassword) {
-                    setUpdateCustomerPassword(fetchedGetPassword[0]);
-                    setUpdatePassword(!updatePassword);
-                }
-                else {
-                    alert("סיסמא שגויה");
-                }
+                setUpdateCustomerPassword(fetchedGetPassword[0]);
+                setUpdatePassword(!updatePassword);
+
+            } else if (response.status === 403) {
+                alert("סיסמא שגויה");
             } else {
                 console.error('Error fetching links:', response.statusText);
             }
