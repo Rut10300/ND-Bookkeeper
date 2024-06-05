@@ -42,6 +42,7 @@ class PasswordRepository extends Reposiroty {
         console.log(data.password);
         // const kl=await hashPasswordWithUserId(data.password)
         // const ko={id:data.id,password:kl}
+
         const connection = await Connect();
         const createPasswordsQuery = `UPDATE passwords SET ? WHERE id = ?`;
         const [result] = await connection.query(createPasswordsQuery, [data, data.id]);
