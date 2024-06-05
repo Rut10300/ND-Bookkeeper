@@ -8,7 +8,8 @@ class NewCustomersRepository extends Reposiroty {
     }
     async create(data) {
         const connection = await Connect();
-        const createnewCustomerQuery = `INSERT INTO new_customers (email) VALUES ('${data.email}')`;
+        
+        const createnewCustomerQuery =`INSERT INTO new_customers (email,temporary_password) VALUES ('${data.email}','${data.temporary_password}')`;
         console.log(createnewCustomerQuery);
         const [result] = await connection.query(createnewCustomerQuery)
         if (result.insertId > 0) {

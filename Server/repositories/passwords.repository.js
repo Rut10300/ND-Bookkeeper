@@ -1,5 +1,6 @@
 import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
 import Reposiroty from './repository.js'
+import bcrypt from 'bcrypt';
 
 class PasswordRepository extends Reposiroty {
     constructor() {
@@ -38,9 +39,13 @@ class PasswordRepository extends Reposiroty {
     }
 
     async update(data) {
+        console.log(data.password);
+        const kl=await hashPasswordWithUserId(data.password)
+        const ko={id:data.id,password:kl}
+        
         const connection = await Connect();
         const createPasswordsQuery = `UPDATE passwords SET ? WHERE id = ?`;
-        const [result] = await connection.query(createPasswordsQuery, [data, data.id])
+        const [result] = await connection.query(createPasswordsQuery, [ko, data.id])
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)
         }
@@ -73,6 +78,16 @@ class PasswordRepository extends Reposiroty {
             return prepareResult(true, 0, 0);
         }
 
+    }
+}
+async function hashPasswordWithUserId(password) {
+    const saltRounds = 10;
+    try {
+        const hashedPassword = await bcrypt.hash(password, saltRounds);
+        console.log('Hashed password:', hashedPassword);
+        return hashedPassword;
+    } catch (error) {
+        console.error('Error hashing password:', error);
     }
 }
 export default new PasswordRepository();

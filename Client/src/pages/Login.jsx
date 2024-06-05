@@ -35,7 +35,9 @@ function Login() {
 
           }
           else {
-            generalFuncAndTools.setUserDataFunc({ type: 'customer', id: user[0].id });
+            console.log({ type: 'customer', id: user[0].id });
+            console.log(generalFuncAndTools);
+            await generalFuncAndTools.setUserDataFunc({ type: "customer", id: user[0].id });
             navigate(`/customers/${user[0].id}/home`);
           }
 

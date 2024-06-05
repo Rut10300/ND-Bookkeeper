@@ -25,7 +25,7 @@ function UploadFiles() {
         fileData.append('message', message);
         var response=null;
         try {
-            response = await fetch(`http://localhost:8080/api/customers/where_email=${toEmail}`, {
+            response = await fetch(`http://localhost:8080/api/customers/ail=${toEmawhere_emil}`, {
                 method: 'GET',
             });
 

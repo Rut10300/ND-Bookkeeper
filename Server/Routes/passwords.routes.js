@@ -20,6 +20,7 @@ router.get('/:id', (req, res, next) => {
 
 
 router.put('/:id', (req, res, next) => {
+    console.log("kljlk");
     PasswordsController.update(req, res, next)
 });
 
