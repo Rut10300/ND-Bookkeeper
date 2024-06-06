@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 function CustomersTable() {
-  const [allCustomers, setAllCustomers] = useState([{ id: "132" }, { id: "dd" }]);
+  const [allCustomers, setAllCustomers] = useState([]);
   const [a, seta] = useState(false);
 
   async function temp() {

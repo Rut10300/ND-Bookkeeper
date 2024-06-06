@@ -10,7 +10,7 @@ function Signup() {
     async function signupCustomer() {
       try {
         debugger;
-        const response = await fetch(`http://localhost:8080/api/signup`, {
+        const response = await fetch(`http://localhost:8080/api/account_management/signup`, {
           method: 'POST',
           headers: {
             'Content-type': 'application/json'
@@ -41,7 +41,7 @@ function Signup() {
     async function getCustomerData(navigate) {
       try {
         console.log("befor");
-        const response = await fetch(`http://localhost:8080/api/new_customer_login`, {
+        const response = await fetch(`http://localhost:8080/api/account_management/new_customer_login`, {
           method: 'POST',
           headers: {
             'Content-type': 'application/json'

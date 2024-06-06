@@ -12,14 +12,14 @@ class NewCustomersService extends Service {
             console.log(err);
         }
     }
-    async getByEmailAndPassword(email, password) {
-        try {
-            return this.repository.getByEmailAndPassword(email, password);
-        }
-        catch (err) {
-            console.log(err);
-        }
-    }
+    // async getByEmailAndPassword(email, password) {
+    //     try {
+    //         return this.repository.getByEmailAndPassword(email, password);
+    //     }
+    //     catch (err) {
+    //         console.log(err);
+    //     }
+    // }
 
 }
 export default new NewCustomersService(NewCustomersRepository);

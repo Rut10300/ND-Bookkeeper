@@ -26,12 +26,12 @@ class PasswordsController extends Controller {
             res.status(500).send('Internal Server Error');
         }
     }
-    
+
     async update(req, res, next) {
         const id = req.params.id;
         const updatedData = req.body;
         try {
-            const hashPassword = await hashPasswordWithUserId(updatedData.password)
+            const hashPassword = await bcrypt.hash(updatedData.password, 10)
             const result = await this.service.update({ id: id, password: hashPassword });
             if (result.affectedRows > 0) {
                 res.status(200).send(`${id}`);
@@ -42,16 +42,8 @@ class PasswordsController extends Controller {
             res.status(500).send('Internal Server Error');
         }
     }
+
 }
-async function hashPasswordWithUserId(password) {
-    const saltRounds = 10;
-    try {
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-        console.log('Hashed password:', hashedPassword);
-        return hashedPassword;
-    } catch (error) {
-        console.error('Error hashing password:', error);
-    }
-}
+
 
 export default new PasswordsController(PasswordsService);

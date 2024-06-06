@@ -13,7 +13,7 @@ function Login() {
   
     async function getCustomerData() {
       try {
-        const response = await fetch(`http://localhost:8080/api/login`, {
+        const response = await fetch(`http://localhost:8080/api/account_management/login`, {
           method: 'POST',
           headers: {
             'Content-type': 'application/json'

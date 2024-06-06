@@ -12,7 +12,7 @@ class RegisteredCustomersService extends Service {
 
     async getAll() {
         try {
-           return RegisteredCustomerRepository.getAll();
+            return RegisteredCustomerRepository.getAll();
         }
         catch (err) {
             console.log(err);
@@ -27,7 +27,7 @@ class RegisteredCustomersService extends Service {
             return console.log(err);
         }
     }
-  
+
     async update(data) {
         try {
             return RegisteredCustomerRepository.update(data);
@@ -55,8 +55,8 @@ class RegisteredCustomersService extends Service {
     async create(data) {
         const result = await RegisteredCustomerRepository.create(data);
         if (result.insertId != -1) {
-            const insertId = await result.insertId;
-            const hashPassword = await hashPasswordWithUserId(data.password);
+            const insertId = result.insertId;
+            const hashPassword = await bcrypt.hash(data.password, 10)
             const savePasswordeResponse = await PasswordsRepository.create({ id: insertId, password: hashPassword })
             if (!savePasswordeResponse.hasError) {
                 const getNewCustomerIdByEmail = await NewCustomersRepository.getByEmail(data.email);
@@ -72,16 +72,7 @@ class RegisteredCustomersService extends Service {
         }
     }
 }
-async function hashPasswordWithUserId(password) {
-    const saltRounds = 10;
-    try {
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-        console.log('Hashed password:', hashedPassword);
-        return hashedPassword;
-    } catch (error) {
-        console.error('Error hashing password:', error);
-    }
-}
+
 
 async function createNewFileForNewCustomer(insertId) {
     const newFolderPath = `../../../FilesDB/${insertId}`;

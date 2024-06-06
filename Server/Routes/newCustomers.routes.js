@@ -25,9 +25,6 @@ router.put('/:id', (req, res, next) => {
 router.delete('/:id', (req, res, next) => {
     newCustomerController.delete(req, res, next)
 });
-router.post('/check_password', (req, res, next) => {
-    console.log("ppf");
-    newCustomerController.checkPassword(req, res, next)
-})
+
 
 export default router;

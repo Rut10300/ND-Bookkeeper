@@ -28,7 +28,7 @@ class RegisterCustomersController extends Controller {
             console.log(RegisteredCustomerdService);
             //const RegisteredCustomerdService1=RegisteredCustomerdService
             const result = await RegisteredCustomerdService.create(data);
-          if (result != -1) {
+            if (result != -1) {
                 return res.status(200).send(`${result}`);
             } else {
                 return res.status(404).send('failed to add');
@@ -36,29 +36,13 @@ class RegisterCustomersController extends Controller {
         } catch (error) {
             return res.status(500).send('Internal Server Error');
         }
-        }
-        catch (error) {
-            return res.status(500).send('Internal Server Error');
-        }
-    async forgotPassword(req,res,next){
-        try {
-            const email = req.params.email;
-            //const RegisteredCustomerdService1=RegisteredCustomerdService
-            const result = await accountManagementServices.forgotPassword(email);
-          if (!result.hasError) {
-                return res.status(200).send(`${result}`);
-            } else {
-                return res.status(404).send('failed to add');
-            }
-        } catch (error) {
-            return res.status(500).send('Internal Server Error');
-        }
-        }
-        catch (error) {
-            return res.status(500).send('Internal Server Error');
-        }
-
     }
+    catch(error) {
+        return res.status(500).send('Internal Server Error');
+    }
+    
+
+}
 
 
 

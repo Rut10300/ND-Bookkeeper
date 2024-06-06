@@ -40,7 +40,7 @@ class PasswordRepository extends Reposiroty {
 
     async update(data) {
         console.log(data.password);
-        // const kl=await hashPasswordWithUserId(data.password)
+        // const kl=await hashPassword(data.password)
         // const ko={id:data.id,password:kl}
 
         const connection = await Connect();

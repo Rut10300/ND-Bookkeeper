@@ -19,7 +19,7 @@ server.use(cors());
 server.use(bodyParser.json())
 server.use(express.urlencoded({ extended: true }));
 server.use("/api/customers", RegisterCustomersRouter);
-server.use("/api/", AccountManagementRouter);
+server.use("/api/account_management", AccountManagementRouter);
 server.use('/api/passwords', PasswordsRouter);
 server.use('/api/files', FilesRouter);
 server.use('/api/links', LinksRouter);

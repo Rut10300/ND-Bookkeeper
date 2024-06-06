@@ -1,6 +1,5 @@
 import React, { useState, useRef } from 'react';
 import { Document, Page } from '@react-pdf/renderer';
-import CustomersTable from './components/CustomersTable.jsx'
 
 const Document = () => {
   const [selectedFile, setSelectedFile] = useState(null);

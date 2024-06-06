@@ -16,7 +16,7 @@ const Contact= () => {
     };
     debugger;
     try {
-      const response = await fetch(`http://localhost:8080/api/send_email`, {
+      const response = await fetch(`http://localhost:8080/api/send_email`, { 
         method: 'POST',
         headers: {
           'Content-type': 'application/json'

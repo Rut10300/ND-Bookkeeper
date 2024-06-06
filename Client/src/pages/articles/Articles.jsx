@@ -5,9 +5,6 @@ import UploadArticle from './UploadArticle.jsx'
 function Articles() {
   const [articles, setArticles] = useState([]); // Initialize with an empty array
   const generalFuncAndTools = useOutletContext();
-  console.log(generalFuncAndTools);
-
-  // Access the function:
   const userData = generalFuncAndTools.getUserData();
 
   console.log('userData', userData);

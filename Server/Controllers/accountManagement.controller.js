@@ -1,5 +1,6 @@
 
 import AccountManagementServices from '../Services/accountManagement.services.js';
+import NewCustomersServices from '../Services/newCustomers.services.js';
 
 class AccountManagementController {
     constructor(service) {
@@ -49,6 +50,38 @@ class AccountManagementController {
             } // OK status with user data
         } catch (err) {
             return res.status(500).send("An error occurred. Please try again later"); // Internal Server Error status
+        }
+    }
+    async forgotPassword(req, res, next) {
+        try {
+            const email = req.params.email;
+            const result = await AccountManagementServices.forgotPassword(email);
+            if (!result.hasError) {
+                return res.status(200).send(`${result}`);
+            } else {
+                return res.status(404).send('failed to add');
+            }
+        } catch (error) {
+            return res.status(500).send('Internal Server Error');
+        }
+    }
+    async checkTemporaryPassword(req, res, next) {
+        const email = req.body.email;
+        const password = req.body.password;
+
+        try {
+            const result = await AccountManagementServices.checkTemporaryPassword(email,password);
+            if (result.hasError) {
+                res.status(404).send('Error');
+            }
+            else {
+                const d=await result.data;
+                const result2 = await NewCustomersServices.delete(d[0].id);
+
+                return res.status(200).json(result.data[0]);
+            }
+        } catch (error) {
+            res.status(500).send('Internal Server Error');
         }
     }
 }

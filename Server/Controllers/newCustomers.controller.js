@@ -19,25 +19,7 @@ class NewCustomersController extends Controller {
         }
     }
 
-    async checkPassword(req, res, next) {
-        const email = req.body.email;
-        const password = req.body.password;
-
-        try {
-            const result = await this.service.getByEmailAndPassword(email,password);
-            if (result.hasError) {
-                res.status(404).send('Error');
-            }
-            else {
-                const d=await result.data;
-                const result2 = await this.service.delete(d[0].id);
-
-                return res.status(200).json(result.data[0]);
-            }
-        } catch (error) {
-            res.status(500).send('Internal Server Error');
-        }
-    }
+    
 }
 
 export default new NewCustomersController(NewCustomersService);

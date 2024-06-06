@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Routes, Route, NavLink, Link, Outlet } from "react-router-dom"
+import { NavLink, Link } from "react-router-dom"
 
 export default function Header({ isCustomerLogin = false }) {
     return (
@@ -15,8 +14,6 @@ export default function Header({ isCustomerLogin = false }) {
                     {isCustomerLogin&&<Link to={`profile`}><div className="posts">פרופיל</div></Link>}
                     {isCustomerLogin && <Link to={`files`}><div>טפסים</div></Link>}
                     <Link to={`.`} > 🏠</Link>
-
-
                 </div>
             </header>
         </>

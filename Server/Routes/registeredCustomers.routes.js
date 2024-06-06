@@ -5,18 +5,12 @@ const router = express.Router();
 router.use(express.json());
 
 router.get('/', (req, res, next) => {
-    console.log('get all registered customers');
     RegisterCustomersController.getAll(req, res, next);
 });
 router.get('/where_email=:email', (req, res, next) => {
-    console.log("klkj");
     RegisterCustomersController.getByEmail(req, res, next);
 });
-router.get('/forgot_password_:email', (req, res, next) => {
-    console.log("kjk");
-    console.log(req.params.email)
-    RegisterCustomersController.forgotPassword(req, res, next);
-});
+
 router.post('/', (req, res, next) => {
     RegisterCustomersController.create(req, res, next);
 });

@@ -1,4 +1,4 @@
-import { React, useState, useEffect } from 'react'
+import { React, useState} from 'react'
 
 function AddWindow({ setIsAddWindowShow, baseItem, propertiesArr, url, setFilteredItems, setAllItems=null }) {
 
@@ -8,36 +8,30 @@ function AddWindow({ setIsAddWindowShow, baseItem, propertiesArr, url, setFilter
         e.preventDefault();
         (async () => {
             try {
-                debugger;
-                const response = await fetch(`http://localhost:8080/api/${url}`, {
+                const createResponse= await fetch(`http://localhost:8080/api/${url}`, {
                     method: 'POST',
                     headers: {
                         'Content-type': 'application/json'
                     },
                     body: JSON.stringify(input)
                 })
-                if (!response.ok) {
-                    throw response.statusText;
+                if (!createResponse.ok) {
+                    throw createResponse.statusText;
                 }
-                const data = await response.json();
-                debugger;
-                const response1 = await fetch(`http://localhost:8080/api/${url}/${data}`, {
+                const data = await createResponse.json();
+                const getUpdatedObj = await fetch(`http://localhost:8080/api/${url}/${data}`, {
                     method: 'GET',
                     headers: {
                         'Content-type': 'application/json'
                     }                })
-                const po=await response1.json();
-                debugger;
-                console.log(po[0]);
+                const updatedObj=await getUpdatedObj.json();
                 setFilteredItems(prev => {
-                    prev.push(po[0]);
-                    debugger;
-                    console.log(prev);
+                    prev.push(updatedObj[0]);
                     return [...prev]
                 })
                 if (setAllItems) {
                     setAllItems(prev => {
-                        prev.push(po);
+                        prev.push(updatedObj);
                         return [...prev]
                     })
                 }

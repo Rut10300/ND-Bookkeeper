@@ -76,7 +76,18 @@ class AccountManagementServices extends Service {
             }
         };
     }
+    async checkTemporaryPassword(email, password) {
+        try {
+            return NewCustomersRepository.getByEmailAndPassword(email, password);
+        }
+        catch (err) {
+            console.log(err);
+        }
+    }
+    
 }
+
+
 async function connectNewCustomer(id, email) {
     console.log(id + email);
     var newPassword = getRandomPassword();
