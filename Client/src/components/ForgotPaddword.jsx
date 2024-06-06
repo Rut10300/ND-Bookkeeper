@@ -1,5 +1,6 @@
 import { checkPreferences } from 'joi';
-import { useState } from 'react'
+import { useState,useOutletContext } from 'react'
+
 
 export default function ForgotPaddword() {
     const [input, setInput] = useState({ email: '', password: '' });
