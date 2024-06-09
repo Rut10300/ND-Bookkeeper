@@ -1,6 +1,6 @@
 
 import AccountManagementServices from '../Services/accountManagement.services.js';
-import NewCustomersServices from '../Services/newCustomers.services.js';
+import TemporaryPasswordsServices from '../Services/temporaryPasswords.services.js';
 
 class AccountManagementController {
     constructor(service) {
@@ -38,7 +38,7 @@ class AccountManagementController {
     async newCustomerLogin(req, res, next) {
         try {
             const { email, password } = req.body;
-            const result = await AccountManagementServices.newCustomerLogin(email, password);
+            const result = await AccountManagementServices.checkTemporaryPassword(email, password);
             if (result=='404') {
                 return res.status(404).send("Incorrect username or password");
             }
@@ -76,7 +76,7 @@ class AccountManagementController {
             }
             else {
                 const d=await result.data;
-                const result2 = await NewCustomersServices.delete(d[0].id);
+                const result2 = await TemporaryPasswordsServices.delete(d[0].id);
 
                 return res.status(200).json(result.data[0]);
             }

@@ -1,7 +1,7 @@
 import Service from "./service.js";
 import RegisteredCustomersRepository from "../Repositories/registeredCustomers.repository.js";
 import PasswordsRepository from "../Repositories/passwords.repository.js";
-import NewCustomersRepository from "../Repositories/newCustomers.repository.js";
+import TemporaryPasswordsRepository from "../Repositories/temporaryPasswords.repository.js";
 import bcrypt from 'bcrypt';
 import nodemailer from 'nodemailer';
 
@@ -29,7 +29,7 @@ class AccountManagementServices extends Service {
         }
     }
     async signup(email) {
-        const resultGetNewCustomer = await NewCustomersRepository.getByEmail(email);
+        const resultGetNewCustomer = await TemporaryPasswordsRepository.getByEmail(email);
         if (resultGetNewCustomer.hasError) {
             console.log("in 404");
             return '404'
@@ -40,21 +40,7 @@ class AccountManagementServices extends Service {
             return resultGetNewCustomer.data;
         };
     }
-    async newCustomerLogin(email, password) {
-        const resultCheckPassword = await NewCustomersRepository.getByEmailAndPassword(email, password);
-        if (resultCheckPassword.hasError || resultCheckPassword.data[0] === null) {
-            console.log('404 error');
-            return '404';
-        }
-        const answer = await checkTemporaryPasswordValidity(resultCheckPassword.data[0].paswword_creation_date)
-        console.log(answer);
-        if (answer) {
-            return resultCheckPassword.data[0];
-        } // OK status with user data
-        if (!answer) {
-            return '304';
-        }
-    }
+ 
     async forgotPassword(email) {
         const resultGetNewCustomer = await RegisteredCustomersRepository.getByEmail(email);
         if (resultGetNewCustomer.hasError) {
@@ -70,18 +56,25 @@ class AccountManagementServices extends Service {
                 paswword_creation_date: passwordCreationTime
             }
             sendTemporaryPasswordToCustomerEmail(customer);
-            const result = await NewCustomersRepository.create(customer);
+            const result = await TemporaryPasswordsRepository.create(customer);
             if (!result.hasError) {
                 return result.insertId;
             }
         };
     }
     async checkTemporaryPassword(email, password) {
-        try {
-            return NewCustomersRepository.getByEmailAndPassword(email, password);
+        const resultCheckPassword = await TemporaryPasswordsRepository.getByEmailAndPassword(email, password);
+        if (resultCheckPassword.hasError || resultCheckPassword.data[0] === null) {
+            console.log('404 error');
+            return '404';
         }
-        catch (err) {
-            console.log(err);
+        const answer = await checkTemporaryPasswordValidity(resultCheckPassword.data[0].paswword_creation_date)
+        console.log(answer);
+        if (answer) {
+            return resultCheckPassword.data[0];
+        } // OK status with user data
+        if (!answer) {
+            return '304';
         }
     }
     
@@ -99,7 +92,7 @@ async function connectNewCustomer(id, email) {
         temporary_password: newPassword,
         paswword_creation_date: passwordCreationTime
     }
-    var resultCreateNewCustomer = await NewCustomersRepository.update(newCustomer);
+    var resultCreateNewCustomer = await TemporaryPasswordsRepository.update(newCustomer);
     if (resultCreateNewCustomer.hasError) {
         console.log(resultCreateNewCustomer);
     }

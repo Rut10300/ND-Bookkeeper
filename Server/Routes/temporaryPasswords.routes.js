@@ -1,5 +1,5 @@
 import express from 'express';
-import newCustomerController from '../Controllers/newCustomers.controller.js';
+import newCustomerController from '../Controllers/temporaryPasswords.controller.js';
 const router = express.Router();
 router.use(express.json());
 

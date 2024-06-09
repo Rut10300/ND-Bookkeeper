@@ -8,7 +8,7 @@ if (false) {
     createWardsTable();
     createArticlesTable();
     createRegisteredCustomersTable();
-    createNewCustomers()
+    createTemporaryPasswords()
     createPasswordsTable();
     createFilesTable();
     createSendingFilesTable();
@@ -43,14 +43,14 @@ async function createRegisteredCustomersTable() {
     await createQuery(createRegisteredCustomersTableQuery)
 }
 
-function createNewCustomers() {
-    var createNewCustomersTableQuery = `CREATE TABLE IF NOT EXISTS new_customers (
+function createTemporaryPasswords() {
+    var createTemporaryPasswordsTableQuery = `CREATE TABLE IF NOT EXISTS temporary_passwords (
         id INT PRIMARY KEY AUTO_INCREMENT,
         email VARCHAR(255) NOT NULL,
         temporary_password VARCHAR(255),
         paswword_creation_date DATETIME
       )`;
-    createQuery(createNewCustomersTableQuery);
+    createQuery(createTemporaryPasswordsTableQuery);
 }
 
 function createPasswordsTable() {
@@ -120,9 +120,18 @@ async function createQuery(createTableQuery) {
         if (err) throw err;
         console.log("Table created!");
     })
+    
 }
 
-
+async function createMessageTable() {
+    var createFilesTableQuery = `CREATE TABLE IF NOT EXISTS files(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL,
+    save_path TEXT NOT NULL,
+    is_general BOOLEAN NOT NULL
+)`;
+    await createQuery(createFilesTableQuery);
+}
 // INSERT INTO customers (
 //     nickname,
 //     first_name,

@@ -16,7 +16,7 @@ export default function AddNewCustomer() {
 
     try {
       console.log(customer);
-      const response = await fetch(`http://localhost:8080/api/new_customers`, {
+      const response = await fetch(`http://localhost:8080/api/temporary_passwords`, {
         method: 'POST',
         headers: {
           'Content-type': 'application/json'

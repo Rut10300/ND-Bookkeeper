@@ -37,7 +37,7 @@ function Profile() {
     }, []);
     async function changePassword() {
         try {
-            const response = await fetch(`http://localhost:8080/api/passwords/${userData.id}`, {
+            const response = await fetch(`http://localhost:8080/api/passwords/28`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

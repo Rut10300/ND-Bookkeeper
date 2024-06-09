@@ -1,6 +1,6 @@
 import Controller from "./controller.js";
-import NewCustomersService from '../Services/newCustomers.services.js'
-class NewCustomersController extends Controller {
+import TemporaryPasswordsService from '../Services/temporaryPasswords.services.js'
+class TemporaryPasswordsController extends Controller {
     constructor(service) {
         super(service);
     }
@@ -22,4 +22,4 @@ class NewCustomersController extends Controller {
     
 }
 
-export default new NewCustomersController(NewCustomersService);
+export default new TemporaryPasswordsController(TemporaryPasswordsService);

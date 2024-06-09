@@ -1,6 +1,6 @@
 import Service from "./service.js";
 import RegisteredCustomerRepository from '../Repositories/registeredCustomers.repository.js'
-import NewCustomersRepository from '../Repositories/newCustomers.repository.js'
+import TemporaryPasswordsRepository from '../Repositories/temporaryPasswords.repository.js'
 import PasswordsRepository from '../Repositories/passwords.repository.js';
 import bcrypt from 'bcrypt';
 import fs from 'fs'
@@ -59,10 +59,10 @@ class RegisteredCustomersService extends Service {
             const hashPassword = await bcrypt.hash(data.password, 10)
             const savePasswordeResponse = await PasswordsRepository.create({ id: insertId, password: hashPassword })
             if (!savePasswordeResponse.hasError) {
-                const getNewCustomerIdByEmail = await NewCustomersRepository.getByEmail(data.email);
+                const getNewCustomerIdByEmail = await TemporaryPasswordsRepository.getByEmail(data.email);
                 console.log(getNewCustomerIdByEmail.data[0] + 'getNwCustomer');
-                const deleteFromNewCustomersTable = await NewCustomersRepository.delete(getNewCustomerIdByEmail.data[0].id);
-                if (!deleteFromNewCustomersTable.hasError) {
+                const deleteFromTemporaryPasswordsTable = await TemporaryPasswordsRepository.delete(getNewCustomerIdByEmail.data[0].id);
+                if (!deleteFromTemporaryPasswordsTable.hasError) {
                     createNewFileForNewCustomer(insertId);
                     return insertId;
                 }
@@ -72,7 +72,6 @@ class RegisteredCustomersService extends Service {
         }
     }
 }
-
 
 async function createNewFileForNewCustomer(insertId) {
     const newFolderPath = `../../../FilesDB/${insertId}`;

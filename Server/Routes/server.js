@@ -8,7 +8,7 @@ import PasswordsRouter from '../Routes/passwords.routes.js';
 import FilesRouter from '../Routes/files.router.js'
 import LinksRouter from '../Routes/links.routes.js'
 import ArticlesRouter from '../Routes/articles.routes.js'
-import NewCustomerRouter from '../Routes/newCustomers.routes.js'
+import NewCustomerRouter from '../Routes/temporaryPasswords.routes.js'
 import SendedFilesRouter from '../Routes/sendedFiles.routes.js'
 import nodemailer from 'nodemailer';
 const host = process.env.MYSQL_HOST;
@@ -18,13 +18,15 @@ const server = express();
 server.use(cors());
 server.use(bodyParser.json())
 server.use(express.urlencoded({ extended: true }));
-server.use("/api/customers", RegisterCustomersRouter);
+
+//routers:
 server.use("/api/account_management", AccountManagementRouter);
+server.use("/api/customers", RegisterCustomersRouter);
+server.use('/api/temporary_passwords', NewCustomerRouter)
 server.use('/api/passwords', PasswordsRouter);
 server.use('/api/files', FilesRouter);
 server.use('/api/links', LinksRouter);
 server.use('/api/articles', ArticlesRouter);
-server.use('/api/new_customers', NewCustomerRouter)
 server.use('/api/sended_files', SendedFilesRouter)
 server.use('/api/send_email', (req, res, next) => {
     const data = req.body;

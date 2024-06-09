@@ -1,15 +1,18 @@
 import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
 import Reposiroty from './repository.js'
 
-class NewCustomersRepository extends Reposiroty {
+class TemporaryPasswordsRepository extends Reposiroty {
     constructor() {
         super()
         this.connection = Connect();
     }
     async create(data) {
         const connection = await Connect();
-        
-        const createnewCustomerQuery =`INSERT INTO new_customers (email,temporary_password) VALUES ('${data.email}','${data.temporary_password}')`;
+        const email=data.email;
+        const temporary_password=data.temporary_password?`${data.temporary_password}`:null;
+        const paswword_creation_date=data.paswword_creation_date?`${data.paswword_creation_date}`:null;
+        const formattedDate = new Date(paswword_creation_date).toISOString().slice(0, 19);
+        const createnewCustomerQuery =`INSERT INTO temporary_passwords (email,temporary_password,paswword_creation_date) VALUES ('${email}',${temporary_password},${formattedDate})`;
         console.log(createnewCustomerQuery);
         const [result] = await connection.query(createnewCustomerQuery)
         if (result.insertId > 0) {
@@ -21,13 +24,13 @@ class NewCustomersRepository extends Reposiroty {
     }
     async getAll() {
         const connection = await Connect();
-        const getAllNewCustomerQuery = `SELECT * FROM new_customers`
+        const getAllNewCustomerQuery = `SELECT * FROM temporary_passwords`
         const [result] = await connection.query(getAllNewCustomerQuery);
         return await prepareResult(false, 0, 0, result);
     }
     async getById(id) {
         const connection = await Connect();
-        const getNewCustomerQuery = `SELECT * FROM new_customers where id = "${id}"`
+        const getNewCustomerQuery = `SELECT * FROM temporary_passwords where id = "${id}"`
         const [result] = await connection.query(getNewCustomerQuery)
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
@@ -39,7 +42,7 @@ class NewCustomersRepository extends Reposiroty {
 
     async update(data) {
         const connection = await Connect();
-        const updateNewCustomerQuery = `UPDATE new_customers SET ? WHERE id = ?`;
+        const updateNewCustomerQuery = `UPDATE temporary_passwords SET ? WHERE id = ?`;
         const [result] = await connection.query(updateNewCustomerQuery, [data, data.id])
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)
@@ -50,7 +53,7 @@ class NewCustomersRepository extends Reposiroty {
     }
     async delete(id) {
         const connection = await Connect();
-        const deleteNewCustomerQuery = `DELETE FROM new_customers where id = ${id}`
+        const deleteNewCustomerQuery = `DELETE FROM temporary_passwords where id = ${id}`
         const [result] = await connection.query(deleteNewCustomerQuery);
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, 0)
@@ -61,7 +64,7 @@ class NewCustomersRepository extends Reposiroty {
     }
     async getByEmail(email) {
         const connection = await Connect();
-        const createNewCustomerQuery = `SELECT * FROM new_customers where email = "${email}"`;
+        const createNewCustomerQuery = `SELECT * FROM temporary_passwords where email = "${email}"`;
         const [result] = await connection.query(createNewCustomerQuery);
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
@@ -72,7 +75,7 @@ class NewCustomersRepository extends Reposiroty {
     }
     async getByEmailAndPassword(email, password) {
         const connection = await Connect();
-        const createNewCustomerQuery = `SELECT * FROM new_customers where email = "${email}" and temporary_password = "${password}"`;
+        const createNewCustomerQuery = `SELECT * FROM temporary_passwords where email = "${email}" and temporary_password = "${password}"`;
         const [result] = await connection.query(createNewCustomerQuery);
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
@@ -82,4 +85,4 @@ class NewCustomersRepository extends Reposiroty {
         }
     }
 }
-export default new NewCustomersRepository();
+export default new TemporaryPasswordsRepository();

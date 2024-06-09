@@ -1,7 +1,7 @@
 import Controller from "./controller.js";
 import RegisteredCustomerdService from '../Services/registeredCustomers.service.js'
 import PasswordsServices from "../Services/passwords.services.js";
-import NewCustomerdService from "../Services/newCustomers.services.js"
+import NewCustomerdService from "../Services/temporaryPasswords.services.js"
 import accountManagementServices from "../Services/accountManagement.services.js";
 
 class RegisterCustomersController extends Controller {

@@ -1,6 +1,6 @@
 import Service from "./service.js";
-import NewCustomersRepository from '../Repositories/newCustomers.repository.js'
-class NewCustomersService extends Service {
+import TemporaryPasswordsRepository from '../Repositories/temporaryPasswords.repository.js'
+class TemporaryPasswordsService extends Service {
     constructor(repository) {
         super(repository);
     }
@@ -22,4 +22,4 @@ class NewCustomersService extends Service {
     // }
 
 }
-export default new NewCustomersService(NewCustomersRepository);
+export default new TemporaryPasswordsService(TemporaryPasswordsRepository);

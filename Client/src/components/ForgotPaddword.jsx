@@ -74,12 +74,12 @@ export default function ForgotPaddword() {
     async function saveNewPassword() {
         try {
 
-            const response = await fetch(`http://localhost:8080/api/passwords/${userData.id}`, {
+            const response = await fetch(`http://localhost:8080/api/passwords/28`, {
                 method: 'PUT',
                 headers: {
                     'Content-type': 'application/json'
                 },
-                body: JSON.stringify({ "id": "68", "password": newPassword })
+                body: JSON.stringify({ "id": "28", "password": newPassword })
             });
 
             debugger;
@@ -91,7 +91,7 @@ export default function ForgotPaddword() {
                 alert("פג התוקף של הסיסמא שלך");
             }
             else if (response.status === 200) {
-                const response1 = await fetch(`http://localhost:8080/api/new_customers/${userData.id}`, {
+                const response1 = await fetch(`http://localhost:8080/api/temporary_passwords/${userData.id}`, {
                     method: 'DELETE',
                     headers: {
                         'Content-type': 'application/json'

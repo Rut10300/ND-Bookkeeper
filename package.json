@@ -27,6 +27,7 @@
     "mysql2": "^3.9.7",
     "nodemailer": "^6.9.13",
     "path": "^0.12.7",
+    "primereact": "^10.6.6",
     "promise-mysql2": "^1.0.0",
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
