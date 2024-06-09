@@ -71,14 +71,18 @@ class AccountManagementController {
 
         try {
             const result = await AccountManagementServices.checkTemporaryPassword(email,password);
+            if(result=="304"){
+                return res.status(304).send('Error');
+
+            }
             if (result.hasError) {
                 res.status(404).send('Error');
             }
             else {
-                const d=await result.data;
-                const result2 = await TemporaryPasswordsServices.delete(d[0].id);
+                const d=await result;
+                const result2 = await TemporaryPasswordsServices.delete(d.id);
 
-                return res.status(200).json(result.data[0]);
+                return res.status(200).json(d);
             }
         } catch (error) {
             res.status(500).send('Internal Server Error');

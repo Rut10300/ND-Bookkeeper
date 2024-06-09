@@ -8,11 +8,17 @@ class TemporaryPasswordsRepository extends Reposiroty {
     }
     async create(data) {
         const connection = await Connect();
-        const email=data.email;
-        const temporary_password=data.temporary_password?`${data.temporary_password}`:null;
-        const paswword_creation_date=data.paswword_creation_date?`${data.paswword_creation_date}`:null;
-        const formattedDate = new Date(paswword_creation_date).toISOString().slice(0, 19);
-        const createnewCustomerQuery =`INSERT INTO temporary_passwords (email,temporary_password,paswword_creation_date) VALUES ('${email}',${temporary_password},${formattedDate})`;
+        const email = data.email;
+        const temporary_password = data.temporary_password ? `'${data.temporary_password}'` : null;
+        var formattedDate = null;
+        if (data.paswword_creation_date) {
+            const parsedDate = new Date(data.paswword_creation_date);
+            const timeZoneOffset = 3 * 60 * 60 * 1000; // 3 hours in milliseconds
+            const adjustedDate = new Date(parsedDate.getTime() + timeZoneOffset);
+            formattedDate = adjustedDate ? `'${adjustedDate.toISOString().slice(0, 19)}'` : `'${parsedDate.toISOString().slice(0, 19)}'`;
+        }
+
+        const createnewCustomerQuery = `INSERT INTO temporary_passwords (email,temporary_password,paswword_creation_date) VALUES ('${email}',${temporary_password},${formattedDate})`;
         console.log(createnewCustomerQuery);
         const [result] = await connection.query(createnewCustomerQuery)
         if (result.insertId > 0) {

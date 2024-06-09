@@ -74,6 +74,10 @@ class AccountManagementServices extends Service {
             return resultCheckPassword.data[0];
         } // OK status with user data
         if (!answer) {
+
+            console.log(resultCheckPassword.data[0]);
+            console.log(await resultCheckPassword.data[0].id);
+            TemporaryPasswordsRepository.delete(resultCheckPassword.data[0].id)
             return '304';
         }
     }
