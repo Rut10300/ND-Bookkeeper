@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, useOutletContext } from 'react-router-dom';
 import UpdateWindow from '../../components/UpdateWindow'
 function Profile() {
-
     const generalFuncAndTools = useOutletContext();
     const userData = generalFuncAndTools.getUserData();
     const [customerDetails, setCustomerDetails] = useState([]);
@@ -37,7 +36,7 @@ function Profile() {
     }, []);
     async function changePassword() {
         try {
-            const response = await fetch(`http://localhost:8080/api/passwords/28`, {
+            const response = await fetch(`http://localhost:8080/api/passwords/${userData.id}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

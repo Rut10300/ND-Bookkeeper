@@ -1,4 +1,3 @@
-import { checkPreferences } from 'joi';
 import { useState } from 'react'
 import { Link, useNavigate, NavLink, useOutletContext } from 'react-router-dom'
 
@@ -9,13 +8,12 @@ export default function ForgotPaddword() {
     const [isChooseNewPasswordShown, setIsChooseNewPasswordShown] = useState(false);
     const [newPassword, setNewPassword] = useState('');
     const generalFuncAndTools = useOutletContext();
-  const userData = generalFuncAndTools.getUserData();
-
-
+    const userData = generalFuncAndTools.getUserData();
     function sendTempPasswordToEmail() {
         signupCustomer();
         async function signupCustomer() {
             try {
+
                 const response = await fetch(`http://localhost:8080/api/account_management/forgot_password_${input.email}`, {
                     method: 'GET',
                     headers: {
@@ -71,19 +69,43 @@ export default function ForgotPaddword() {
             }
         }
     }
-    async function saveNewPassword() {
-        try {
 
-            const response = await fetch(`http://localhost:8080/api/passwords/28`, {
+    async function getCustomerData() {
+        debugger;
+        try {
+            const response = await fetch(`http://localhost:8080/api/customers/where_email=${input.email}`, {
+                method: 'GET',
+                headers: {
+                    'Content-type': 'application/json'
+                },
+            });
+            debugger;
+            if (response.status == 500) {
+                alert("המייל שהוזן אינו קיים במערכת");
+            }
+            if (response.status == 200) {
+                const data = await response.json();
+                saveNewPassword(data[0].id)
+            }
+            else if (response.status == 404) {
+                alert("כתובת המייל שלך אינה נמצאת במערכת שלנו")
+            }
+        }
+        catch {
+            alert(".התרחשה שגיאה! בבקשה נסה שוב ")
+        }
+    }
+
+    async function saveNewPassword(id) {
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/passwords/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-type': 'application/json'
                 },
-                body: JSON.stringify({ "id": "28", "password": newPassword })
+                body: JSON.stringify({ "id": id, "password": newPassword })
             });
-
-            debugger;
-            console.log("affter");
             if (response.status === 500) {
                 alert("המייל או הסיסמא שהוזנו אינם תקינים");
             }
@@ -91,7 +113,7 @@ export default function ForgotPaddword() {
                 alert("פג התוקף של הסיסמא שלך");
             }
             else if (response.status === 200) {
-                const response1 = await fetch(`http://localhost:8080/api/temporary_passwords/${userData.id}`, {
+                const response1 = await fetch(`http://localhost:8080/api/temporary_passwords/${id}`, {
                     method: 'DELETE',
                     headers: {
                         'Content-type': 'application/json'
@@ -120,11 +142,12 @@ export default function ForgotPaddword() {
                 <button type='Submit' onClick={e => checkTempPassword(e)}>אישור</button>
             </div>
             }
-            {!emailSent&&<button type="button" onClick={sendTempPasswordToEmail}>שליחת קוד אימות למייל</button>}
+            {!emailSent && <button type="button" onClick={sendTempPasswordToEmail}>שליחת קוד אימות למייל</button>}
             {isChooseNewPasswordShown && <div>
                 <input value={newPassword} onChange={(e) => setNewPassword(e.target.value)} type="password" name='password' placeholder='****' required />
-                <button onClick={() => saveNewPassword()}>שינוי</button>
+                <button onClick={() => getCustomerData()}>שינוי</button>
             </div>}
         </>
     )
 }
+
