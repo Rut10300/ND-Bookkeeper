@@ -8,8 +8,7 @@ class MessagesRepository extends Reposiroty {
     }
     async create(data) {
         const connection = await Connect();
-        const createMessagesQuery = `INSERT INTO messages (from_email,body,sent_time,is_read)
-        VALUES ('${data.from_email}', '${data.body}', '${data.sent_time}', '${data.is_read}')`;
+        const createMessagesQuery = `INSERT INTO messages (from_email,body,sent_time,is_read,from_name) VALUES ('${data.from_email}', '${data.body}', '${data.sent_time}', '${data.is_read}', '${data.from_name}')`;
         const [result] = await connection.query(createMessagesQuery)
         if (result.insertId > 0) {
             return prepareResult(false, 0, result.insertId)

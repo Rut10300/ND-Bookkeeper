@@ -7,16 +7,18 @@ const Contact= () => {
 
   async function handleSubmit  (event)  {
     event.preventDefault();
-
+    const now_time = new Date().toISOString().slice(0,19);;
     // שלח את המידע למייל של המנהל
     const data = {
-      name,
-      email,
-      message,
+      "from_email": email,
+      "body": message,
+      "sent_time": now_time,
+      "is_read":"0",
+      "from_name":name
     };
     debugger;
     try {
-      const response = await fetch(`http://localhost:8080/api/send_email`, { 
+      const response = await fetch(`http://localhost:8080/api/messages`, { 
         method: 'POST',
         headers: {
           'Content-type': 'application/json'
