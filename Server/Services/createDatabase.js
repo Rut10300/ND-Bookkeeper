@@ -13,8 +13,8 @@ if (false) {
     createFilesTable();
     createSendingFilesTable();
     createLinksTable();
+    createMessagesTable();
 }
-
 async function createDb() {
     console.log(process.env.MYSQL_DATABASE);
     const connection = mysql.createConnection({
@@ -123,14 +123,15 @@ async function createQuery(createTableQuery) {
     
 }
 
-async function createMessageTable() {
-    var createFilesTableQuery = `CREATE TABLE IF NOT EXISTS files(
+async function createMessagesTable() {
+    var createMessagesTableQuery = `CREATE TABLE IF NOT EXISTS messages(
     id INT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(255) NOT NULL,
-    save_path TEXT NOT NULL,
-    is_general BOOLEAN NOT NULL
+    from_email VARCHAR(255) NOT NULL,
+    body TEXT,
+    sent_time DATETIME,
+    is_read BOOLEAN NOT NULL
 )`;
-    await createQuery(createFilesTableQuery);
+    await createQuery(createMessagesTableQuery);
 }
 // INSERT INTO customers (
 //     nickname,

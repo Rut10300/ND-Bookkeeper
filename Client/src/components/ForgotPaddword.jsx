@@ -119,7 +119,7 @@ export default function ForgotPaddword() {
                         'Content-type': 'application/json'
                     },
                 });
-                alert("🐭");
+                alert("🐭 and 🦓");
 
             }
             else if (response.status === 404) {

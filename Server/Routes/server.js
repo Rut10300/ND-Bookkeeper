@@ -10,6 +10,7 @@ import LinksRouter from '../Routes/links.routes.js'
 import ArticlesRouter from '../Routes/articles.routes.js'
 import NewCustomerRouter from '../Routes/temporaryPasswords.routes.js'
 import SendedFilesRouter from '../Routes/sendedFiles.routes.js'
+import MessagesRouter from '../Routes/messages.routes.js'
 import nodemailer from 'nodemailer';
 const host = process.env.MYSQL_HOST;
 const port = process.env.PORT;
@@ -28,6 +29,8 @@ server.use('/api/files', FilesRouter);
 server.use('/api/links', LinksRouter);
 server.use('/api/articles', ArticlesRouter);
 server.use('/api/sended_files', SendedFilesRouter)
+server.use('/api/messages', MessagesRouter)
+
 server.use('/api/send_email', (req, res, next) => {
     const data = req.body;
     const transporter = nodemailer.createTransport({
