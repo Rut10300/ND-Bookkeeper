@@ -1,24 +1,37 @@
 import React, { useState } from 'react';
 
-const Contact= () => {
+const Contact = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
 
-  async function handleSubmit  (event)  {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const now_time = new Date().toISOString().slice(0,19);;
+    // קבלת התאריך והשעה הנוכחיים
+    const now = new Date();
+
+    // יצירת מחרוזת תאריך ושעה בפורמט המתאים
+    const now_time = now.getFullYear() + '-' +
+      ('0' + (now.getMonth() + 1)).slice(-2) + '-' +
+      ('0' + now.getDate()).slice(-2) + ' ' +
+      ('0' + now.getHours()).slice(-2) + ':' +
+      ('0' + now.getMinutes()).slice(-2) + ':' +
+      ('0' + now.getSeconds()).slice(-2);
+
     // שלח את המידע למייל של המנהל
     const data = {
       "from_email": email,
       "body": message,
-      "sent_time": now_time,
-      "is_read":"0",
-      "from_name":name
+      "sent_time": now_time, // פורמט מותאם ל-SQL datetime
+      "is_read": "0",
+      "from_name": name
     };
+
+    console.log(data);
+
     debugger;
     try {
-      const response = await fetch(`http://localhost:8080/api/messages`, { 
+      const response = await fetch(`http://localhost:8080/api/messages`, {
         method: 'POST',
         headers: {
           'Content-type': 'application/json'
@@ -30,7 +43,7 @@ const Contact= () => {
       if (response.status == 500) {
         alert("Invalid email or password");
       } else if (response.status == 200) {
-        
+
         alert('ההודעה נשלחה בהצלחה!');
       }
     } catch (error) {
@@ -52,7 +65,7 @@ const Contact= () => {
           onChange={(event) => setName(event.target.value)}
           required
         />
-        <br/>
+        <br />
 
         <label for="email">דואר אלקטרוני:</label>
         <input
@@ -63,7 +76,7 @@ const Contact= () => {
           onChange={(event) => setEmail(event.target.value)}
           required
         />
-        <br/>
+        <br />
         <label for="message">הודעה:</label>
         <textarea
           id="message"
