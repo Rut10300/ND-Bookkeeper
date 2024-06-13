@@ -29,11 +29,11 @@ ul>li>a {
 ul>li:hover {
     /* font-weight: bold; */
     /* text-decoration: underline #60C682; */
-    transform: translateY(3px); /* העבר את הטקסט 20 פיקסלים כלפי מעלה */
-opacity: 0.5;
+    /* transform: translateY(3px);  */
+    opacity: 0.5;
     transition: color 0.3s ease-in-out;
-    /* הגדר אנימציה חלקה */
-    /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); */
+    /* הגדר אנימציה חלקה 
+    /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
     /* צל בעת ריחוף */
 
 }

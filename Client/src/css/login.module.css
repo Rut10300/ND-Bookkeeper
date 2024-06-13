@@ -1,0 +1,47 @@
+label {
+    font-size: 1.2vw;
+    font-weight: bold;
+    width: 8vw;
+    /* padding-left: 20vw; */
+}
+
+form {
+    display: grid;
+    list-style-type: none;
+    overflow: hidden;
+    background-color: #EAD3CB;
+    box-shadow: 0 1px 0 #FFDBC8;
+    border-radius: 5%;
+    width: 40vw;
+    justify-content: center;
+    justify-items: center;
+    padding: 3vw;
+}
+
+
+
+
+body {
+    background-size: cover;
+    background-image: url(../back.jpg);
+    background-repeat: no-repeat;
+    margin: 0%;
+    overflow-x: hidden;
+    justify-content: center;
+    font-family: cursive, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+    align-items: center;
+}
+
+main {
+    align-items: center;
+}
+
+.bigDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    justify-items: center;
+}

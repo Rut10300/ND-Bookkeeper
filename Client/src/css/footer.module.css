@@ -1,0 +1,11 @@
+footer {
+    position: absolute;
+    bottom: 0;
+    width: 80%; /* רוחב מלא */
+    /* background-color: #333; צבע רקע */
+    box-shadow: 0 0 3px  #79E046;
+    color: #000000; /* צבע טקסט */
+    padding: 7px; /* ריווח פנימי */
+    height: 5vh;
+  }
+  
