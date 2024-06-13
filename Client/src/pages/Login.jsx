@@ -1,16 +1,21 @@
-import { React, useState, createContext, useContext } from 'react'
+import { React, useState, useRef, useEffect, createContext, useContext } from 'react'
 import { Link, useNavigate, NavLink, useOutletContext } from 'react-router-dom'
+import { Messages } from 'primereact/messages';
+import { useMountEffect } from 'primereact/hooks';
+
+
 const MANAGER_EMAIL = 'rut10300@gmail.com'
 import ForgotPaddword from '../components/ForgotPaddword'
 function Login() {
+  const msgs = useRef(null);
   const generalFuncAndTools = useOutletContext();
   const navigate = useNavigate();
   const [input, setInput] = useState({ email: '', password: '' });
-  const [isForgotPasswordShow,setIsForgotPasswordShow]=useState(false)
+  const [isForgotPasswordShow, setIsForgotPasswordShow] = useState(false)
   function handleSubmit(e) {
     e.preventDefault();
     getCustomerData();
-  
+
     async function getCustomerData() {
       try {
         const response = await fetch(`http://localhost:8080/api/account_management/login`, {
@@ -60,15 +65,14 @@ function Login() {
         <label >Email</label>
         <input value={input.email} onChange={(e) => setInput({ ...input, email: e.target.value })} type="text" name='email' placeholder='cha@gmail.com' required />
         <label>Password</label>
-        <input value={input.password} onChange={(e) => setInput({ ...input, password: e.target.value })} type="Password" placeholder='*********' required/>
+        <input value={input.password} onChange={(e) => setInput({ ...input, password: e.target.value })} type="Password" placeholder='*********' required />
         <button type='submit'>Submit</button>
         <br />
         <NavLink to={`/signup`} >לקוח חדש?</NavLink>
-        <br/>
+        <br />
       </form>
-      <button onClick={()=>setIsForgotPasswordShow(true)}>שכחת סיסמא?</button>
-        {isForgotPasswordShow&&<ForgotPaddword/>}
-
+      <button onClick={() => setIsForgotPasswordShow(true)}>שכחת סיסמא?</button>
+      {isForgotPasswordShow && <ForgotPaddword />}
     </>
   )
 }

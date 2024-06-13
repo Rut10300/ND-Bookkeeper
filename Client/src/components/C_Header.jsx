@@ -1,19 +1,22 @@
 import { NavLink, Link } from "react-router-dom"
-
+import styles from '../css/header.module.css';
+import jk from '../A.jpg'
 export default function Header({ isCustomerLogin = false }) {
     return (
         <>
             <header>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '20px' }}>
-                    {isCustomerLogin&&<NavLink to={`/home`} >התנתקות</NavLink>}
-                    {!isCustomerLogin && <NavLink to={'login'}>כניסת לקוחות</NavLink>}
-                    <Link to={`contactUs`}><div className="posts"> צור קשר</div></Link>
-                    <Link to={`domains`}><div className="todos">תחומים</div></Link>
-                    <Link to={`links`}><div className="posts">קישורים שימושים</div></Link>
-                    <Link to={`articles`}><div className="posts">מאמרים</div></Link>
-                    {isCustomerLogin&&<Link to={`profile`}><div className="posts">פרופיל</div></Link>}
-                    {isCustomerLogin && <Link to={`files`}><div>טפסים</div></Link>}
-                    <Link to={`.`} > 🏠</Link>
+                <div className={styles.header}>
+                    <ul >
+                        <li>{isCustomerLogin && <Link to={`files`}>טפסים</Link>}</li>
+                        <li>{isCustomerLogin && <Link to={`profile`}>פרופיל</Link>}</li>
+                        <li><Link to={`articles`}>מאמרים</Link></li>
+                        <li><Link to={`links`}>קישורים שימושים</Link></li>
+                        <li><Link to={`.`} ><img className={styles.img} src={jk} alt="לוגו"/> </Link> </li>
+                        <li><Link to={`contactUs`}> צור קשר</Link></li>
+                        <li><Link to={`domains`}>תחומים</Link></li>
+                        <li>{!isCustomerLogin && <NavLink to={'login'}>כניסת לקוחות</NavLink>}</li>
+                        <li>{isCustomerLogin && <NavLink to={`/home`} >התנתקות</NavLink>}</li>
+                    </ul>
                 </div>
             </header>
         </>
