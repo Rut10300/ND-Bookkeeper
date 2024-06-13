@@ -19,7 +19,7 @@ import UploadArticle from './pages/articles/UploadArticle.jsx';
 import AddNewCustomer from './pages/AddNewCustomer.jsx'
 import UnsignedFiles from './pages/files/UnsignedFiles.jsx';
 import AddWindow from './components/AddWindow.jsx';
-import Customers from './pages/files/Customers/Customers.jsx';
+import Customers from './pages/Customers/Customers.jsx';
 import Profile from './pages/profile/Profile.jsx';
 import Contacted from './pages/contactUs/Contacted.jsx'
 const App = () => {
