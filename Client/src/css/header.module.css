@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    direction: rtl;
+    flex-direction: row;
+}
+
+ul {
+    padding-top: 3vh;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style-type: none;
+    overflow: hidden;
+    width: 80vw;
+    margin: 0;
+}
+
+
+ul>li>a {
+    padding: 0.5vw;
+    text-align: center;
+    font-size: 1.1vw;
+    color: #000000;
+    text-decoration: none;
+}
+
+
+ul>li:hover {
+    /* font-weight: bold; */
+    /* text-decoration: underline #60C682; */
+    transform: translateY(3px); /* העבר את הטקסט 20 פיקסלים כלפי מעלה */
+opacity: 0.5;
+    transition: color 0.3s ease-in-out;
+    /* הגדר אנימציה חלקה */
+    /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); */
+    /* צל בעת ריחוף */
+
+}
+
+.header {
+    /* background-color: rgb(222, 222, 222); */
+    height: 10vh;
+    width: 90vw;
+    padding-top: 0;
+    box-shadow: 0 1px 0 #79E046;
+    /* היסט אופקי 0 */
+}
+
+.img {
+    height: 6vh;
+    width: 5vw;
+}

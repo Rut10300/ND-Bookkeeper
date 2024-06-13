@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useLocation, useParams } from "react-router-dom"
+import { Password } from 'primereact/password';
+
 export default function AddDetails() {
     const { email } = useParams();
     console.log(email + "email");
@@ -59,8 +61,8 @@ export default function AddDetails() {
 
             });
             debugger;
-            const j=await response.json();
-            
+            const j = await response.json();
+
             debugger;
             if (response.status == 500) {
                 alert("Invalid email or password");
@@ -88,7 +90,10 @@ export default function AddDetails() {
                 <div id="form">
                     <div>
                         <label htmlFor="password">סיסמא</label><br />
-                        <input id="password" className='notTouch' name="password" onChange={(e) => setPassword(e.target.value)} type="password" placeholder='' /><br />
+                        {/* <input id="password" className='notTouch' name="password" onChange={(e) => setPassword(e.target.value)} type="password" placeholder='' /><br /> */}
+                        <div className="card flex justify-content-center">
+                            <Password value={password}  name="password" onChange={(e) => setPassword(e.target.value)} toggleMask />
+                        </div>
                         <label htmlFor="nickname">שם ייחודי</label><br />
                         <input id="nickname" className='notTouch' name="nickname" onChange={(e) => handleInputChange(e)} type="text" placeholder='' /><br />
                         <label htmlFor="firstName">* שם פרטי</label><br />

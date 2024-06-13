@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import React, { useState, useRef } from 'react';
+import "primereact/resources/themes/lara-light-cyan/theme.css";
 import './App.css'
 import C_Home from './pages/C_Home.jsx'
 import Domains from './pages/domains/Domains.jsx'
