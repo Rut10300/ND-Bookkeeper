@@ -1,5 +1,6 @@
 import { React, useState } from 'react'
 import { Link, useNavigate, NavLink } from 'react-router-dom'
+import { InputOtp } from 'primereact/inputotp';
 
 function Signup() {
   const navigate = useNavigate();
@@ -77,7 +78,15 @@ function Signup() {
         <label >מייל</label>
         <input value={input.email} onChange={(e) => setInput({ ...input, email: e.target.value })} type="text" name='email' placeholder='cha@gmail.com' required />
         {emailSent && <div> <h4>שלחנו לכתובת המייל שלך ססימא זמנית, אנא הכנס אותה:</h4>
-          <input value={input.password} onChange={(e) => setInput({ ...input, password: e.target.value })} type="Password" placeholder='*********' required />
+          <div className="card flex justify-content-center">
+            <InputOtp
+                value={input.password}
+                onChange={(e) => setInput({ ...input, password: e.value })}
+                length={8}
+                required
+                mask
+            />
+        </div>
           <button type='submit'>שליחה</button>
         </div>
         }

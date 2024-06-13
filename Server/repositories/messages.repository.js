@@ -41,7 +41,15 @@ class MessagesRepository extends Reposiroty {
     }
     async getById(id) {
         const connection = await Connect();
-        const getMessageQuery = `SELECT * FROM messages where id = ${id}`
+        const getMessageQuery = `SELECT id,
+        from_email, body, is_read, from_name,
+        sent_time,
+        CASE WHEN sent_time >= CURDATE() THEN
+          DATE_FORMAT(sent_time, '%H:%i')
+        ELSE
+          DATE_FORMAT(sent_time, '%d/%m')
+        END AS formatted_time
+      FROM messages where id = ${id}`
         const [result] = await connection.query(getMessageQuery)
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
@@ -56,10 +64,10 @@ class MessagesRepository extends Reposiroty {
         const getMessageQuery = `SELECT *
         FROM messages
         WHERE sent_time >= DATE_SUB(CURRENT_DATE, INTERVAL 1 DAY)
-        AND sent_time < CURRENT_DATE
         AND is_read = 0;        
          `
         const [result] = await connection.query(getMessageQuery)
+        console.log(result);
         return prepareResult(false, 0, 0, result)
 
     }

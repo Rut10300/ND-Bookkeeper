@@ -10,49 +10,12 @@ class MessagesService extends Service {
     }
     async getAllUnreadMessagesFromTheLastDay() {
         try {
-            return  this.repository.getAllUnreadMessagesFromTheLastDay();
+            return this.repository.getAllUnreadMessagesFromTheLastDay();
         }
         catch (err) {
             console.log(err);
         }
     }
-
-    // async create(data) {
-    //     const transporter = nodemailer.createTransport({
-    //         service: 'gmail',
-    //         auth: {
-    //             user: 'mazaltovchagit16@gmail.com',
-    //             pass: 'bysr woai nxmd jtti'
-    //         }
-    //     });
-
-    //     const mailOptions = {
-    //         from: 'mazaltovchagit16@gmail.com',
-    //         to: "chagit644@gmail.com",
-    //         subject: `${data.from_name} - שלח/ה לך הודעה דרך אתר האינטרנט שלך`,
-    //         html: `
-    //     <div style="text-align: center;">
-    //         <div style="background-color: lightBlue; display: inline-block; padding: 10px;">
-    //             <p style="font-size: 16px; color: black;">${data.body}<br/>${data.from_email}</p>
-    //         </div>
-    //     </div>
-    //     `
-    //     };
-    //     await transporter.sendMail(mailOptions)
-    //     try {
-    //         const res = await MessagesRepository.create(data);
-    //         return res;
-    //     }
-    //     catch (error) {
-    //         console.log(error);
-    //     }
-
-
-    //     ;
-
-
-
-    // }
 }
 
 // הגדרות דואר אלקטרוני
@@ -64,13 +27,12 @@ const transporter = nodemailer.createTransport({
     }
 });
 
-
 // פונקציה לשליחת דואר אלקטרוני
 async function sendEmail(data) {
     console.log(process.env.MANAGER_EMAIL);
     const mailOptions = {
         from: 'mazaltovchagit16@gmail.com',
-        to: process.env.MANAGER_EMAIL,
+        to: "mazaltovchagit16@gmail.com",
         subject: ` נשלחה לך הודעה דרך אתר האינטרנט שלך`,
         html: `
       <div style="text-align: center;">
@@ -85,7 +47,7 @@ async function sendEmail(data) {
 }
 
 // הגדרת משימת Cron
-cron.schedule('25 00 * * *', async () => {
+cron.schedule('24 16 * * *', async () => {
     // דוגמה נתונים
     const messages = await MessagesRepository.getAllUnreadMessagesFromTheLastDay();
     console.log(messages.data + 'massages');
