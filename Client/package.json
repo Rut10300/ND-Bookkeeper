@@ -10,6 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emotion/react": "^11.11.4",
+    "@emotion/styled": "^11.11.5",
+    "@mui/material": "^5.15.20",
     "@react-pdf/renderer": "^3.4.4",
     "fs": "^0.0.1-security",
     "grommet": "^2.38.0",

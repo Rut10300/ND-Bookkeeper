@@ -1,8 +1,13 @@
 import { useState } from 'react'
 import { useNavigate, useLocation, useParams } from "react-router-dom"
 import { Password } from 'primereact/password';
-
+import Stepper from '@mui/material/Stepper';
+import Box from '@mui/material/Box';
+import Step from '@mui/material/Step';
+import StepLabel from '@mui/material/StepLabel';
 export default function AddDetails() {
+    const steps = ['Select campaign settings', 'Create an ad group', 'Create an ad'];
+    const [activeStep, setActiveStep] = useState(2);
     const { email } = useParams();
     console.log(email + "email");
     const navigate = useNavigate();
@@ -82,6 +87,14 @@ export default function AddDetails() {
     }
     return (
         <>
+         <Box sx={{ width: '100%' }}>
+      <Stepper activeStep={2}>
+        {steps.map((label) => (
+          <Step key={label}>
+            <StepLabel>{label}</StepLabel>
+          </Step>
+        ))}
+      </Stepper></Box>
             <h1>Add Details</h1>
             <form onSubmit={(e) => {
                 e.preventDefault();

@@ -1,12 +1,35 @@
 import { React, useState } from 'react'
 import { Link, useNavigate, NavLink } from 'react-router-dom'
 import { InputOtp } from 'primereact/inputotp';
+import Box from '@mui/material/Box';
+import Stepper from '@mui/material/Stepper';
+import Step from '@mui/material/Step';
+import StepLabel from '@mui/material/StepLabel';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 
 function Signup() {
+  const steps = ['Select campaign settings', 'Create an ad group', 'Create an ad'];
+
+  const [activeStep, setActiveStep] = useState(0);
+
+  const handleNext = () => {
+    setActiveStep((prevActiveStep) => {
+      if (prevActiveStep === steps.length - 1) {
+        return 0; // Reset to step 0 after finishing all steps
+      } else {
+        return prevActiveStep + 1;
+      }
+    })
+  }
+
+
+
   const navigate = useNavigate();
   const [input, setInput] = useState({ email: '', password: '' });
   const [emailSent, setEmailSent] = useState(false);
   function handleSubmit() {
+    handleNext();
     signupCustomer();
     async function signupCustomer() {
       try {
@@ -39,6 +62,7 @@ function Signup() {
   function submitl(e) {
     e.preventDefault();
     getCustomerData(navigate);
+
     async function getCustomerData(navigate) {
       try {
         console.log("befor");
@@ -73,6 +97,24 @@ function Signup() {
   }
   return (
     <>
+     <Box sx={{ width: '100%' }}>
+      <Stepper activeStep={activeStep}>
+        {steps.map((label) => (
+          <Step key={label}>
+            <StepLabel>{label}</StepLabel>
+          </Step>
+        ))}
+      </Stepper>
+      {activeStep === steps.length ? (
+        <Typography sx={{ mt: 2, mb: 1 }}>
+          All steps completed - starting over
+        </Typography>
+      ) : (
+        <div>
+          <Typography sx={{ mt: 2, mb: 1 }}>Step {activeStep + 1}</Typography>
+        </div>
+      )}
+    </Box>
       <h1>הרשמה</h1>
       <form onSubmit={e => submitl(e)}>
         <label >מייל</label>
@@ -80,13 +122,13 @@ function Signup() {
         {emailSent && <div> <h4>שלחנו לכתובת המייל שלך ססימא זמנית, אנא הכנס אותה:</h4>
           <div className="card flex justify-content-center">
             <InputOtp
-                value={input.password}
-                onChange={(e) => setInput({ ...input, password: e.value })}
-                length={8}
-                required
-                mask
+              value={input.password}
+              onChange={(e) => setInput({ ...input, password: e.value })}
+              length={8}
+              required
+              mask
             />
-        </div>
+          </div>
           <button type='submit'>שליחה</button>
         </div>
         }
