@@ -66,7 +66,6 @@ const Contact = () => {
           required
         />
         <br />
-
         <label for="email">דואר אלקטרוני:</label>
         <input
           type="email"

@@ -24,8 +24,8 @@ function M_Home() {
                 <NavLink to={`articles`} style={navLinkStyle}>
                     <div className="posts">מאמרים</div>
                 </NavLink>
-                <NavLink to={`contactUs`} style={navLinkStyle}>
-                    <div className="posts">צרו קשר</div>
+                <NavLink to={`contacted`} style={navLinkStyle}>
+                    <div className="posts">יצרו קשר</div>
                 </NavLink>
                 <NavLink to={`links`} style={navLinkStyle}>
                     <div className="posts">קישורים</div>

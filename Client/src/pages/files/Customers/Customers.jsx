@@ -3,8 +3,6 @@ import { useNavigate, useLocation, useParams, useOutletContext, NavLink } from "
 import SingleCustomer from '../Customers/SingleCustomer.jsx'
 import UpdateWindow from '../../../components/UpdateWindow.jsx'
 export default function Customers() {
-
-
   // Access the function:
   const [customers, setCustomers] = useState([]); // Initialize with an empty array
   const [updateCustomer, setUpdateCustomer] = useState(null); // Initialize with an empty array
@@ -29,6 +27,7 @@ export default function Customers() {
         if (response.status === 200) {
           const fetchedArticles = await response.json();
           setCustomers(fetchedArticles);
+          console.log(customers);
         } else {
           console.error('Error fetching articles:', response.statusText);
         }

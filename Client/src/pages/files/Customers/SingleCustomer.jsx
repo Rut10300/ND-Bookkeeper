@@ -2,7 +2,6 @@ import { Cursor } from 'mongoose';
 import React, { useState, useEffect, useRef } from 'react';
 
 function SingleCustomer({ customer }) {
-
   return (
     <>
       <td>{customer.entity_number}</td>

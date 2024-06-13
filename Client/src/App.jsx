@@ -20,6 +20,7 @@ import UnsignedFiles from './pages/files/UnsignedFiles.jsx';
 import AddWindow from './components/AddWindow.jsx';
 import Customers from './pages/files/Customers/Customers.jsx';
 import Profile from './pages/profile/Profile.jsx';
+import Contacted from './pages/contactUs/Contacted.jsx'
 const App = () => {
   return (
     <BrowserRouter>
@@ -47,7 +48,7 @@ const App = () => {
               <Route index element={<Links />} />
               <Route path='add_link' element={<AddWindow />} />
             </Route>
-            <Route path='contactUs' element={<ContactUs />} />
+            <Route path='contacted' element={<Contacted />} />
             <Route path='customers' element={<Customers />} />
 
             <Route path='add_new_customer' element={<AddNewCustomer />} />

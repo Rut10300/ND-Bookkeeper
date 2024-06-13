@@ -122,7 +122,6 @@ async function createQuery(createTableQuery) {
     })
     
 }
-
 async function createMessagesTable() {
     var createMessagesTableQuery = `CREATE TABLE IF NOT EXISTS messages(
     id INT PRIMARY KEY AUTO_INCREMENT,

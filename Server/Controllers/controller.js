@@ -22,11 +22,7 @@ class Controller {
     }
     async getAll(req, res, next) {
         try {
-            console.log("this.service");
-            console.log(this.service);
             const result = await this.service.getAll();
-            console.log(result);
-
             if (result.hasError) {
                 res.status(404).send('Error');
             }
