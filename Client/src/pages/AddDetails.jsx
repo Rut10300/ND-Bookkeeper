@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 export default function AddDetails() {
-    const steps = ['Select campaign settings', 'Create an ad group', 'Create an ad'];
+    const steps = ['מה המייל שלך?', 'אימות מייל', 'הוספת פרטים'];
     const [activeStep, setActiveStep] = useState(2);
     const { email } = useParams();
     console.log(email + "email");

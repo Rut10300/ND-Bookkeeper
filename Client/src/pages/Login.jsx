@@ -66,7 +66,7 @@ function Login() {
           <input value={input.password} onChange={(e) => setInput({ ...input, password: e.target.value })} type="Password" placeholder='*********' required /><br />
           <button type='submit'>שליחה</button>
           <br />
-          <NavLink to={`/signup`} >לקוח חדש?</NavLink>
+          <Link to={`/home/signup`} >לקוח חדש?</Link>
           <br />
         </form>
         <button onClick={() => setIsForgotPasswordShow(true)}>שכחת סיסמא?</button>

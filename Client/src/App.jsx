@@ -31,7 +31,9 @@ const App = () => {
           <Route path='home' element={<HomeLayout />}>
             <Route index element={<C_Home />} />
             <Route path='login' element={<Login />} />
-            
+                      <Route path='signup' element={<Signup />} />
+          <Route path='customers/:email/addDetails' element={<AddDetails />} />
+
             <Route path='articles' element={<Articles />} />
             <Route path='domains' element={<Domains />} />
             <Route path='links' element={<Links />} />
@@ -77,9 +79,6 @@ const App = () => {
               <Route path='unsigned_files' element={<UnsignedFiles />} />
             </Route>
           </Route>
-          <Route path='login' element={<Login />} />
-          <Route path='signup' element={<Signup />} />
-          <Route path='customers/:email/addDetails' element={<AddDetails />} />
         </Route>
       </Routes>
     </BrowserRouter>

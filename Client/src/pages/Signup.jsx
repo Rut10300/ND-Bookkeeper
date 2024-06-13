@@ -9,7 +9,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
 function Signup() {
-  const steps = ['Select campaign settings', 'Create an ad group', 'Create an ad'];
+  const steps = ['מה המייל שלך?', 'אימות', 'הוספת פרטים'];
 
   const [activeStep, setActiveStep] = useState(0);
 
@@ -84,7 +84,7 @@ function Signup() {
         }
         else if (response.status === 200) {
           const customer = await response.json();
-          navigate(`/customers/${customer.email}/addDetails`);
+          navigate(`/home/customers/${customer.email}/addDetails`);
           //window.location.href = `/customers/${customer.email}/addDetails`;//להעיף מפהההההההה :)
         }
         else if (response.status === 404) {
@@ -133,8 +133,8 @@ function Signup() {
         </div>
         }
         <br />
-        <NavLink to={`/login`} >התחברות</NavLink>
-      </form>
+        <Link to={`/home/login`} >התחברות</Link>
+        </form>
       <button type="button" onClick={handleSubmit}>שליחת קוד אימות למייל</button>
 
     </>

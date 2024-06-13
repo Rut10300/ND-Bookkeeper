@@ -1,3 +1,21 @@
-.table{
-    margin-right: -1vw;
+.custom-table {
+  margin-right: -1vw;
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: center;
+  margin-right: -72vw;
+  background-color: red; /* צבע טקסט לכפתורים */
+}
+
+.actionButton {
+  margin: 0 5px;
+}
+
+/* הוסף סגנונות לשורה עם hover */
+.custom-table .p-datatable-tbody .p-datatable-row:hover {
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
 }
