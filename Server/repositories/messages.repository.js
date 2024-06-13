@@ -1,5 +1,8 @@
 import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
 import Reposiroty from './repository.js'
+//import { format } from 'date-fns';
+import moment from 'moment';
+
 
 class MessagesRepository extends Reposiroty {
     constructor() {
@@ -9,6 +12,7 @@ class MessagesRepository extends Reposiroty {
     async create(data) {
         const connection = await Connect();
         const createMessagesQuery = `INSERT INTO messages (from_email,body,sent_time,is_read,from_name) VALUES ('${data.from_email}', '${data.body}', '${data.sent_time}', '${data.is_read}', '${data.from_name}')`;
+        console.log('create ');
         console.log(createMessagesQuery);
         const [result] = await connection.query(createMessagesQuery)
         if (result.insertId > 0) {
@@ -60,18 +64,20 @@ class MessagesRepository extends Reposiroty {
 
     }
     async update(data) {
-        const dataa = {
+        const originalTimestamp = data.sent_time;
+        const originalDate = moment(originalTimestamp);
+        const newFormattedString = originalDate.format('YYYY-MM-DD HH:mm:ss');
+        const dataNew = {
             id: data.id,
             from_email: data.from_email,
             body: data.body,
-            sent_time: data.sent_time,
-            is_read: '1',
+            sent_time: newFormattedString,
+            is_read: data.is_read,
             from_name: data.from_name
         }
         const connection = await Connect();
-        console.log(data);
         const updateMessageQuery = `UPDATE messages SET ? WHERE id = ?`;
-        const [result] = await connection.query(updateMessageQuery, [dataa, dataa.id])
+        const [result] = await connection.query(updateMessageQuery, [dataNew, dataNew.id])
         if (result.affectedRows > 0) {
             return prepareResult(false, result.affectedRows, data.id)
         }
