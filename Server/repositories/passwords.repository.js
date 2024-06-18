@@ -1,6 +1,5 @@
-import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
+import { Connect, prepareResult } from '../globalDBFunctions.js'
 import Reposiroty from './repository.js'
-import bcrypt from 'bcrypt';
 
 class PasswordRepository extends Reposiroty {
     constructor() {
@@ -8,74 +7,33 @@ class PasswordRepository extends Reposiroty {
         this.connection = Connect();
     }
     async create(data) {
-        const connection = await Connect();
-        const createPasswordQuery = `INSERT INTO passwords (id,password) VALUES(${data.id},"${data.password}")`;
-        console.log("ll");
-        const [result] = await connection.query(createPasswordQuery)
-        console.log("ujj");
-        if (result.insertId > 0) {
-            return prepareResult(false, 0, result.insertId)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `INSERT INTO passwords (id,password) VALUES(${data.id},"${data.password}")`;
+        return await super.create(query);
     }
     async getAll() {
-        const connection = await Connect();
-        const createPasswordsQuery = `SELECT * FROM passwords`;
-        const [result] = await connection.query(createPasswordsQuery);
-        return await prepareResult(false, 0, 0, result);
+        const query = `SELECT * FROM passwords`;
+        return await super.getAll(query);
     }
     async getById(id) {
-        const connection = await Connect();
-        const createPasswordsQuery = `SELECT * FROM passwords where id = ${id}`
-        const [result] = await connection.query(createPasswordsQuery)
-        if (result.length != 0) {
-            return prepareResult(false, 0, 0, result)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `SELECT * FROM passwords where id = ${id}`
+        return await super.getById(query);
     }
-
     async update(data) {
-        console.log(data.password);
-        // const kl=await hashPassword(data.password)
-        // const ko={id:data.id,password:kl}
-
-        const connection = await Connect();
-        const createPasswordsQuery = `UPDATE passwords SET ? WHERE id = ?`;
-        const [result] = await connection.query(createPasswordsQuery, [data, data.id]);
-        console.log(result);
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `UPDATE passwords SET ? WHERE id = ?`;
+        return await super.update(query, data);
     }
     async delete(id) {
-        const connection = await Connect();
-        const createPasswordsQuery = `DELETE FROM passwords where id = ${id}`
-        const [result] = await connection.query(createPasswordsQuery);
-        console.log(result);
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `DELETE FROM passwords where id = ${id}`
+        return await super.delete(query)
     }
     async getByIdAndPassword(id, password) {
         var connection = await Connect();
-        console.log('passwords repository '+id+' kjk '+password);
         const createPasswordsQuery = `select * from passwords where id = ${id} and password =${password}`;
         const [result] = await connection.query(createPasswordsQuery);
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
         }
         else {
-            console.log("i cann");
             return prepareResult(true, 0, 0);
         }
 

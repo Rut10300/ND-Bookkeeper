@@ -86,6 +86,7 @@ function Signup() {
           const customer = await response.json();
           navigate(`/home/customers/${customer.email}/addDetails`);
           //window.location.href = `/customers/${customer.email}/addDetails`;//להעיף מפהההההההה :)
+
         }
         else if (response.status === 404) {
           alert("Incorrect username or password.");
@@ -97,23 +98,15 @@ function Signup() {
   }
   return (
     <>
-     <Box sx={{ width: '100%' }}>
-      <Stepper activeStep={activeStep}>
+         <Box sx={{ width: '60%',marginRight:"15vw" ,marginTop:"5vh"}} >
+         <Stepper activeStep={activeStep}>
         {steps.map((label) => (
           <Step key={label}>
-            <StepLabel>{label}</StepLabel>
+            <StepLabel >{label}</StepLabel>
           </Step>
         ))}
       </Stepper>
-      {activeStep === steps.length ? (
-        <Typography sx={{ mt: 2, mb: 1 }}>
-          All steps completed - starting over
-        </Typography>
-      ) : (
-        <div>
-          <Typography sx={{ mt: 2, mb: 1 }}>Step {activeStep + 1}</Typography>
-        </div>
-      )}
+ 
     </Box>
       <h1>הרשמה</h1>
       <form onSubmit={e => submitl(e)}>

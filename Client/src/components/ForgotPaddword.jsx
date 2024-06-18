@@ -99,6 +99,7 @@ export default function ForgotPaddword() {
     async function saveNewPassword(id) {
 
         try {
+            debugger;
             const response = await fetch(`http://localhost:8080/api/passwords/${id}`, {
                 method: 'PUT',
                 headers: {
@@ -106,6 +107,8 @@ export default function ForgotPaddword() {
                 },
                 body: JSON.stringify({ "id": id, "password": newPassword })
             });
+            debugger;
+
             if (response.status === 500) {
                 alert("המייל או הסיסמא שהוזנו אינם תקינים");
             }

@@ -19,6 +19,8 @@
     "primereact": "^10.6.6",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-pdf": "^9.0.0",
+    "react-pdf-annotations": "^3.2.8",
     "react-router-dom": "^6.23.1"
   },
   "devDependencies": {

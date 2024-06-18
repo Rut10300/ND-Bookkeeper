@@ -1,4 +1,3 @@
-
 class Controller {
     constructor(service) {
         this.service = service;
@@ -47,7 +46,6 @@ class Controller {
             res.status(500).send('Internal Server Error');
         }
     }
-
     async update(req, res, next) {
         const id = req.params.id;
         const updatedData = req.body;

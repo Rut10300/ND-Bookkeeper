@@ -1,11 +1,13 @@
 import { useState } from 'react'
-import { useNavigate, useLocation, useParams } from "react-router-dom"
+import { useNavigate, useLocation, useParams,useOutletContext } from "react-router-dom"
 import { Password } from 'primereact/password';
 import Stepper from '@mui/material/Stepper';
 import Box from '@mui/material/Box';
 import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 export default function AddDetails() {
+    const generalFuncAndTools = useOutletContext();
+
     const steps = ['מה המייל שלך?', 'אימות מייל', 'הוספת פרטים'];
     const [activeStep, setActiveStep] = useState(2);
     const { email } = useParams();
@@ -74,6 +76,8 @@ export default function AddDetails() {
             }
             if (response.status == 200) {
                 navigate(`/customers/${j}/home`);
+                generalFuncAndTools.setUserDataFunc({ type: 'customer', id: j });
+
             }
         }
         catch {
@@ -87,8 +91,8 @@ export default function AddDetails() {
     }
     return (
         <>
-         <Box sx={{ width: '100%' }}>
-      <Stepper activeStep={2}>
+         <Box sx={{ width: '60%',marginRight:"15vw" ,marginTop:"5vh"}} >
+      <Stepper activeStep={2} >
         {steps.map((label) => (
           <Step key={label}>
             <StepLabel>{label}</StepLabel>

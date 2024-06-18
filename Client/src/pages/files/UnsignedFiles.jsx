@@ -1,10 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useOutletContext } from 'react-router-dom';
 import SingleFile from './SingleFile.jsx';
-
 import { pdfjs } from 'react-pdf';
 import html2canvas from 'html2canvas';
-
+const theme = {
+  global: {
+    font: {
+      family: 'Arial',
+      size: '18px',
+      height: '20px',
+    },
+  },
+};
 function UnsignedFiles() {
   const [unsignedFiles, setUnsignedFiles] = useState([]);
   const generalFuncAndTools = useOutletContext();
@@ -38,6 +45,16 @@ function UnsignedFiles() {
   }, []); // Empty dependency array ensures fetching occurs only once on mount]
   return (
     <>
+     {/* <Grommet theme={theme}>
+      <Box align="center" justify="center" pad="large">
+        <CanvasDraw
+          canvasWidth={600}
+          canvasHeight={400}
+          brushRadius={4}
+          lazyRadius={0}
+        />
+      </Box>
+    </Grommet> */}
       <h2>טפסים לחתימה</h2>
       {unsignedFiles.map((file) => (
         <div>

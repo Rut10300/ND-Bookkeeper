@@ -1,4 +1,4 @@
-import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
+import { Connect, prepareResult } from '../globalDBFunctions.js'
 import Reposiroty from './repository.js'
 class ArticlesRepository extends Reposiroty {
     constructor() {
@@ -6,57 +6,24 @@ class ArticlesRepository extends Reposiroty {
         this.connection = Connect();
     }
     async create(data) {
-        const connection = await Connect();
-        const createArticlesQuery = `INSERT INTO articles (title, save_path)
-        VALUES ('${data.title}', '${data.save_path}')`;
-        console.log(createArticlesQuery);
-        const [result] = await connection.query(createArticlesQuery)
-        if (result.insertId > 0) {
-            return prepareResult(false, 0, result.insertId)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `INSERT INTO articles (title, save_path) VALUES ('${data.title}', '${data.save_path}')`;
+        return await super.create(query);
     }
     async getAll() {
-        const connection = await Connect();
-        const getAllArticlesQuery = `SELECT * FROM articles`;
-        const [result] = await connection.query(getAllArticlesQuery);
-        return await prepareResult(false, 0, 0, result);
+        const query = `SELECT * FROM articles`;
+        return await super.getAll(query);
     }
     async getById(id) {
-        const connection = await Connect();
-        const getArticlesQuery = `SELECT * FROM articles where id = ${id}`
-        const [result] = await connection.query(getArticlesQuery)
-        if (result.length != 0) {
-            return prepareResult(false, 0, 0, result)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `SELECT * FROM articles where id = ${id}`
+       return await super.getById(query);
     }
-
     async update(data) {
-        const connection = await Connect();
-        const updateArticlesQuery = `UPDATE articles SET ? WHERE id = ?`;
-        const [result] = await connection.query(updateArticlesQuery, [data, data.id])
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `UPDATE articles SET ? WHERE id = ?`;
+        return await super.update(query, data);
     }
     async delete(id) {
-        const connection = await Connect();
-        const deleteArticlesQuery = `DELETE FROM articles where id = ${id}`
-        const [result] = await connection.query(deleteArticlesQuery);
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `DELETE FROM articles where id = ${id}`;
+        return await super.delete(query);
     }
  
 }

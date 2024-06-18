@@ -11,22 +11,17 @@ class AccountManagementServices extends Service {
         super(repository);
     }
     async login(email, password) {
-        console.log('services');
         const resultGetCustomerByEmail = await RegisteredCustomersRepository.getByEmail(email);
-        if (resultGetCustomerByEmail.hasError || resultGetCustomerByEmail.data == null) {
+        if (resultGetCustomerByEmail.hasError)
             return '404';
-        }
         const getCustomerById = await PasswordsRepository.getById(resultGetCustomerByEmail.data[0].id);
-        console.log(getCustomerById.data[0].password);
-        const isPasswordOk = await bcrypt.compare(password, getCustomerById.data[0].password);
-        if (!isPasswordOk || getCustomerById.hasError) {
-            console.log('failed to get customer');
+        if (getCustomerById.hasError)
             return '404';
-        }
-        if (isPasswordOk) {
-            console.log('sesesesese');
+        const isPasswordOk = await bcrypt.compare(password, getCustomerById.data[0].password);
+        if (isPasswordOk)
             return resultGetCustomerByEmail.data;
-        }
+        else
+            return '404';
     }
     async signup(email) {
         const resultGetNewCustomer = await TemporaryPasswordsRepository.getByEmail(email);
@@ -40,7 +35,7 @@ class AccountManagementServices extends Service {
             return resultGetNewCustomer.data;
         };
     }
- 
+
     async forgotPassword(email) {
         const resultGetNewCustomer = await RegisteredCustomersRepository.getByEmail(email);
         if (resultGetNewCustomer.hasError) {
@@ -81,7 +76,7 @@ class AccountManagementServices extends Service {
             return '304';
         }
     }
-    
+
 }
 
 

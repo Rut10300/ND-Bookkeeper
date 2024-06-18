@@ -80,7 +80,8 @@ class FilesController extends Controller {
                 }
                 console.log("newObjDate" + newObjDate);
                 const resultEnterToSendedFiles = await SendedFilesService.create(newObjDate)
-                if (resultEnterToSendedFiles != -1) {
+                console.log("kk");
+                if (resultEnterToSendedFiles.insertId != -1) {
                     return res.status(200).send(`${resultEnterToSendedFiles.insertId}`);
                 }
                 else {

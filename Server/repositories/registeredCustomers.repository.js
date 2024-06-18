@@ -1,4 +1,4 @@
-import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
+import { Connect, prepareResult } from '../globalDBFunctions.js'
 import Reposiroty from './repository.js'
 
 class RegisteredCustomerRepository extends Reposiroty {
@@ -7,71 +7,28 @@ class RegisteredCustomerRepository extends Reposiroty {
         this.connection = Connect();
     }
     async create(data) {
-        console.log('repos');
-        const connection = await Connect();
-        const createCustomerQuery = `INSERT INTO registered_customers (nickname, first_name, last_name,email,phone,cellphone, city,street,building_number,entity,entity_number) VALUES ('${data.nickname}', '${data.first_name}','${data.last_name}', '${data.email}','${data.phone}','${data.cellphone}','${data.city}','${data.street}','${data.building_number}', '${data.entity}','${data.entity_number}')`;
-        console.log(createCustomerQuery);
-        const [result] = await connection.query(createCustomerQuery)
-        if (result.insertId > 0) {
-            console.log('seccseed');
-            return prepareResult(false, 0, result.insertId)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `INSERT INTO registered_customers (nickname, first_name, last_name,email,phone,cellphone, city,street,building_number,entity,entity_number) VALUES ('${data.nickname}', '${data.first_name}','${data.last_name}', '${data.email}','${data.phone}','${data.cellphone}','${data.city}','${data.street}','${data.building_number}', '${data.entity}','${data.entity_number}')`;
+        return await super.create(query);
     }
     async getAll() {
-        console.log("pop");
-        const connection = await Connect();
-        const getAllCustomerQuery = `SELECT * FROM registered_customers`;
-        const [result] = await connection.query(getAllCustomerQuery);
-        return await prepareResult(false, 0, 0, result);
+        const query = `SELECT * FROM registered_customers`;
+        return await super.getAll(query);
     }
     async getById(id) {
-        const connection = await Connect();
-        const getCustomerQuery = `SELECT * FROM registered_customers where id = ${id}`
-        const [result] = await connection.query(getCustomerQuery)
-        if (result.length != 0) {
-            return prepareResult(false, 0, 0, result)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `SELECT * FROM registered_customers where id = ${id}`;
+        return await super.getById(query);
     }
     async getByEmail(email) {
-        const connection = await Connect();
-        const getByIdCustomerQuery = `SELECT * FROM registered_customers where email = "${email}"`
-        console.log(getByIdCustomerQuery);
-        const [result] = await connection.query(getByIdCustomerQuery);
-        if (result.length != 0) {
-            return prepareResult(false, 0, 0, result)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `SELECT * FROM registered_customers where email = "${email}"`;
+        return await super.getByEmail(query);
     }
     async update(data) {
-        const connection = await Connect();
-        const updateCustomerQuery = `UPDATE registered_customers SET ? WHERE id = ?`;
-        const [result] = await connection.query(updateCustomerQuery, [data, data.id])
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `UPDATE registered_customers SET ? WHERE id = ?`;
+        return await super.update(query, data);
     }
     async delete(id) {
-        const connection = await Connect();
-        const deleteCustomerQuery = `DELETE FROM registered_customers where id = ${id}`
-        const [result] = await connection.query(deleteCustomerQuery);
-        console.log(result);
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `DELETE FROM registered_customers where id = ${id}`
+        return await super.delete(query);
     }
 }
 export default new RegisteredCustomerRepository();

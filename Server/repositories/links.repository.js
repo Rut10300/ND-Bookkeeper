@@ -1,4 +1,4 @@
-import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
+import { Connect, prepareResult } from '../globalDBFunctions.js'
 import Reposiroty from './repository.js'
 
 class LinksRepository extends Reposiroty {
@@ -7,57 +7,24 @@ class LinksRepository extends Reposiroty {
         this.connection = Connect();
     }
     async create(data) {
-        const connection = await Connect();
-        const createLinksQuery = `INSERT INTO links (name,path)
-        VALUES ('${data.name}', '${data.path}')`;
-        const [result] = await connection.query(createLinksQuery)
-        if (result.insertId > 0) {
-            return prepareResult(false, 0, result.insertId)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query= `INSERT INTO links (name,path) VALUES ('${data.name}', '${data.path}')`;
+        return await super.create(query);
     }
     async getAll() {
-        const connection = await Connect();
-        const getAllLinksQuery = `SELECT * FROM links`;
-        const [result] = await connection.query(getAllLinksQuery);
-        return await prepareResult(false, 0, 0, result);
+        const query= `SELECT * FROM links`;
+        return await super.getAll(query);
     }
     async getById(id) {
-        const connection = await Connect();
-        const getLinksQuery = `SELECT * FROM links where id = ${id}`
-        const [result] = await connection.query(getLinksQuery)
-        if (result.length != 0) {
-            return prepareResult(false, 0, 0, result)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query= `SELECT * FROM links where id = ${id}`;
+        return await super.getById(query);
     }
-
     async update(data) {
-        console.log("hi");
-        const connection = await Connect();
-        const updateLinksQuery = `UPDATE links SET ? WHERE id = ?`;
-        const [result] = await connection.query(updateLinksQuery, [data, data.id])
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, data.id)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `UPDATE links SET ? WHERE id = ?`;
+        return await super.update(query, data);
     }
     async delete(id) {
-        const connection = await Connect();
-        const deleteLinksQuery = `DELETE FROM links where id = ${id}`
-        const [result] = await connection.query(deleteLinksQuery);
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query= `DELETE FROM links where id = ${id}`;
+        return await super.delete(query);
     }
  
 }

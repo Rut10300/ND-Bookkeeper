@@ -14,11 +14,6 @@ export default function Customers() {
 
   const generalFuncAndTools = useOutletContext();
   console.log(generalFuncAndTools);
-  const [sizeOptions] = useState([
-    { label: 'L', value: 'normal' },
-    { label: 'S', value: 'small' }
-  ]);
-  const [size, setSize] = useState(sizeOptions[1].value);
   // Access the function:
   const userData = generalFuncAndTools.getUserData();
 
@@ -73,10 +68,8 @@ export default function Customers() {
           "entity_number"]}
       />}
       <div className='Card'>
-        <div className="flex justify-content-center mb-4">
-          <SelectButton value={size} onChange={(e) => setSize(e.value)} options={sizeOptions} />
-        </div>
-        <DataTable value={customers} className={styles.table} size={size} tableStyle={{ minWidth: '30rem' }}>
+      
+        <DataTable value={customers} className={styles.table}  tableStyle={{ minWidth: '30rem' }}>
           <Column field="nickname" header="שם משתמש" />
           <Column field="first_name" header="שם פרטי" />
           <Column field="last_name" header="שם משפחה" />

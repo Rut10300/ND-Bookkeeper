@@ -1,4 +1,4 @@
-import { Connect, prepareResult } from '../Services/globalDBFunctions.js'
+import { Connect, prepareResult } from '../globalDBFunctions.js'
 import Reposiroty from './repository.js'
 
 class TemporaryPasswordsRepository extends Reposiroty {
@@ -7,7 +7,6 @@ class TemporaryPasswordsRepository extends Reposiroty {
         this.connection = Connect();
     }
     async create(data) {
-        const connection = await Connect();
         const email = data.email;
         const temporary_password = data.temporary_password ? `'${data.temporary_password}'` : null;
         var formattedDate = null;
@@ -18,70 +17,33 @@ class TemporaryPasswordsRepository extends Reposiroty {
             formattedDate = adjustedDate ? `'${adjustedDate.toISOString().slice(0, 19)}'` : `'${parsedDate.toISOString().slice(0, 19)}'`;
         }
 
-        const createnewCustomerQuery = `INSERT INTO temporary_passwords (email,temporary_password,paswword_creation_date) VALUES ('${email}',${temporary_password},${formattedDate})`;
-        console.log(createnewCustomerQuery);
-        const [result] = await connection.query(createnewCustomerQuery)
-        if (result.insertId > 0) {
-            return prepareResult(false, 0, result.insertId)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `INSERT INTO temporary_passwords (email,temporary_password,paswword_creation_date) VALUES ('${email}',${temporary_password},${formattedDate})`;
+        return await super.create(query);
     }
     async getAll() {
-        const connection = await Connect();
-        const getAllNewCustomerQuery = `SELECT * FROM temporary_passwords`
-        const [result] = await connection.query(getAllNewCustomerQuery);
-        return await prepareResult(false, 0, 0, result);
+        const query = `SELECT * FROM temporary_passwords`
+        return await super.getAll(query);
+
     }
     async getById(id) {
-        const connection = await Connect();
-        const getNewCustomerQuery = `SELECT * FROM temporary_passwords where id = "${id}"`
-        const [result] = await connection.query(getNewCustomerQuery)
-        if (result.length != 0) {
-            return prepareResult(false, 0, 0, result)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `SELECT * FROM temporary_passwords where id = "${id}"`
+        return await super.getById(query);
     }
-
     async update(data) {
-        const connection = await Connect();
-        const updateNewCustomerQuery = `UPDATE temporary_passwords SET ? WHERE id = ?`;
-        const [result] = await connection.query(updateNewCustomerQuery, [data, data.id])
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `UPDATE temporary_passwords SET ? WHERE id = ?`;
+        return await super.update(query, data);
     }
     async delete(id) {
-        const connection = await Connect();
-        const deleteNewCustomerQuery = `DELETE FROM temporary_passwords where id = ${id}`
-        const [result] = await connection.query(deleteNewCustomerQuery);
-        if (result.affectedRows > 0) {
-            return prepareResult(false, result.affectedRows, 0)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `DELETE FROM temporary_passwords where id = ${id}`
+        return await super.delete(query)
     }
     async getByEmail(email) {
-        const connection = await Connect();
-        const createNewCustomerQuery = `SELECT * FROM temporary_passwords where email = "${email}"`;
-        const [result] = await connection.query(createNewCustomerQuery);
-        if (result.length != 0) {
-            return prepareResult(false, 0, 0, result)
-        }
-        else {
-            return prepareResult(true, 0, 0);
-        }
+        const query = `SELECT * FROM temporary_passwords where email = "${email}"`;
+        return await super.getByEmail(query);
     }
     async getByEmailAndPassword(email, password) {
         const connection = await Connect();
-        const createNewCustomerQuery = `SELECT * FROM temporary_passwords where email = "${email}" and temporary_password = "${password}"`;
+        const query = `SELECT * FROM temporary_passwords where email = "${email}" and temporary_password = "${password}"`;
         const [result] = await connection.query(createNewCustomerQuery);
         if (result.length != 0) {
             return prepareResult(false, 0, 0, result)
